@@ -263,8 +263,7 @@ footer b{color:#fff}
 <script>
 (function(){
   "use strict";
-  const API_URL="https://vuszqzgldbsscuxdfhdz.supabase.co/functions/v1/aqx-advertising-public-pricing";
-  const API_KEY="sb_publishable_cI7C0sL9M4OLvsa-JGAAFQ_KfqlkI7X";
+  const API_URL="https://rtrqvxurtcefxxbuqjgf.supabase.co/functions/v1/aqx-favorites-public-pricing";
   const COUNTRY_NAMES={"US":"الولايات المتحدة","CA":"كندا","GB":"المملكة المتحدة","AU":"أستراليا","NZ":"نيوزيلندا","DE":"ألمانيا","FR":"فرنسا","NL":"هولندا","CH":"سويسرا","AT":"النمسا","BE":"بلجيكا","IE":"أيرلندا","SE":"السويد","NO":"النرويج","DK":"الدنمارك","FI":"فنلندا","IS":"آيسلندا","IT":"إيطاليا","ES":"إسبانيا","PT":"البرتغال","GR":"اليونان","PL":"بولندا","CZ":"التشيك","SK":"سلوفاكيا","HU":"المجر","RO":"رومانيا","BG":"بلغاريا","HR":"كرواتيا","SI":"سلوفينيا","EE":"إستونيا","LV":"لاتفيا","LT":"ليتوانيا","UA":"أوكرانيا","TR":"تركيا","KZ":"كازاخستان","JP":"اليابان","KR":"كوريا الجنوبية","SG":"سنغافورة","HK":"هونغ كونغ","TW":"تايوان","MY":"ماليزيا","TH":"تايلاند","ID":"إندونيسيا","PH":"الفلبين","VN":"فيتنام","IN":"الهند","PK":"باكستان","BD":"بنغلاديش","AE":"الإمارات","SA":"السعودية","QA":"قطر","KW":"الكويت","BH":"البحرين","OM":"عُمان","JO":"الأردن","LB":"لبنان","IQ":"العراق","EG":"مصر","MA":"المغرب","TN":"تونس","DZ":"الجزائر","ZA":"جنوب أفريقيا","NG":"نيجيريا","KE":"كينيا","GH":"غانا","BR":"البرازيل","MX":"المكسيك","AR":"الأرجنتين","CL":"تشيلي","CO":"كولومبيا","PE":"بيرو","UY":"أوروغواي"};
   const ratesBody=document.getElementById("ratesBody");
   const countrySearch=document.getElementById("countrySearch");
@@ -401,7 +400,7 @@ footer b{color:#fff}
 
   async function loadPricing(){
     try{
-      const response=await fetch(API_URL,{method:"GET",headers:{apikey:API_KEY,Authorization:"Bearer "+API_KEY},cache:"no-store"});
+      const response=await fetch(API_URL,{method:"GET",cache:"no-store"});
       if(!response.ok)throw new Error("pricing_api_http_"+response.status);
       const data=await response.json();
       if(data.placement_key!=="aqx_favorites_floating_icon_primary_300x250"||!Array.isArray(data.country_rates)||!data.volume_discounts?.length)throw new Error("invalid_pricing_payload");
