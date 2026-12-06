@@ -85,9 +85,10 @@
         return;
       }
       showApp();
-      return;
+      return true;
     }
     showPanel();
+    return false;
   }
   button.addEventListener("click", async () => {
     button.disabled = true;
@@ -112,12 +113,6 @@
   window.AQX_ADVERTISER_READY = initialize().catch(error => {
     showPanel(error.message || "تعذر التحقق من حالة حساب المعلن.");
     button.textContent = "إعادة المحاولة";
-    button.onclick = async () => {
-      button.onclick = null;
-      button.disabled = true;
-      try { await initialize(); }
-      catch (e) { errorBox.textContent = e.message; errorBox.hidden = false; }
-      finally { button.disabled = false; }
-    };
+    return false;
   });
 })();
