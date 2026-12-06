@@ -23,6 +23,21 @@
       for(const row of rows){const o=document.createElement("option");o.value=row.id;o.textContent=row.campaign_name+" — "+(row.status||"draft");el.appendChild(o)}
     }
     if($("creative-campaign"))await loadCreatives();
+    if($("placement-options"))await loadPlacements();
+  }
+  async function loadPlacements(){
+    const box=$("placement-options");if(!box)return;
+    const r=await api("placement.list"),rows=Array.isArray(r.result)?r.result:[];
+    box.replaceChildren();
+    if(!rows.length){box.textContent="لا توجد مواضع إعلانية متاحة حاليًا.";return}
+    for(const row of rows){
+      const label=document.createElement("label");label.className="placement-option";
+      const input=document.createElement("input");input.type="checkbox";input.name="placement_keys";input.value=row.placement_key;
+      const details=document.createElement("span");
+      const title=document.createElement("b");title.textContent=row.placement_name+" · "+row.width_px+"×"+row.height_px;
+      const desc=document.createElement("small");desc.textContent=(row.description||"")+" — "+(row.price_amount?Number(row.price_amount).toFixed(2)+" "+row.currency+" / "+row.booking_unit:"السعر حسب تفاصيل الحجز");
+      details.append(title,desc);label.append(input,details);box.appendChild(label);
+    }
   }
   async function loadCreatives(){
     const campaignId=$("creative-campaign").value,body=$("creative-rows");if(!body)return;
@@ -71,14 +86,19 @@
     const countryCodes=split("target-countries").map(x=>x.toUpperCase());
     if(countryCodes.some(x=>!/^[A-Z]{2}$/.test(x))){notify("target-message","اكتب رموز الدول بصيغة ISO من حرفين، مثل EG, SA, AE.","error");btn.disabled=false;btn.textContent="حفظ إعدادات الاستهداف";return}
     try{
+      const campaignId=String(d.get("campaign_id")||"");
+      const placementKeys=[...document.querySelectorAll('input[name="placement_keys"]:checked')].map(x=>x.value);
+      if(!placementKeys.length)throw new Error("اختر موضعًا إعلانيًا واحدًا على الأقل.");
+      const placementResult=await api("placements.save",{campaign_id:campaignId,placement_keys:placementKeys});
+      if(placementResult.result?.success!==true)throw new Error("تعذر حفظ مواضع الإعلان.");
       const r=await api("targeting.save",{
-        campaign_id:String(d.get("campaign_id")||""),
+        campaign_id:campaignId,
         countries:countryCodes,regions:split("target-regions"),languages:split("target-languages"),
         devices:split("target-devices"),platforms:split("target-platforms"),
         categories:split("target-categories"),excluded_categories:split("target-excluded")
       });
-      if(r.result?.success!==true)throw new Error("لم يصل تأكيد حفظ إعدادات الاستهداف.");
-      notify("target-message","تم حفظ إعدادات الجمهور والاستهداف للحملة المحددة.","success");
+      if(r.result?.success!==true)throw new Error("تم حفظ المواضع، لكن تعذر حفظ بقية إعدادات الاستهداف. أعد المحاولة.");
+      notify("target-message","تم حفظ مواضع الإعلان والجمهور والاستهداف للحملة المحددة.","success");
     }catch(err){notify("target-message",err.message,"error")}
     finally{btn.disabled=false;btn.textContent="حفظ إعدادات الاستهداف"}
   });
