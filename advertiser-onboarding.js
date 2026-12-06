@@ -98,6 +98,7 @@
       const { result, serviceSession } = await call("activate");
       if (result.active !== true) throw new Error("لم يؤكد النظام تفعيل الحساب.");
       try { sessionStorage.setItem("aqx_advertising_service_session", serviceSession); } catch (_) {}
+      window.AQX_ADVERTISER_READY = Promise.resolve(true);
       const message = activationSummary(result);
       showApp();
       window.alert(message);
