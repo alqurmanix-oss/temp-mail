@@ -11,6 +11,7 @@
   const fmt=n=>new Intl.NumberFormat("en-US",{maximumFractionDigits:2}).format(Number(n)||0);
   async function init(){
     if(!window.supabase?.createClient||!window.AQXAdvertisingSessionGuard)return;
+    if(window.AQX_ADVERTISER_READY && await window.AQX_ADVERTISER_READY !== true)return;
     const valid=await window.AQXAdvertisingSessionGuard.start(true);if(!valid)return;
     try{
       const result=await call("campaign.reporting");
@@ -34,4 +35,5 @@
     }
   }
   init().catch(()=>set("dashboard-metric-note","تعذر تحميل بيانات لوحة المعلن."));
+  window.addEventListener("aqx:advertiser-activated",()=>init().catch(()=>set("dashboard-metric-note","تعذر تحميل بيانات لوحة المعلن.")));
 })();
