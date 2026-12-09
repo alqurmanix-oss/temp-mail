@@ -12,6 +12,7 @@
     completed: "مكتملة", rejected: "مرفوضة", archived: "مؤرشفة"
   };
   let busy = false;
+  let allCampaigns = [];
 
   function message(text, kind = "info") {
     const el = $("campaign-message");
@@ -82,14 +83,28 @@
     body.innerHTML = '<tr><td colspan="5" class="empty">جارٍ تحميل الحملات…</td></tr>';
     try {
       const result = await api("campaign.list");
-      renderRows(result.result);
-      $("campaign-count").textContent = Array.isArray(result.result) ? String(result.result.length) : "0";
+      allCampaigns = Array.isArray(result.result) ? result.result : [];
+      applyCampaignFilters();
+      $("campaign-count").textContent = String(allCampaigns.length);
     } catch (error) {
       body.innerHTML = "";
       const tr = document.createElement("tr"), td = document.createElement("td");
       td.colSpan = 5; td.className = "empty"; td.textContent = error.message;
       tr.appendChild(td); body.appendChild(tr);
     }
+  }
+  function applyCampaignFilters() {
+    const query = ($("campaign-search")?.value || "").trim().toLocaleLowerCase("ar");
+    const status = $("campaign-status-filter")?.value || "";
+    const filtered = allCampaigns.filter(row => {
+      const searchable = [row.campaign_name, row.objective, statuses[row.status], row.status]
+        .filter(Boolean).join(" ").toLocaleLowerCase("ar");
+      return (!query || searchable.includes(query)) && (!status || row.status === status);
+    });
+    renderRows(filtered);
+    const count = $("campaign-count");
+    if (count) count.textContent = filtered.length === allCampaigns.length
+      ? String(allCampaigns.length) : filtered.length + " / " + allCampaigns.length;
   }
   async function init() {
     if (!window.supabase?.createClient) {
@@ -147,5 +162,7 @@
     }
   });
   $("campaign-refresh").addEventListener("click", loadCampaigns);
+  $("campaign-search")?.addEventListener("input", applyCampaignFilters);
+  $("campaign-status-filter")?.addEventListener("change", applyCampaignFilters);
   init().catch(error => message(error.message || "تعذر تهيئة لوحة الحملات.", "error"));
 })();
