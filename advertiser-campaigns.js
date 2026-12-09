@@ -156,7 +156,7 @@
     if (!["awareness","traffic","leads","sales","app_installs","engagement"].includes(payload.objective) || !["cpm","cpc","cpa","cpv","fixed"].includes(payload.buying_model)) {
       message("تحقق من هدف الحملة ونموذج الشراء.", "error"); return;
     }
-    if ([payload.daily_budget,payload.total_budget,payload.bid_amount].some(v => v !== null && (!Number.isFinite(v) || v < 0 || !/^\\d+(?:\\.\\d{1,2})?$/.test(String(v))))) {
+    if ([payload.daily_budget,payload.total_budget,payload.bid_amount].some(v => v !== null && (!Number.isFinite(v) || v < 0 || !/^\d+(?:\.\d{1,2})?$/.test(String(v))))) {
       message("أدخل مبالغ صحيحة بدقة منزلتين عشريتين كحد أقصى.", "error"); return;
     }
     if (payload.landing_url) {
