@@ -32,12 +32,19 @@
     if(!result.success||!result.filled||!result.ad){root.replaceChildren();return}
     const ad=result.ad;
     if(ad.creative_type==="html_tag"&&ad.embed_code){
-      const frame=document.createElement("iframe");
-      frame.width="300";frame.height="250";frame.title=ad.title||"Advertisement";
-      frame.setAttribute("sandbox","allow-scripts allow-popups allow-popups-to-escape-sandbox");
-      frame.setAttribute("referrerpolicy","strict-origin-when-cross-origin");
-      frame.srcdoc="<!doctype html><html><head><meta name='viewport' content='width=300,initial-scale=1'><style>html,body{margin:0;width:300px;height:250px;overflow:hidden}ins{display:block;width:300px!important;height:250px!important}</style></head><body>"+ad.embed_code+"</body></html>";
-      root.replaceChildren(frame);
+      // This page is already isolated in the publisher's cross-origin iframe.
+      // Execute the approved provider tag in this document so it can render normally
+      // without a nested opaque-origin sandbox blocking provider storage/frames.
+      const template=document.createElement("template");
+      template.innerHTML=ad.embed_code;
+      const ins=template.content.querySelector("ins");
+      const providerScript=template.content.querySelector('script[src*="data527.click/js/responsive.js"]');
+      if(!ins||!providerScript)throw new Error("approved_provider_tag_invalid");
+      root.replaceChildren(ins);
+      const script=document.createElement("script");
+      script.src=providerScript.getAttribute("src");
+      script.async=true;
+      document.body.appendChild(script);
     }else if(ad.image_url){
       const link=document.createElement("a");link.href=ad.click_url||"#";link.target="_blank";link.rel="noopener noreferrer sponsored";
       const img=document.createElement("img");img.src=ad.image_url;img.alt=ad.title||"Advertisement";img.width=300;img.height=250;
@@ -60,7 +67,7 @@
         send({action:"track",event_type:"qualified_impression",tracking_token:result.tracking_token,visibility_ratio:1,visible_ms:Date.now()-started}).catch(()=>{});
       }
     },250);
-  }catch(error){root.replaceChildren()}
+  }catch(error){root.innerHTML="<span id=\"status\">AQX Ad unavailable</span>";console.error("AQX ad renderer:",error)}
 })();
 </script>
 </body>
