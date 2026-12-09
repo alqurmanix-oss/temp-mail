@@ -37,6 +37,7 @@
       set("report-clicks",fmt(t.clicks));
       set("report-qualified-impressions",fmt(t.qualified_impressions));
       set("report-unique-visitors",fmt(t.unique_visitors));
+      set("report-unique-sessions",fmt(t.unique_sessions));
       set("report-conversions",fmt(t.conversions));
       set("report-spend",fmt(t.actual_billable_spend)+" USD");
       set("report-period-note","الفترة: "+$("report-from").value+" إلى "+$("report-to").value+" · يتم احتساب الإنفاق من الأحداث القابلة للفوترة المسجلة فعليًا.");
@@ -56,6 +57,7 @@
       rows("report-city-rows",(result.by_city||[]).map(r=>[
         r.country_name||"—",r.region_name||"—",r.city_name||"—",fmt(r.qualified_impressions),fmt(r.clicks),fmt(r.unique_visitors)
       ]),6,"لا تتوفر بيانات مدن/مناطق فعلية لهذه الفترة.");
+      rows("report-site-rows",(result.by_site||[]).map(r=>[r.site_host,fmt(r.qualified_impressions),fmt(r.clicks),fmt(r.unique_visitors)]),4,"لا توجد نطاقات مضيفة مسجلة لهذه الفترة.");
       rows("report-page-rows",(result.by_page||[]).map(r=>[
         r.page_url,fmt(r.qualified_impressions),fmt(r.clicks)
       ]),3,"لا توجد روابط صفحات مسجلة مع أحداث الإعلان.");
