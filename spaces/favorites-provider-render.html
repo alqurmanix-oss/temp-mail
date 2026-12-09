@@ -4,14 +4,64 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>AQX 300x250 Creative</title>
+<title>AQX Ad Renderer</title>
 <style>
-html,body{width:300px;height:250px;margin:0;padding:0;overflow:hidden;background:transparent}
-#creative{width:300px;height:250px;overflow:hidden}
-#creative ins{display:block;width:300px!important;height:250px!important}
+*{box-sizing:border-box}html,body{width:300px;height:250px;margin:0;padding:0;overflow:hidden;background:transparent}
+#root{width:300px;height:250px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#root iframe,#root img{display:block;width:300px;height:250px;border:0}
+#root a{display:block;width:300px;height:250px}
+#status{font:12px Arial,sans-serif;color:#777}
 </style>
 </head>
 <body>
-<div id="creative"><ins style="width: 300px;height:250px" data-width="300" data-height="250" class="l1832f3deff" data-domain="//data527.click" data-affquery="/9be403d6a3ed12575095/1832f3deff/?placementName=mofadela513"><script src="//data527.click/js/responsive.js" async></script></ins></div>
+<div id="root"><span id="status"></span></div>
+<script>
+(async()=>{
+  const API="https://rtrqvxurtcefxxbuqjgf.supabase.co/functions/v1/aqx-favorites-ad-delivery";
+  const PLACEMENT="aqx_favorites_floating_icon_primary_300x250";
+  const root=document.getElementById("root");
+  const sessionId=(()=>{try{let v=sessionStorage.getItem("aqx_ad_session");if(!v){v=crypto.randomUUID();sessionStorage.setItem("aqx_ad_session",v)}return v}catch{return crypto.randomUUID()}})();
+  const pageUrl=document.referrer||"";
+  const send=async body=>{
+    const response=await fetch(API,{method:"POST",mode:"cors",cache:"no-store",headers:{"Content-Type":"application/json"},body:JSON.stringify({...body,placement_key:PLACEMENT,width_px:300,height_px:250,page_url:pageUrl,session_id:sessionId,language_code:(navigator.language||"en").slice(0,20)})});
+    if(!response.ok)throw new Error("ad_api_"+response.status);
+    return response.json();
+  };
+  try{
+    const result=await send({action:"serve"});
+    if(!result.success||!result.filled||!result.ad){root.replaceChildren();return}
+    const ad=result.ad;
+    if(ad.creative_type==="html_tag"&&ad.embed_code){
+      const frame=document.createElement("iframe");
+      frame.width="300";frame.height="250";frame.title=ad.title||"Advertisement";
+      frame.setAttribute("sandbox","allow-scripts allow-popups allow-popups-to-escape-sandbox");
+      frame.setAttribute("referrerpolicy","strict-origin-when-cross-origin");
+      frame.srcdoc="<!doctype html><html><head><meta name='viewport' content='width=300,initial-scale=1'><style>html,body{margin:0;width:300px;height:250px;overflow:hidden}ins{display:block;width:300px!important;height:250px!important}</style></head><body>"+ad.embed_code+"</body></html>";
+      root.replaceChildren(frame);
+    }else if(ad.image_url){
+      const link=document.createElement("a");link.href=ad.click_url||"#";link.target="_blank";link.rel="noopener noreferrer sponsored";
+      const img=document.createElement("img");img.src=ad.image_url;img.alt=ad.title||"Advertisement";img.width=300;img.height=250;
+      link.append(img);root.replaceChildren(link);
+      link.addEventListener("click",()=>{send({action:"track",event_type:"click",tracking_token:result.tracking_token,visibility_ratio:1,visible_ms:1200}).catch(()=>{})});
+    }else{root.replaceChildren();return}
+    let started=0,impressionSent=false,qualifiedSent=false;
+    const observer=new IntersectionObserver(entries=>{
+      const entry=entries[0];
+      if(entry.isIntersecting&&entry.intersectionRatio>=0.5){
+        if(!started)started=Date.now();
+        if(!impressionSent){impressionSent=true;send({action:"track",event_type:"impression",tracking_token:result.tracking_token,visibility_ratio:entry.intersectionRatio,visible_ms:0}).catch(()=>{})}
+        if(!qualifiedSent&&Date.now()-started>=1000){qualifiedSent=true;send({action:"track",event_type:"qualified_impression",tracking_token:result.tracking_token,visibility_ratio:entry.intersectionRatio,visible_ms:Date.now()-started}).catch(()=>{})}
+      }else{started=0}
+    },{threshold:[0.5]});
+    observer.observe(root);
+    const qualifyTimer=setInterval(()=>{
+      if(!qualifiedSent&&started&&Date.now()-started>=1000){
+        qualifiedSent=true;clearInterval(qualifyTimer);
+        send({action:"track",event_type:"qualified_impression",tracking_token:result.tracking_token,visibility_ratio:1,visible_ms:Date.now()-started}).catch(()=>{});
+      }
+    },250);
+  }catch(error){root.replaceChildren()}
+})();
+</script>
 </body>
 </html>
