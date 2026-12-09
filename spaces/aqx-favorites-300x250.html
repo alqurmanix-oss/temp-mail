@@ -395,7 +395,7 @@ footer b{color:#fff}
     renderTable();
     renderCalculator();
     const stamp=new Date().toLocaleString("ar-EG");
-    pricingStatus.textContent="تم تحميل "+fmtInteger(rates.length)+" سعر دولة من قاعدة بيانات AQX · آخر تحديث للبيانات في هذه الصفحة: "+stamp+". السعر العام للدول غير المدرجة: "+money(data.unlisted_country_default_usd_cpm)+" CPM.";
+    pricingStatus.textContent="تم تحميل "+fmtInteger(rates.length)+" سعر دولة من قاعدة بيانات AQX · آخر تحديث: "+stamp+". السعر العام: "+money(data.unlisted_country_default_usd_cpm)+" CPM. "+(data.delivery_enabled===true?"المساحة نشطة.":"المساحة متوقفة مؤقتًا؛ الأسعار والقواعد معروضة للمراجعة فقط ولا يوجد تسليم إعلاني.");
   }
 
   async function loadPricing(){
