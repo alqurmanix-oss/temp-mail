@@ -47,7 +47,13 @@
         INVALID_CAMPAIGN_OBJECTIVE: "اختر هدفًا صحيحًا للحملة.",
         INVALID_BUYING_MODEL: "اختر نموذج شراء صحيحًا.",
         INVALID_BUDGET_VALUE: "تحقق من قيم الميزانية والمزايدة.",
-        INVALID_LANDING_URL: "رابط الوجهة يجب أن يبدأ بـ https://"
+        INVALID_LANDING_URL: "رابط الوجهة يجب أن يبدأ بـ https://",
+        ADVERTISER_NOT_APPROVED: "يجب إكمال مراجعة واعتماد حساب المعلن أولًا.",
+        BILLING_PROFILE_NOT_VERIFIED: "أكمل بيانات الفوترة وانتظر اعتمادها قبل إرسال الحملة.",
+        CAMPAIGN_TARGETING_AND_PLACEMENTS_REQUIRED: "حدد الجمهور والمواضع الإعلانية للحملة أولًا.",
+        APPROVED_CREATIVE_REQUIRED: "يجب اعتماد مادة إعلانية واحدة على الأقل قبل إرسال الحملة.",
+        CAMPAIGN_BUDGET_OR_SCHEDULE_INVALID: "راجع الميزانية والمزايدة وموعد البداية والنهاية؛ يجب أن تكون المواعيد مستقبلية وصحيحة.",
+        CAMPAIGN_NOT_SUBMITTABLE: "حالة الحملة الحالية لا تسمح بإرسالها للمراجعة."
       };
       throw new Error(map[result.error] || result.error || "تعذر الاتصال بخدمة المعلنين.");
     }
@@ -74,6 +80,18 @@
         td.textContent = value;
         tr.appendChild(td);
       }
+      const actionCell = document.createElement("td");
+      if (["draft", "paused"].includes(row.status)) {
+        const submit = document.createElement("button");
+        submit.type = "button";
+        submit.className = "campaign-action";
+        submit.textContent = "إرسال للمراجعة";
+        submit.addEventListener("click", () => submitCampaign(row.id, submit));
+        actionCell.appendChild(submit);
+      } else {
+        actionCell.textContent = "—";
+      }
+      tr.appendChild(actionCell);
       body.appendChild(tr);
     }
   }
@@ -91,7 +109,35 @@
       tr.appendChild(td); body.appendChild(tr);
     }
   }
-  async function init() {
+  async function submitCampaign(campaignId, button) {
+    if (!campaignId || button.disabled) return;
+    if (!window.confirm("إرسال هذه الحملة إلى مراجعة AQX؟ لن يبدأ عرض الإعلان تلقائيًا بعد الإرسال.")) return;
+    button.disabled = true;
+    button.textContent = "جارٍ الإرسال…";
+    try {
+      const result = await api("campaign.submit", { campaign_id: campaignId });
+      if (result.result?.success !== true || result.result?.status !== "pending_review") {
+        throw new Error("لم يصل تأكيد إرسال الحملة إلى المراجعة.");
+      }
+      message("تم إرسال الحملة إلى قائمة المراجعة. لن يبدأ عرض الإعلان قبل اعتماد الحملة والمواد الإعلانية وتفعيلها.", "success");
+      await loadCampaigns();
+    } catch (error) {
+      const known = {
+        ADVERTISER_NOT_APPROVED: "يجب اعتماد حساب المعلن أولًا.",
+        BILLING_PROFILE_NOT_VERIFIED: "بيانات الفوترة لم تُعتمد بعد.",
+        CAMPAIGN_TARGETING_AND_PLACEMENTS_REQUIRED: "أكمل الجمهور والمواضع الإعلانية أولًا.",
+        APPROVED_CREATIVE_REQUIRED: "يجب اعتماد مادة إعلانية واحدة على الأقل.",
+        CAMPAIGN_BUDGET_OR_SCHEDULE_INVALID: "راجع الميزانية والمزايدة ومواعيد الحملة المستقبلية.",
+        CAMPAIGN_OWNERSHIP_REQUIRED: "هذه الحملة غير مرتبطة بحسابك.",
+        CAMPAIGN_NOT_SUBMITTABLE: "حالة الحملة لا تسمح بالإرسال حاليًا."
+      };
+      message(known[error.message] || error.message || "تعذر إرسال الحملة للمراجعة.", "error");
+      button.disabled = false;
+      button.textContent = "إعادة المحاولة";
+    }
+  }
+
+  async function init()
     if (!window.supabase?.createClient) {
       const script = document.createElement("script");
       script.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js";
@@ -127,6 +173,26 @@
       bid_amount: data.get("bid_amount") ? Number(data.get("bid_amount")) : null,
       landing_url: String(data.get("landing_url") || "").trim() || null
     };
+    const startValue = String(data.get("starts_at") || "");
+    const endValue = String(data.get("ends_at") || "");
+    if (!!startValue !== !!endValue) {
+      message("أدخل موعد البداية والنهاية معًا، أو اتركهما فارغين لحفظ المسودة فقط.", "error");
+      return;
+    }
+    if (startValue && endValue) {
+      const startDate = new Date(startValue);
+      const endDate = new Date(endValue);
+      if (!Number.isFinite(startDate.getTime()) || !Number.isFinite(endDate.getTime()) ||
+          startDate <= new Date() || endDate <= startDate) {
+        message("موعد البداية يجب أن يكون في المستقبل، وموعد النهاية بعده.", "error");
+        return;
+      }
+      payload.starts_at = startDate.toISOString();
+      payload.ends_at = endDate.toISOString();
+    } else {
+      payload.starts_at = null;
+      payload.ends_at = null;
+    }
     if ([payload.daily_budget,payload.total_budget,payload.bid_amount].some(v => v !== null && (!Number.isFinite(v) || v < 0 || Math.round(v*100)!==v*100))) {
       message("أدخل مبالغ صحيحة بدقة منزلتين عشريتين.", "error"); return;
     }
