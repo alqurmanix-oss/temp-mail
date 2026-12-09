@@ -31,8 +31,6 @@
       set("dashboard-clicks",fmt(totals.clicks));
       set("dashboard-conversions",fmt(totals.conversions));
       set("dashboard-metric-note",rows.length?"إجمالي النتائج المسجلة في نظام القياس":"لا توجد نتائج مسجلة حتى الآن");
-      const id=result.identifiers?.advertiser_id;
-      if(id)set("advertiser-id-value",id);
       set("dashboard-campaign-count",String(campaigns.length));
     }catch(error){
       set("dashboard-metric-note","تعذر تحميل التقارير: "+(error.message||"خطأ اتصال"));
