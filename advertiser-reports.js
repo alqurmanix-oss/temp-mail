@@ -35,6 +35,8 @@
       const t=result?.totals||{};
       set("report-impressions",fmt(t.impressions));
       set("report-clicks",fmt(t.clicks));
+      set("report-qualified-impressions",fmt(t.qualified_impressions));
+      set("report-unique-visitors",fmt(t.unique_visitors));
       set("report-conversions",fmt(t.conversions));
       set("report-spend",fmt(t.actual_billable_spend)+" USD");
       set("report-period-note","الفترة: "+$("report-from").value+" إلى "+$("report-to").value+" · يتم احتساب الإنفاق من الأحداث القابلة للفوترة المسجلة فعليًا.");
@@ -43,8 +45,8 @@
         Number(r.qualified_impressions)>0?fmt((Number(r.clicks)/Number(r.qualified_impressions))*100)+"%":"—"
       ]),7,"لا توجد أحداث حملات فعلية خلال الفترة المختارة.");
       rows("report-placement-rows",(result.by_placement||[]).map(r=>[
-        r.placement_key,fmt(r.impressions),fmt(r.qualified_impressions),fmt(r.clicks),fmt(r.conversions),fmt(r.unique_visitors),fmt(r.actual_billable_spend)+" USD"
-      ]),7,"لا توجد أحداث مرتبطة بمساحات خلال الفترة المختارة.");
+        r.placement_key,fmt(r.ad_requests),fmt(r.impressions),fmt(r.qualified_impressions),fmt(r.clicks),fmt(r.conversions),fmt(r.unique_visitors),fmt(r.unique_sessions),fmt(r.actual_billable_spend)+" USD"
+      ]),9,"لا توجد أحداث مرتبطة بمساحات خلال الفترة المختارة.");
       rows("report-daily-rows",(result.by_day||[]).map(r=>[
         r.metric_date,fmt(r.impressions),fmt(r.clicks),fmt(r.conversions),fmt(r.actual_billable_spend)+" USD"
       ]),5,"لا توجد أحداث يومية مسجلة خلال الفترة المختارة.");
