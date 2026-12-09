@@ -9,7 +9,7 @@
     const j=await r.json().catch(()=>({}));if(!r.ok||j.success!==true)throw new Error(j.error||"API_FAILED");return j;
   }
   function notify(id,text,kind="info"){const e=$(id);e.textContent=text;e.dataset.kind=kind;e.hidden=false}
-  function split(id){return ($(id)?.value||"").split(/[,\n،]+/).map(x=>x.trim()).filter(Boolean)}
+  function split(id){return [...new Set(($(id)?.value||"").split(/[,\n،]+/).map(x=>x.trim()).filter(Boolean))]}
   async function setup(){
     if(!window.supabase?.createClient||!window.AQXAdvertisingSessionGuard)throw new Error("تعذر تحميل حارس جلسة الإعلانات.");
     if(!await window.AQXAdvertisingSessionGuard.start(true))return;
@@ -39,21 +39,27 @@
       details.append(title,desc);label.append(input,details);box.appendChild(label);
     }
   }
+  let creativeLoadSequence=0;
   async function loadCreatives(){
+    const sequence=++creativeLoadSequence;
     const campaignId=$("creative-campaign").value,body=$("creative-rows");if(!body)return;
     if(!campaignId){body.innerHTML='<tr><td colspan="4" class="empty">اختر حملة لعرض موادها الإعلانية.</td></tr>';return}
     body.innerHTML='<tr><td colspan="4" class="empty">جارٍ تحميل المواد…</td></tr>';
     try{
-      const r=await api("creative.list",{campaign_id:campaignId}),rows=Array.isArray(r.result)?r.result:[];
+      const r=await api("creative.list",{campaign_id:campaignId});
+      if(sequence!==creativeLoadSequence||campaignId!==$("creative-campaign").value)return;
+      const rows=Array.isArray(r.result)?r.result:[];
       body.replaceChildren();
       if(!rows.length){body.innerHTML='<tr><td colspan="4" class="empty">لا توجد مواد إعلانية لهذه الحملة.</td></tr>';return}
+      const statusLabels={pending:"قيد المراجعة",approved:"مقبول",rejected:"مرفوض",draft:"مسودة",paused:"متوقف",active:"نشط"};
+      const typeLabels={image:"صورة",video:"فيديو",html5:"HTML5",native:"إعلان أصلي",text:"نصي",other:"أخرى"};
       for(const row of rows){
         const tr=document.createElement("tr");
-        for(const val of [row.creative_name,row.creative_type,row.review_status==="pending"?"قيد المراجعة":row.review_status,row.created_at?new Date(row.created_at).toLocaleDateString("ar-EG"):"—"]){
+        for(const val of [row.creative_name,typeLabels[row.creative_type]||row.creative_type,statusLabels[row.review_status]||row.review_status,row.created_at?new Date(row.created_at).toLocaleDateString("ar-EG"):"—"]){
           const td=document.createElement("td");td.textContent=val||"—";tr.appendChild(td)
         }body.appendChild(tr)
       }
-    }catch(e){body.innerHTML="";const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=4;td.className="empty";td.textContent=e.message;tr.appendChild(td);body.appendChild(tr)}
+    }catch(e){if(sequence!==creativeLoadSequence||campaignId!==$("creative-campaign").value)return;body.replaceChildren();const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=4;td.className="empty";td.textContent=e.message;tr.appendChild(td);body.appendChild(tr)}
   }
   if($("creative-campaign"))$("creative-campaign").addEventListener("change",loadCreatives);
   if($("creative-form"))$("creative-form").addEventListener("submit",async e=>{
