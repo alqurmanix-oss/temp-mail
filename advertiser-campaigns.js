@@ -62,7 +62,7 @@
   function renderRows(rows) {
     const body = $("campaign-rows");
     if (!Array.isArray(rows) || !rows.length) {
-      body.innerHTML = '<tr><td colspan="5" class="empty">لا توجد حملات حتى الآن. أنشئ أول حملة كمسودة للبدء.</td></tr>';
+      body.innerHTML = '<tr><td colspan="6" class="empty">لا توجد حملات حتى الآن. أنشئ أول حملة كمسودة للبدء.</td></tr>';
       return;
     }
     body.replaceChildren();
