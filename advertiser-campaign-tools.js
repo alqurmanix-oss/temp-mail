@@ -73,6 +73,19 @@
         height_px:d.get("height_px")?Number(d.get("height_px")):null,
         duration_seconds:d.get("duration_seconds")?Number(d.get("duration_seconds")):null
       };
+      const secureUrl=(value,label)=>{
+        if(!value)return;
+        let parsed;try{parsed=new URL(value)}catch(_){throw new Error("تحقق من "+label+".")}
+        if(parsed.protocol!=="https:"||parsed.username||parsed.password)throw new Error(label+" يجب أن يكون رابط HTTPS آمنًا دون بيانات دخول مضمّنة.");
+      };
+      if(!payload.campaign_id)throw new Error("اختر الحملة أولًا.");
+      secureUrl(payload.asset_url,"رابط ملف المادة");secureUrl(payload.click_url,"رابط النقر");
+      if((payload.width_px===null)!==(payload.height_px===null))throw new Error("أدخل العرض والارتفاع معًا أو اتركهما فارغين.");
+      for(const [label,value] of [["العرض",payload.width_px],["الارتفاع",payload.height_px],["مدة الفيديو",payload.duration_seconds]]){
+        if(value!==null&&(!Number.isInteger(value)||value<1||value>(label==="مدة الفيديو"?3600:10000)))throw new Error("قيمة "+label+" غير صحيحة.");
+      }
+      if(payload.duration_seconds!==null&&payload.creative_type!=="video")throw new Error("مدة الثواني مخصصة للمواد من نوع فيديو فقط.");
+      if(["image","video","html5"].includes(payload.creative_type)&&!payload.asset_url)throw new Error("أضف رابط ملف المادة HTTPS لهذا النوع.");
       const r=await api("creative.submit",payload);
       if(!r.result?.creative?.id)throw new Error("لم يصل تأكيد تسجيل المادة.");
       notify("creative-message","تم تسجيل المادة الإعلانية وإرسالها إلى قائمة المراجعة. لم يتم نشرها تلقائيًا.","success");
@@ -87,7 +100,8 @@
     if(countryCodes.some(x=>!/^[A-Z]{2}$/.test(x))){notify("target-message","اكتب رموز الدول بصيغة ISO من حرفين، مثل EG, SA, AE.","error");btn.disabled=false;btn.textContent="حفظ إعدادات الاستهداف";return}
     try{
       const campaignId=String(d.get("campaign_id")||"");
-      const placementKeys=[...document.querySelectorAll('input[name="placement_keys"]:checked')].map(x=>x.value);
+      if(!campaignId)throw new Error("اختر الحملة أولًا.");
+      const placementKeys=[...new Set([...document.querySelectorAll('input[name="placement_keys"]:checked')].map(x=>x.value).filter(Boolean))];
       if(!placementKeys.length)throw new Error("اختر موضعًا إعلانيًا واحدًا على الأقل.");
       const placementResult=await api("placements.save",{campaign_id:campaignId,placement_keys:placementKeys});
       if(placementResult.result?.success!==true)throw new Error("تعذر حفظ مواضع الإعلان.");
