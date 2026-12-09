@@ -14,8 +14,12 @@
     if(window.AQX_ADVERTISER_READY && await window.AQX_ADVERTISER_READY !== true)return;
     const valid=await window.AQXAdvertisingSessionGuard.start(true);if(!valid)return;
     try{
-      const result=await call("campaign.reporting");
-      const rows=Array.isArray(result.result)?result.result:[];
+      const [reporting,campaignList]=await Promise.all([
+        call("campaign.reporting"),
+        call("campaign.list")
+      ]);
+      const rows=Array.isArray(reporting.result)?reporting.result:[];
+      const campaigns=Array.isArray(campaignList.result)?campaignList.result:[];
       const totals=rows.reduce((a,r)=>({
         spend:a.spend+(Number(r.spend)||0),
         impressions:a.impressions+(Number(r.impressions)||0),
@@ -27,9 +31,7 @@
       set("dashboard-clicks",fmt(totals.clicks));
       set("dashboard-conversions",fmt(totals.conversions));
       set("dashboard-metric-note",rows.length?"إجمالي النتائج المسجلة في نظام القياس":"لا توجد نتائج مسجلة حتى الآن");
-      const id=result.identifiers?.advertiser_id;
-      if(id)set("advertiser-id-value",id);
-      set("dashboard-campaign-count",String(rows.length));
+      set("dashboard-campaign-count",String(campaigns.length));
     }catch(error){
       set("dashboard-metric-note","تعذر تحميل التقارير: "+(error.message||"خطأ اتصال"));
     }
