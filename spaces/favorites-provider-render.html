@@ -40,11 +40,13 @@
       const ins=template.content.querySelector("ins");
       const providerScript=template.content.querySelector('script[src*="data527.click/js/responsive.js"]');
       if(!ins||!providerScript)throw new Error("approved_provider_tag_invalid");
-      root.replaceChildren(ins);
+      // Keep the provider script inside its original <ins> container.
+      // Some ad providers resolve the placement from document.currentScript.parentNode.
       const script=document.createElement("script");
       script.src=providerScript.getAttribute("src");
       script.async=true;
-      document.body.appendChild(script);
+      ins.appendChild(script);
+      root.replaceChildren(ins);
     }else if(ad.image_url){
       const link=document.createElement("a");link.href=ad.click_url||"#";link.target="_blank";link.rel="noopener noreferrer sponsored";
       const img=document.createElement("img");img.src=ad.image_url;img.alt=ad.title||"Advertisement";img.width=300;img.height=250;
