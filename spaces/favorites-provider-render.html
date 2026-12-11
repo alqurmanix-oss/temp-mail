@@ -48,16 +48,60 @@
       root.replaceChildren(ins);
       // Insert only after the placement is connected to the live document.
       ins.appendChild(script);
+      script.addEventListener("load",()=>console.info("AQX provider script loaded"));
+      script.addEventListener("error",()=>{console.error("AQX provider script failed to load");showStatus("تعذر تحميل الإعلان من المزود")});
     }else if(ad.image_url){
       const link=document.createElement("a");link.href=ad.click_url||"#";link.target="_blank";link.rel="noopener noreferrer sponsored";
       const img=document.createElement("img");img.src=ad.image_url;img.alt=ad.title||"Advertisement";img.width=300;img.height=250;
       link.append(img);root.replaceChildren(link);
       link.addEventListener("click",()=>{send({action:"track",event_type:"click",tracking_token:result.tracking_token,visibility_ratio:1,visible_ms:1200}).catch(()=>{})});
     }else{root.replaceChildren();return}
-    let started=0,impressionSent=false,qualifiedSent=false;
+    let started=0,impressionSent=false,qualifiedSent=false,creativeReady=ad.creative_type!=="html_tag",creativeTimer=null;
+    const showStatus=message=>{let s=document.getElementById("status");if(!s){s=document.createElement("span");s.id="status";root.appendChild(s)}s.textContent=message};
+    const hasVisibleCreative=()=>{
+      const candidates=root.querySelectorAll("iframe,img,video,object,embed,canvas,svg,a[href]");
+      for(const el of candidates){
+        if(el===script)continue;
+        const r=el.getBoundingClientRect();
+        if(r.width>20&&r.height>20)return true;
+      }
+      return false;
+    };
+    const verifyCreative=()=>{
+      if(creativeReady||ad.creative_type!=="html_tag")return;
+      if(hasVisibleCreative()){
+        creativeReady=true;
+        if(creativeTimer){clearTimeout(creativeTimer);creativeTimer=null}
+        console.info("AQX provider creative detected",{
+          width:ins.getBoundingClientRect().width,
+          height:ins.getBoundingClientRect().height,
+          elements:ins.querySelectorAll("iframe,img,video,object,embed,canvas,svg,a[href]").length
+        });
+      }
+    };
+    if(ad.creative_type==="html_tag"){
+      const mutationObserver=new MutationObserver(verifyCreative);
+      mutationObserver.observe(ins,{childList:true,subtree:true,attributes:true});
+      verifyCreative();
+      creativeTimer=setTimeout(()=>{
+        verifyCreative();
+        if(!creativeReady){
+          const rect=ins.getBoundingClientRect();
+          console.error("AQX provider did not render a visible creative",{
+            scriptLoaded:script.isConnected&&script.dataset.loaded==="true",
+            width:rect.width,height:rect.height,
+            childElements:ins.children.length,
+            iframeCount:ins.querySelectorAll("iframe").length,
+            imageCount:ins.querySelectorAll("img").length
+          });
+          showStatus("لم يظهر محتوى الإعلان من المزود");
+        }
+      },12000);
+      script.addEventListener("load",()=>{script.dataset.loaded="true";verifyCreative()},{once:true});
+    }
     const observer=new IntersectionObserver(entries=>{
       const entry=entries[0];
-      if(entry.isIntersecting&&entry.intersectionRatio>=0.5){
+      if(creativeReady&&entry.isIntersecting&&entry.intersectionRatio>=0.5){
         if(!started)started=Date.now();
         if(!impressionSent){impressionSent=true;send({action:"track",event_type:"impression",tracking_token:result.tracking_token,visibility_ratio:entry.intersectionRatio,visible_ms:0}).catch(()=>{})}
         if(!qualifiedSent&&Date.now()-started>=1000){qualifiedSent=true;send({action:"track",event_type:"qualified_impression",tracking_token:result.tracking_token,visibility_ratio:entry.intersectionRatio,visible_ms:Date.now()-started}).catch(()=>{})}
