@@ -43,10 +43,11 @@
       // Keep the provider script inside its original <ins> container.
       // Some ad providers resolve the placement from document.currentScript.parentNode.
       const script=document.createElement("script");
-      script.src=providerScript.getAttribute("src");
+      script.src=new URL(providerScript.getAttribute("src"), location.href).href;
       script.async=true;
-      ins.appendChild(script);
       root.replaceChildren(ins);
+      // Insert only after the placement is connected to the live document.
+      ins.appendChild(script);
     }else if(ad.image_url){
       const link=document.createElement("a");link.href=ad.click_url||"#";link.target="_blank";link.rel="noopener noreferrer sponsored";
       const img=document.createElement("img");img.src=ad.image_url;img.alt=ad.title||"Advertisement";img.width=300;img.height=250;
