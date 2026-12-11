@@ -63,7 +63,9 @@
       for(const el of candidates){
         if(el===script)continue;
         const r=el.getBoundingClientRect();
-        const tag=el.tagName.toLowerCase();\n        const bg=getComputedStyle(el).backgroundImage;\n        if(r.width>20&&r.height>20&&(["iframe","img","video","object","embed","canvas","svg"].includes(tag)||(bg&&bg!=="none")))return true;
+        const tag=el.tagName.toLowerCase();
+        const bg=getComputedStyle(el).backgroundImage;
+        if(r.width>20&&r.height>20&&(["iframe","img","video","object","embed","canvas","svg"].includes(tag)||(bg&&bg!=="none")))return true;
       }
       return false;
     };
