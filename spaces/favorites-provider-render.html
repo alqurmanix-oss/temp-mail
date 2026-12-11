@@ -59,11 +59,11 @@
     let started=0,impressionSent=false,qualifiedSent=false,creativeReady=ad.creative_type!=="html_tag",creativeTimer=null;
     const showStatus=message=>{let s=document.getElementById("status");if(!s){s=document.createElement("span");s.id="status";root.appendChild(s)}s.textContent=message};
     const hasVisibleCreative=()=>{
-      const candidates=root.querySelectorAll("iframe,img,video,object,embed,canvas,svg,a[href]");
+      const candidates=root.querySelectorAll("iframe,img,video,object,embed,canvas,svg,*");
       for(const el of candidates){
         if(el===script)continue;
         const r=el.getBoundingClientRect();
-        if(r.width>20&&r.height>20)return true;
+        const tag=el.tagName.toLowerCase();\n        const bg=getComputedStyle(el).backgroundImage;\n        if(r.width>20&&r.height>20&&(["iframe","img","video","object","embed","canvas","svg"].includes(tag)||(bg&&bg!=="none")))return true;
       }
       return false;
     };
@@ -75,7 +75,7 @@
         console.info("AQX provider creative detected",{
           width:ins.getBoundingClientRect().width,
           height:ins.getBoundingClientRect().height,
-          elements:ins.querySelectorAll("iframe,img,video,object,embed,canvas,svg,a[href]").length
+          elements:ins.querySelectorAll("iframe,img,video,object,embed,canvas,svg").length
         });
       }
     };
