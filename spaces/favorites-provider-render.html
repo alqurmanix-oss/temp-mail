@@ -56,7 +56,7 @@
       link.append(img);root.replaceChildren(link);
       link.addEventListener("click",()=>{send({action:"track",event_type:"click",tracking_token:result.tracking_token,visibility_ratio:1,visible_ms:1200}).catch(()=>{})});
     }else{root.replaceChildren();return}
-    let started=0,impressionSent=false,qualifiedSent=false,creativeReady=ad.creative_type!=="html_tag",creativeTimer=null;
+    let started=0,impressionSent=false,qualifiedSent=false,creativeReady=ad.creative_type!=="html_tag",creativeTimer=null,observer=null;
     const showStatus=message=>{let s=document.getElementById("status");if(!s){s=document.createElement("span");s.id="status";root.appendChild(s)}s.textContent=message};
     const hasVisibleCreative=()=>{
       const candidates=root.querySelectorAll("iframe,img,video,object,embed,canvas,svg,*");
@@ -74,6 +74,7 @@
       if(hasVisibleCreative()){
         creativeReady=true;
         if(creativeTimer){clearTimeout(creativeTimer);creativeTimer=null}
+        if(observer){observer.unobserve(root);observer.observe(root)}
         console.info("AQX provider creative detected",{
           width:ins.getBoundingClientRect().width,
           height:ins.getBoundingClientRect().height,
@@ -101,7 +102,7 @@
       },12000);
       script.addEventListener("load",()=>{script.dataset.loaded="true";verifyCreative()},{once:true});
     }
-    const observer=new IntersectionObserver(entries=>{
+    observer=new IntersectionObserver(entries=>{
       const entry=entries[0];
       if(creativeReady&&entry.isIntersecting&&entry.intersectionRatio>=0.5){
         if(!started)started=Date.now();
