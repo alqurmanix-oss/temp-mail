@@ -62,13 +62,22 @@ html,body{width:300px;height:250px;margin:0;padding:0;overflow:hidden;background
     let started=0,impressionSent=false,qualifiedSent=false,creativeReady=ad.creative_type!=="html_tag",creativeTimer=null,observer=null;
     const showStatus=message=>{let s=document.getElementById("status");if(!s){s=document.createElement("span");s.id="status";root.appendChild(s)}s.textContent=message};
     const hasVisibleCreative=()=>{
-      const candidates=root.querySelectorAll("iframe,img,video,object,embed,canvas,svg,*");
+      // Some provider tags append their creative beside the placement node,
+      // directly under body. Inspect the complete isolated renderer document.
+      const candidates=document.body.querySelectorAll("iframe,img,video,object,embed,canvas,svg");
       for(const el of candidates){
-        if(el===providerScriptEl)continue;
+        if(el===providerScriptEl||!el.isConnected)continue;
         const r=el.getBoundingClientRect();
-        const tag=el.tagName.toLowerCase();
-        const bg=getComputedStyle(el).backgroundImage;
-        if(r.width>20&&r.height>20&&(["iframe","img","video","object","embed","canvas","svg"].includes(tag)||(bg&&bg!=="none")))return true;
+        const style=getComputedStyle(el);
+        const visible=style.display!=="none"&&style.visibility!=="hidden"&&Number(style.opacity||1)>0;
+        const inViewport=r.right>0&&r.bottom>0&&r.left<innerWidth&&r.top<innerHeight;
+        if(visible&&inViewport&&r.width>20&&r.height>20)return true;
+      }
+      const backgrounds=document.body.querySelectorAll("[style*='background'],[class]");
+      for(const el of backgrounds){
+        if(el===root||el.closest("#status")||!el.isConnected)continue;
+        const r=el.getBoundingClientRect(),style=getComputedStyle(el);
+        if(style.display!=="none"&&style.visibility!=="hidden"&&style.backgroundImage!=="none"&&r.width>20&&r.height>20&&r.right>0&&r.bottom>0&&r.left<innerWidth&&r.top<innerHeight)return true;
       }
       return false;
     };
@@ -89,7 +98,7 @@ html,body{width:300px;height:250px;margin:0;padding:0;overflow:hidden;background
       // Providers may inject their iframe beside the <ins>, not inside it.
       // Observe the whole renderer root because the detector scans the whole root.
       const mutationObserver=new MutationObserver(verifyCreative);
-      mutationObserver.observe(root,{childList:true,subtree:true,attributes:true});
+      mutationObserver.observe(document.body,{childList:true,subtree:true,attributes:true});
       verifyCreative();
       creativeTimer=setTimeout(()=>{
         verifyCreative();
