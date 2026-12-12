@@ -6,10 +6,10 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>AQX Ad Renderer</title>
 <style>
-*{box-sizing:border-box}html,body{width:300px;height:250px;margin:0;padding:0;overflow:hidden;background:transparent}
+html,body{width:300px;height:250px;margin:0;padding:0;overflow:hidden;background:transparent}
 #root{width:300px;height:250px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-#root iframe,#root img{display:block;width:300px;height:250px;border:0}
-#root a{display:block;width:300px;height:250px}
+#root > a{display:block;width:300px;height:250px}
+#root > a > img{display:block;width:300px;height:250px;border:0}
 #status{font:12px Arial,sans-serif;color:#777}
 </style>
 </head>
