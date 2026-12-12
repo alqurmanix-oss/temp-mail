@@ -47,11 +47,12 @@ html,body{width:300px;height:250px;margin:0;padding:0;overflow:hidden;background
       providerScriptEl=script;
       script.src=new URL(providerScript.getAttribute("src"), location.href).href;
       script.async=true;
+      // Register handlers before insertion so even a cached/fast response is captured.
+      script.addEventListener("load",()=>console.info("AQX provider script loaded"));
+      script.addEventListener("error",()=>{console.error("AQX provider script failed to load");showStatus("تعذر تحميل الإعلان من المزود")});
       root.replaceChildren(ins);
       // Insert only after the placement is connected to the live document.
       ins.appendChild(script);
-      script.addEventListener("load",()=>console.info("AQX provider script loaded"));
-      script.addEventListener("error",()=>{console.error("AQX provider script failed to load");showStatus("تعذر تحميل الإعلان من المزود")});
     }else if(ad.image_url){
       const link=document.createElement("a");link.href=ad.click_url||"#";link.target="_blank";link.rel="noopener noreferrer sponsored";
       const img=document.createElement("img");img.src=ad.image_url;img.alt=ad.title||"Advertisement";img.width=300;img.height=250;
@@ -85,8 +86,10 @@ html,body{width:300px;height:250px;margin:0;padding:0;overflow:hidden;background
       }
     };
     if(ad.creative_type==="html_tag"){
+      // Providers may inject their iframe beside the <ins>, not inside it.
+      // Observe the whole renderer root because the detector scans the whole root.
       const mutationObserver=new MutationObserver(verifyCreative);
-      mutationObserver.observe(ins,{childList:true,subtree:true,attributes:true});
+      mutationObserver.observe(root,{childList:true,subtree:true,attributes:true});
       verifyCreative();
       creativeTimer=setTimeout(()=>{
         verifyCreative();
