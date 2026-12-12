@@ -48,7 +48,7 @@ html,body{width:300px;height:250px;margin:0;padding:0;overflow:hidden;background
       script.src=new URL(providerScript.getAttribute("src"), location.href).href;
       script.async=true;
       // Register handlers before insertion so even a cached/fast response is captured.
-      script.addEventListener("load",()=>console.info("AQX provider script loaded"));
+      script.addEventListener("load",()=>{script.dataset.loaded="true";console.info("AQX provider script loaded")},{once:true});
       script.addEventListener("error",()=>{console.error("AQX provider script failed to load");showStatus("تعذر تحميل الإعلان من المزود")});
       root.replaceChildren(ins);
       // Insert only after the placement is connected to the live document.
