@@ -41,18 +41,17 @@ html,body{width:300px;height:250px;margin:0;padding:0;overflow:hidden;background
       const ins=template.content.querySelector("ins");
       const providerScript=template.content.querySelector('script[src*="data527.click/js/responsive.js"]');
       if(!ins||!providerScript)throw new Error("approved_provider_tag_invalid");
-      // Keep the provider script inside its original <ins> container.
-      // Some ad providers resolve the placement from document.currentScript.parentNode.
+      // Preserve the provider's original tag structure: the script is the
+      // immediate sibling after <ins>. Many ad loaders locate the slot through
+      // document.currentScript.previousElementSibling.
       const script=document.createElement("script");
       providerScriptEl=script;
       script.src=new URL(providerScript.getAttribute("src"), location.href).href;
       script.async=true;
-      // Register handlers before insertion so even a cached/fast response is captured.
       script.addEventListener("load",()=>{script.dataset.loaded="true";console.info("AQX provider script loaded")},{once:true});
-      script.addEventListener("error",()=>{console.error("AQX provider script failed to load");showStatus("تعذر تحميل الإعلان من المزود")});
-      root.replaceChildren(ins);
-      // Insert only after the placement is connected to the live document.
-      ins.appendChild(script);
+      script.addEventListener("error",()=>{console.error("AQX provider script failed to load");showStatus("تعذر تحميل الإعلان من المزود")},{once:true});
+      // Place both nodes in their original order before loading the provider.
+      root.replaceChildren(ins,script);
     }else if(ad.image_url){
       const link=document.createElement("a");link.href=ad.click_url||"#";link.target="_blank";link.rel="noopener noreferrer sponsored";
       const img=document.createElement("img");img.src=ad.image_url;img.alt=ad.title||"Advertisement";img.width=300;img.height=250;
