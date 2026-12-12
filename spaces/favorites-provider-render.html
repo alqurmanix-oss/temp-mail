@@ -102,7 +102,7 @@
           showStatus("لم يظهر محتوى الإعلان من المزود");
         }
       },12000);
-      script.addEventListener("load",()=>{script.dataset.loaded="true";verifyCreative()},{once:true});
+      providerScriptEl.addEventListener("load",()=>{providerScriptEl.dataset.loaded="true";verifyCreative()},{once:true});
     }
     observer=new IntersectionObserver(entries=>{
       const entry=entries[0];
