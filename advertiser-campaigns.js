@@ -4,14 +4,20 @@
   const IDENTITY_KEY = "sb_publishable_4DCXObCqPUoNnI8ANOo8dA_nRAg0y5_";
   const API_URL = "https://rtrqvxurtcefxxbuqjgf.supabase.co/functions/v1/aqx-advertiser-api";
   const $ = id => document.getElementById(id);
-  const money = value => value == null || value === "" ? "—" :
-    new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(value)) + " USD";
+  const money = (value, currency = "USD") => {
+    if (value == null || value === "" || !Number.isFinite(Number(value))) return "—";
+    const code = /^[A-Z]{3}$/.test(String(currency || "").toUpperCase()) ? String(currency).toUpperCase() : "USD";
+    try { return new Intl.NumberFormat("ar-EG", { style: "currency", currency: code, minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(value)); }
+    catch (_) { return new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(value)) + " " + code; }
+  };
   const statuses = {
     draft: "مسودة", pending_review: "قيد المراجعة", approved: "معتمدة",
     scheduled: "مجدولة", active: "نشطة", paused: "متوقفة مؤقتًا",
     completed: "مكتملة", rejected: "مرفوضة", archived: "مؤرشفة"
   };
   let busy = false;
+  let allCampaigns = [];
+  let campaignLoadSequence = 0;
 
   function message(text, kind = "info") {
     const el = $("campaign-message");
@@ -65,7 +71,7 @@
       const cells = [
         row.campaign_name || "—",
         ({awareness:"الوعي",traffic:"الزيارات",leads:"العملاء المحتملون",sales:"المبيعات",app_installs:"تثبيت التطبيقات",engagement:"التفاعل"})[row.objective] || row.objective || "—",
-        money(row.total_budget || row.daily_budget),
+        money(row.total_budget ?? row.daily_budget, row.currency),
         statuses[row.status] || row.status || "—",
         row.created_at ? new Date(row.created_at).toLocaleDateString("ar-EG") : "—"
       ];
@@ -78,18 +84,35 @@
     }
   }
   async function loadCampaigns() {
+    const sequence = ++campaignLoadSequence;
     const body = $("campaign-rows");
     body.innerHTML = '<tr><td colspan="5" class="empty">جارٍ تحميل الحملات…</td></tr>';
     try {
       const result = await api("campaign.list");
-      renderRows(result.result);
-      $("campaign-count").textContent = Array.isArray(result.result) ? String(result.result.length) : "0";
+      if (sequence !== campaignLoadSequence) return;
+      allCampaigns = Array.isArray(result.result) ? result.result : [];
+      applyCampaignFilters();
+      $("campaign-count").textContent = String(allCampaigns.length);
     } catch (error) {
+      if (sequence !== campaignLoadSequence) return;
       body.innerHTML = "";
       const tr = document.createElement("tr"), td = document.createElement("td");
       td.colSpan = 5; td.className = "empty"; td.textContent = error.message;
       tr.appendChild(td); body.appendChild(tr);
     }
+  }
+  function applyCampaignFilters() {
+    const query = ($("campaign-search")?.value || "").trim().toLocaleLowerCase("ar");
+    const status = $("campaign-status-filter")?.value || "";
+    const filtered = allCampaigns.filter(row => {
+      const searchable = [row.campaign_name, row.objective, statuses[row.status], row.status]
+        .filter(Boolean).join(" ").toLocaleLowerCase("ar");
+      return (!query || searchable.includes(query)) && (!status || row.status === status);
+    });
+    renderRows(filtered);
+    const count = $("campaign-count");
+    if (count) count.textContent = filtered.length === allCampaigns.length
+      ? String(allCampaigns.length) : filtered.length + " / " + allCampaigns.length;
   }
   async function init() {
     if (!window.supabase?.createClient) {
@@ -127,8 +150,18 @@
       bid_amount: data.get("bid_amount") ? Number(data.get("bid_amount")) : null,
       landing_url: String(data.get("landing_url") || "").trim() || null
     };
-    if ([payload.daily_budget,payload.total_budget,payload.bid_amount].some(v => v !== null && (!Number.isFinite(v) || v < 0 || Math.round(v*100)!==v*100))) {
-      message("أدخل مبالغ صحيحة بدقة منزلتين عشريتين.", "error"); return;
+    if (payload.campaign_name.length < 2 || payload.campaign_name.length > 160) {
+      message("اسم الحملة يجب أن يكون بين حرفين و160 حرفًا.", "error"); return;
+    }
+    if (!["awareness","traffic","leads","sales","app_installs","engagement"].includes(payload.objective) || !["cpm","cpc","cpa","cpv","fixed"].includes(payload.buying_model)) {
+      message("تحقق من هدف الحملة ونموذج الشراء.", "error"); return;
+    }
+    if ([payload.daily_budget,payload.total_budget,payload.bid_amount].some(v => v !== null && (!Number.isFinite(v) || v < 0 || !/^\d+(?:\.\d{1,2})?$/.test(String(v))))) {
+      message("أدخل مبالغ صحيحة بدقة منزلتين عشريتين كحد أقصى.", "error"); return;
+    }
+    if (payload.landing_url) {
+      try { const url = new URL(payload.landing_url); if (url.protocol !== "https:" || url.username || url.password) throw new Error(); }
+      catch (_) { message("رابط الوجهة يجب أن يكون HTTPS صالحًا دون بيانات دخول مضمّنة.", "error"); return; }
     }
     busy = true;
     const button = $("campaign-submit");
@@ -147,5 +180,7 @@
     }
   });
   $("campaign-refresh").addEventListener("click", loadCampaigns);
+  $("campaign-search")?.addEventListener("input", applyCampaignFilters);
+  $("campaign-status-filter")?.addEventListener("change", applyCampaignFilters);
   init().catch(error => message(error.message || "تعذر تهيئة لوحة الحملات.", "error"));
 })();
