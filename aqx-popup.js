@@ -135,15 +135,14 @@
     function button(cls, text, href, event, target) {
       if (!href) return;
       var a = el('a', 'btn ' + cls, text);
-      a.href = href;
-      a.target = target || '_blank';
-      a.rel = 'noopener';
-      a.addEventListener('click', function (e) {
+      /* رابط الحجز ثابت ومباشر؛ لا يعتمد على إعدادات بلوجر أو رابط قديم */
+      a.href = event === 'book'
+        ? 'https://ads.alqurmanix.com/aqx-booking.html'
+        : href;
+      a.target = event === 'book' ? '_top' : (target || '_blank');
+      a.rel = 'noopener noreferrer';
+      a.addEventListener('click', function () {
         track(event, null);
-        if (event === 'book') {
-          e.preventDefault();
-          window.top.location.assign('https://ads.alqurmanix.com/aqx-booking.html');
-        }
       });
       btns.appendChild(a);
     }
