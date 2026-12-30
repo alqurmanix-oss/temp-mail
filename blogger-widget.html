@@ -5,35 +5,23 @@
   if (window.__AQX_BLOGGER_LOADER__) return;
   window.__AQX_BLOGGER_LOADER__ = true;
 
-  var CDN = 'https://cdn.jsdelivr.net/gh/alqurmanix-oss/temp-mail@main/';
-  var RAW = 'https://raw.githubusercontent.com/alqurmanix-oss/temp-mail/main/';
+  /* تحميل المحرك مباشرة من GitHub RAW لتجنب نسخة CDN القديمة */
+  var ENGINE = 'https://raw.githubusercontent.com/alqurmanix-oss/temp-mail/main/aqx-popup.js';
 
-  function loadEngine(url, fallback) {
-    var s = document.createElement('script');
-    s.src = url + 'aqx-popup.js';
-    s.async = true;
-    s.onload = function () {
-      if (window.AQX && typeof window.AQX.open === 'function') {
-        window.AQX.open();
-        fetch(url + 'aqx-ads.json', { cache: 'no-store' })
-          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-          .then(function (settings) { if (window.AQX) window.AQX.update(settings); })
-          .catch(function (e) { console.warn('[AQX] Config unavailable; popup remains active.', e); });
-      } else {
-        window.__AQX_BLOGGER_LOADER__ = false;
-      }
-    };
-    s.onerror = function () {
-      s.remove();
-      if (fallback) loadEngine(RAW, false);
-      else {
-        window.__AQX_BLOGGER_LOADER__ = false;
-        console.error('[AQX] Could not load popup engine from CDN or GitHub.');
-      }
-    };
-    (document.head || document.documentElement).appendChild(s);
-  }
-
-  loadEngine(CDN, true);
+  var s = document.createElement('script');
+  s.src = ENGINE + '?v=' + Date.now();
+  s.async = true;
+  s.onload = function () {
+    if (!window.AQX || typeof window.AQX.open !== 'function') {
+      window.__AQX_BLOGGER_LOADER__ = false;
+      console.error('[AQX] تعذر تهيئة محرك الإعلانات.');
+    }
+    /* المحرك يفتح النافذة ويحمّل aqx-ads.json بنفسه؛ لا نكرر الفتح أو الإعدادات هنا */
+  };
+  s.onerror = function () {
+    window.__AQX_BLOGGER_LOADER__ = false;
+    console.error('[AQX] تعذر تحميل محرك الإعلانات من GitHub RAW.');
+  };
+  (document.head || document.documentElement).appendChild(s);
 })();
 </script>
