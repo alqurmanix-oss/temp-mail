@@ -167,7 +167,17 @@
 
   window.AQX = {
     open: open,
-    update: function (next) { data = next || {}; open(); },
+    update: function (next) {
+      /* لا تسمح لإعدادات CDN القديمة باستبدال إعدادات GitHub الأحدث */
+      data = next || {};
+      fetch('https://raw.githubusercontent.com/alqurmanix-oss/temp-mail/main/aqx-ads.json?v=' + Date.now(), { cache: 'no-store' })
+        .then(function (response) {
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          return response.json();
+        })
+        .then(function (settings) { data = settings || {}; open(); })
+        .catch(function () { open(); });
+    },
     destroy: function () { ended = true; close(); font.remove(); }
   };
 
