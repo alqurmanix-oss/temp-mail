@@ -1,17 +1,3 @@
-<!-- نافذة AQX: الصق الكود كله قبل </body> في صفحتك -->
-<template id="aqx-ad">
-<script>
-  atOptions = {
-    'key' : '7cb5ee851918983a5f3b3dea1b44d26c',
-    'format' : 'iframe',
-    'height' : 250,
-    'width' : 300,
-    'params' : {}
-  };
-</script>
-<script data-cfasync="false" src="https://bauval.org/22/7cb5ee851918983a5f3b3dea1b44d26c"></script>
-</template>
-<script>
 (function () {
   'use strict';
 
@@ -29,7 +15,7 @@
      { "advertisers":[ {"id":"1","image":"https://..","link":"https://..","title":"..","start":"2027-01-01","end":"2027-01-31","weight":3,"active":true} ],
        "house":[ نفس الشكل ] }                                                                                   */
 
-  var NETWORK_AD = document.getElementById('aqx-ad').innerHTML;
+  var NETWORK_AD = "<script>atOptions = {'key':'7cb5ee851918983a5f3b3dea1b44d26c','format':'iframe','height':250,'width':300,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/7cb5ee851918983a5f3b3dea1b44d26c\"></script>";
 
   var CSS = `
   :host{all:initial}
@@ -287,4 +273,3 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', auto); else auto();
 })();
-</script>
