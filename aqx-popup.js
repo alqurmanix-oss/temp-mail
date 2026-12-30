@@ -132,16 +132,16 @@
 
     var $ = function (q) { return root.querySelector(q); };
     var btns = $('.btns');
-    function button(cls, text, href, event) {
+    function button(cls, text, href, event, target) {
       if (!href) return;
       var a = el('a', 'btn ' + cls, text);
       a.href = href;
-      a.target = '_blank';
+      a.target = target || '_blank';
       a.rel = 'noopener';
       a.onclick = function () { track(event, null); };
       btns.appendChild(a);
     }
-    button('gold', 'احجز الآن', safeUrl(data.bookingPage || 'https://alqurmanix-oss.github.io/temp-mail/aqx-booking.html'), 'book');
+    button('gold', 'احجز الآن', safeUrl(data.bookingPage || 'https://ads.alqurmanix.com/aqx-booking.html'), 'book', '_self');
     var phone = String(data.whatsapp || '').replace(/\D/g, '');
     button('wa', 'واتساب', phone && 'https://wa.me/' + phone + '?text=' + encodeURIComponent(data.message || ''), 'whatsapp');
 
