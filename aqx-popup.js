@@ -146,7 +146,7 @@
       });
       btns.appendChild(a);
     }
-    button('gold', 'احجز الآن', safeUrl(data.bookingPage || 'https://ads.alqurmanix.com/aqx-booking.html'), 'book', '_top');
+    button('gold', 'احجز الآن', safeUrl(data.bookingPage || 'https://ads.alqurmanix.com/aqx-booking.html'), 'book', '_blank');
     var phone = String(data.whatsapp || '').replace(/\D/g, '');
     button('wa', 'واتساب', phone && 'https://wa.me/' + phone + '?text=' + encodeURIComponent(data.message || ''), 'whatsapp');
 
