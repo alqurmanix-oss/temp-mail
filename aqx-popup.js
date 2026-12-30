@@ -136,7 +136,7 @@
       if (!href) return;
       var a = el('a', 'btn ' + cls, text);
       a.href = href;
-      a.target = cls === 'gold' ? '_self' : '_blank';
+      a.target = '_blank';
       a.rel = 'noopener';
       a.onclick = function () { track(event, null); };
       btns.appendChild(a);
@@ -183,10 +183,7 @@
     destroy: function () { ended = true; close(); font.remove(); }
   };
 
-  /* إظهار النافذة فور تحميل المحرك */
-  open();
-
-  /* جلب أحدث إعدادات الحجز مباشرة من GitHub RAW، دون الاعتماد على نسخة CDN */
+  /* حمّل إعدادات GitHub أولاً، ثم أنشئ النافذة مرة واحدة بالرابط الصحيح */
   fetch('https://raw.githubusercontent.com/alqurmanix-oss/temp-mail/main/aqx-ads.json?v=' + Date.now(), {
     cache: 'no-store'
   })
@@ -199,6 +196,8 @@
       open();
     })
     .catch(function (error) {
-      console.warn('[AQX] Latest settings unavailable; using current settings.', error);
+      console.warn('[AQX] Latest settings unavailable; using fallback settings.', error);
+      data = { bookingPage: 'https://ads.alqurmanix.com/aqx-booking.html' };
+      open();
     });
 })();
