@@ -5,33 +5,35 @@
   if (window.__AQX_BLOGGER_LOADER__) return;
   window.__AQX_BLOGGER_LOADER__ = true;
 
-  var BASE = 'https://raw.githubusercontent.com/alqurmanix-oss/temp-mail/main/';
-  var engine = document.createElement('script');
+  var CDN = 'https://cdn.jsdelivr.net/gh/alqurmanix-oss/temp-mail@main/';
+  var RAW = 'https://raw.githubusercontent.com/alqurmanix-oss/temp-mail/main/';
 
-  engine.src = BASE + 'aqx-popup.js?v=' + Date.now();
-  engine.async = true;
+  function loadEngine(url, fallback) {
+    var s = document.createElement('script');
+    s.src = url + 'aqx-popup.js';
+    s.async = true;
+    s.onload = function () {
+      if (window.AQX && typeof window.AQX.open === 'function') {
+        window.AQX.open();
+        fetch(url + 'aqx-ads.json', { cache: 'no-store' })
+          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+          .then(function (settings) { if (window.AQX) window.AQX.update(settings); })
+          .catch(function (e) { console.warn('[AQX] Config unavailable; popup remains active.', e); });
+      } else {
+        window.__AQX_BLOGGER_LOADER__ = false;
+      }
+    };
+    s.onerror = function () {
+      s.remove();
+      if (fallback) loadEngine(RAW, false);
+      else {
+        window.__AQX_BLOGGER_LOADER__ = false;
+        console.error('[AQX] Could not load popup engine from CDN or GitHub.');
+      }
+    };
+    (document.head || document.documentElement).appendChild(s);
+  }
 
-  engine.onload = function () {
-    fetch(BASE + 'aqx-ads.json?v=' + Date.now(), { cache: 'no-store' })
-      .then(function (response) {
-        if (!response.ok) throw new Error('HTTP ' + response.status);
-        return response.json();
-      })
-      .then(function (settings) {
-        if (window.AQX && typeof window.AQX.update === 'function') {
-          window.AQX.update(settings);
-        }
-      })
-      .catch(function (error) {
-        console.error('[AQX Ads Config]', error);
-      });
-  };
-
-  engine.onerror = function () {
-    console.error('[AQX Ads] تعذر تحميل محرك الإعلانات من GitHub');
-    window.__AQX_BLOGGER_LOADER__ = false;
-  };
-
-  (document.head || document.documentElement).appendChild(engine);
+  loadEngine(CDN, true);
 })();
 </script>
