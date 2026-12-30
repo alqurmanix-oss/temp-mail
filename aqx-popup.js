@@ -140,7 +140,7 @@
         ? 'https://ads.alqurmanix.com/aqx-booking.html'
         : href;
       /* افتح صفحة الحجز كرابط عادي في تبويب مستقل لتجاوز قيود iframe وWebView */
-      a.target = event === 'book' ? '_blank' : (target || '_blank');
+      a.target = event === 'book' ? '_self' : (target || '_blank');
       a.rel = 'noopener noreferrer';
       a.addEventListener('click', function () {
         track(event, null);
