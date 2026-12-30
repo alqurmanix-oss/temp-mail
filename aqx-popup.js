@@ -135,7 +135,9 @@
     function button(cls, text, href, event) {
       if (!href) return;
       var a = el('a', 'btn ' + cls, text);
-      a.href = href; a.target = '_blank'; a.rel = 'noopener';
+      a.href = href;
+      a.target = cls === 'gold' ? '_self' : '_blank';
+      a.rel = 'noopener';
       a.onclick = function () { track(event, null); };
       btns.appendChild(a);
     }
