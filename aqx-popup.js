@@ -141,7 +141,7 @@
       a.onclick = function () { track(event, null); };
       btns.appendChild(a);
     }
-    button('gold', 'احجز الآن', safeUrl(data.bookingPage || '/p/aqx-booking.html'), 'book');
+    button('gold', 'احجز الآن', safeUrl(data.bookingPage || 'https://alqurmanix-oss.github.io/temp-mail/aqx-booking.html'), 'book');
     var phone = String(data.whatsapp || '').replace(/\D/g, '');
     button('wa', 'واتساب', phone && 'https://wa.me/' + phone + '?text=' + encodeURIComponent(data.message || ''), 'whatsapp');
 
