@@ -139,19 +139,11 @@
       a.href = event === 'book'
         ? 'https://ads.alqurmanix.com/aqx-booking.html'
         : href;
-      a.target = event === 'book' ? '_top' : (target || '_blank');
+      /* افتح صفحة الحجز كرابط عادي في تبويب مستقل لتجاوز قيود iframe وWebView */
+      a.target = event === 'book' ? '_blank' : (target || '_blank');
       a.rel = 'noopener noreferrer';
-      a.addEventListener('click', function (e) {
+      a.addEventListener('click', function () {
         track(event, null);
-        if (event === 'book') {
-          e.preventDefault();
-          var destination = 'https://ads.alqurmanix.com/aqx-booking.html';
-          try {
-            window.top.location.assign(destination);
-          } catch (err) {
-            window.location.assign(destination);
-          }
-        }
       });
       btns.appendChild(a);
     }
