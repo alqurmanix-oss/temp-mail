@@ -138,16 +138,12 @@
       a.href = href;
       a.target = target || '_blank';
       a.rel = 'noopener';
-      a.addEventListener('click', function (e) {
+      a.addEventListener('click', function () {
         track(event, null);
-        if (target === '_self') {
-          e.preventDefault();
-          window.location.assign(href);
-        }
       });
       btns.appendChild(a);
     }
-    button('gold', 'احجز الآن', safeUrl(data.bookingPage || 'https://ads.alqurmanix.com/aqx-booking.html'), 'book', '_self');
+    button('gold', 'احجز الآن', safeUrl(data.bookingPage || 'https://ads.alqurmanix.com/aqx-booking.html'), 'book', '_top');
     var phone = String(data.whatsapp || '').replace(/\D/g, '');
     button('wa', 'واتساب', phone && 'https://wa.me/' + phone + '?text=' + encodeURIComponent(data.message || ''), 'whatsapp');
 
