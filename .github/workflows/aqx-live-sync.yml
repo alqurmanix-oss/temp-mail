@@ -23,8 +23,6 @@ jobs:
     steps:
       - name: Send signed GitHub update to AQX Realtime
         env:
-          ACTIONS_ID_TOKEN_REQUEST_URL: ${{ secrets.ACTIONS_ID_TOKEN_REQUEST_URL }}
-          ACTIONS_ID_TOKEN_REQUEST_TOKEN: ${{ secrets.ACTIONS_ID_TOKEN_REQUEST_TOKEN }}
           COMMIT_SHA: ${{ github.sha }}
         run: |
           set -euo pipefail
