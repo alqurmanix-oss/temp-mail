@@ -139,14 +139,14 @@
       a.href = event === 'book'
         ? 'https://ads.alqurmanix.com/aqx-booking.html'
         : href;
-      a.target = target || '_blank';
+      a.target = event === 'book' ? '_top' : (target || '_blank');
       a.rel = 'noopener noreferrer';
       a.addEventListener('click', function () {
         track(event, null);
       });
       btns.appendChild(a);
     }
-    button('gold', 'احجز الآن', safeUrl(data.bookingPage || 'https://ads.alqurmanix.com/aqx-booking.html'), 'book', '_blank');
+    button('gold', 'احجز الآن', 'https://ads.alqurmanix.com/aqx-booking.html', 'book', '_top');
     var phone = String(data.whatsapp || '').replace(/\D/g, '');
     button('wa', 'واتساب', phone && 'https://wa.me/' + phone + '?text=' + encodeURIComponent(data.message || ''), 'whatsapp');
 
