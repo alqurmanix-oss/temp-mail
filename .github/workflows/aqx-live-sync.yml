@@ -1,0 +1,37 @@
+name: AQX Live Ads Sync
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "aqx-popup.js"
+      - "aqx-ads.json"
+      - ".github/workflows/aqx-live-sync.yml"
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: aqx-live-ads-sync
+  cancel-in-progress: true
+
+jobs:
+  broadcast:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send signed GitHub update to AQX Realtime
+        env:
+          ACTIONS_ID_TOKEN_REQUEST_URL: ${{ secrets.ACTIONS_ID_TOKEN_REQUEST_URL }}
+          ACTIONS_ID_TOKEN_REQUEST_TOKEN: ${{ secrets.ACTIONS_ID_TOKEN_REQUEST_TOKEN }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          OIDC_JSON="$(curl -fsS "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=aqx-live-sync" -H "Authorization: Bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}")"
+          OIDC_TOKEN="$(printf '%s' "$OIDC_JSON" | jq -r '.value')"
+          test -n "$OIDC_TOKEN"
+          curl -fsS -X POST "https://rtrqvxurtcefxxbuqjgf.supabase.co/functions/v1/aqx-live-ads-sync" \
+            -H "Authorization: Bearer $OIDC_TOKEN" \
+            -H "Content-Type: application/json" \
+            --data "{\"commit\":\"$COMMIT_SHA\"}"
