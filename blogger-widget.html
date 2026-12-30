@@ -1,68 +1,37 @@
 <script>
 (function () {
   'use strict';
+
+  if (window.__AQX_BLOGGER_LOADER__) return;
+  window.__AQX_BLOGGER_LOADER__ = true;
+
   var BASE = 'https://raw.githubusercontent.com/alqurmanix-oss/temp-mail/main/';
-  var lastCode = '';
-  var lastConfig = '';
+  var engine = document.createElement('script');
 
-  function loadConfig() {
-    return fetch(BASE + 'aqx-ads.json?t=' + Date.now(), { cache: 'no-store' })
-      .then(function (r) {
-        if (!r.ok) throw new Error('تعذر تحميل aqx-ads.json: ' + r.status);
-        return r.text();
+  engine.src = BASE + 'aqx-popup.js?v=' + Date.now();
+  engine.async = true;
+
+  engine.onload = function () {
+    fetch(BASE + 'aqx-ads.json?v=' + Date.now(), { cache: 'no-store' })
+      .then(function (response) {
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        return response.json();
       })
-      .then(function (text) {
-        if (text === lastConfig) return;
-        var data = JSON.parse(text);
-        if (!window.AQX || typeof window.AQX.update !== 'function') {
-          throw new Error('محرك AQX لم يتم تشغيله');
+      .then(function (settings) {
+        if (window.AQX && typeof window.AQX.update === 'function') {
+          window.AQX.update(settings);
         }
-        lastConfig = text;
-        window.AQX.update(data);
-      });
-  }
-
-  function checkEngine() {
-    return fetch(BASE + 'aqx-popup.js?t=' + Date.now(), { cache: 'no-store' })
-      .then(function (r) {
-        if (!r.ok) throw new Error('تعذر تحميل aqx-popup.js: ' + r.status);
-        return r.text();
       })
-      .then(function (code) {
-        if (code === lastCode && window.AQX) return loadConfig();
-        lastCode = code;
-        return new Promise(function (resolve, reject) {
-          var script = document.createElement('script');
-          script.src = BASE + 'aqx-popup.js?v=' + Date.now();
-          script.onload = function () {
-            loadConfig().then(resolve).catch(reject);
-          };
-          script.onerror = function () {
-            reject(new Error('فشل تشغيل aqx-popup.js'));
-          };
-          document.head.appendChild(script);
-        });
+      .catch(function (error) {
+        console.error('[AQX Ads Config]', error);
       });
-  }
+  };
 
-  function start() {
-    checkEngine().catch(function (e) { console.error('[AQX Popup]', e); });
-    setInterval(function () {
-      if (!document.hidden) {
-        loadConfig().catch(function (e) { console.error('[AQX Config]', e); });
-      }
-    }, 90000);
-    setInterval(function () {
-      if (!document.hidden) {
-        checkEngine().catch(function (e) { console.error('[AQX Engine]', e); });
-      }
-    }, 300000);
-  }
+  engine.onerror = function () {
+    console.error('[AQX Ads] تعذر تحميل محرك الإعلانات من GitHub');
+    window.__AQX_BLOGGER_LOADER__ = false;
+  };
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', start);
-  } else {
-    start();
-  }
+  (document.head || document.documentElement).appendChild(engine);
 })();
 </script>
