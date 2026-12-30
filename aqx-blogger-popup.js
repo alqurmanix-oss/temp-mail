@@ -73,6 +73,39 @@
 
   var close = null;
 
+  /* ===== AQX Live Ads: إشعار لحظي بتغيير الإعلان ===== */
+  var LIVE = { started:false, client:null, channel:null, activeRefresh:null };
+  var LIVE_URL = 'https://rtrqvxurtcefxxbuqjgf.supabase.co';
+  var LIVE_KEY = 'sb_publishable_j7nS-Ysu9WjcAOqKQboThQ_sXqr1vQX';
+
+  function startLiveUpdates() {
+    if (LIVE.started) return;
+    LIVE.started = true;
+    function initClient() {
+      if (!window.supabase || !window.supabase.createClient) { LIVE.started = false; return; }
+      try {
+        LIVE.client = window.supabase.createClient(LIVE_URL, LIVE_KEY);
+        LIVE.channel = LIVE.client
+          .channel('aqx:ads:inventory')
+          .on('broadcast', { event: 'ad_inventory_changed' }, function () {
+            if (typeof LIVE.activeRefresh === 'function') LIVE.activeRefresh();
+          })
+          .subscribe(function (status) {
+            if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+              /* يعيد عميل Realtime الاتصال تلقائيًا عند الانقطاع المؤقت */
+            }
+          });
+      } catch (e) { LIVE.started = false; }
+    }
+    if (window.supabase && window.supabase.createClient) { initClient(); return; }
+    var script = document.createElement('script');
+    script.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.50.0/dist/umd/supabase.min.js';
+    script.async = true;
+    script.onload = initClient;
+    script.onerror = function () { LIVE.started = false; };
+    document.head.appendChild(script);
+  }
+
   function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -186,6 +219,7 @@
     close = function (instant, why) {
       if (done) return;
       done = true;
+      if (LIVE.activeRefresh === refreshVisibleAd) LIVE.activeRefresh = null;
       cancelAnimationFrame(raf);
       document.removeEventListener('keydown', onKey);
       document.body.style.overflow = oldOverflow;
@@ -194,6 +228,28 @@
       veil.classList.add('out');
       setTimeout(function () { host.remove(); if (oldFocus && oldFocus.focus) oldFocus.focus(); }, 350);
     };
+
+    var refreshBusy = false, refreshPending = false;
+    function applyLiveChoice(nextChoice) {
+      if (done) return;
+      choice = nextChoice;
+      var liveSlot = $('.slot');
+      liveSlot.textContent = '';
+      fillSlot(liveSlot, choice);
+      track('view', choice.source, choice.ad && (choice.ad.ad_id || choice.ad.id), choice.tracking_token);
+    }
+    function refreshVisibleAd() {
+      if (done) return;
+      if (refreshBusy) { refreshPending = true; return; }
+      refreshBusy = true;
+      loadData().then(function (latest) {
+        if (!done) applyLiveChoice(choose(latest || {}));
+      }).finally(function () {
+        refreshBusy = false;
+        if (refreshPending && !done) { refreshPending = false; refreshVisibleAd(); }
+      });
+    }
+    LIVE.activeRefresh = refreshVisibleAd;
 
     $('.x').onclick = function () { close(false, 'close'); };
     $('.slot').onpointerenter = function () { holding = true; };
@@ -217,6 +273,7 @@
   }
 
   function auto() {
+    startLiveUpdates();
     var font = el('link');
     font.rel = 'stylesheet';
     font.href = 'https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Reem+Kufi:wght@700&display=swap';
