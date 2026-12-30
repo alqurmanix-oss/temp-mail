@@ -137,7 +137,7 @@
       var a = el('a', 'btn ' + cls, text);
       /* رابط الحجز ثابت ومباشر؛ لا يعتمد على إعدادات بلوجر أو رابط قديم */
       a.href = event === 'book'
-        ? 'https://ads.alqurmanix.com/aqx-booking.html'
+        ? 'https://alqurmanix-oss.github.io/temp-mail/aqx-booking.html'
         : href;
       /* افتح صفحة الحجز كرابط عادي في تبويب مستقل لتجاوز قيود iframe وWebView */
       a.target = event === 'book' ? '_self' : (target || '_blank');
@@ -147,7 +147,7 @@
       });
       btns.appendChild(a);
     }
-    button('gold', 'احجز الآن', 'https://ads.alqurmanix.com/aqx-booking.html', 'book', '_top');
+    button('gold', 'احجز الآن', 'https://alqurmanix-oss.github.io/temp-mail/aqx-booking.html', 'book', '_top');
     var phone = String(data.whatsapp || '').replace(/\D/g, '');
     button('wa', 'واتساب', phone && 'https://wa.me/' + phone + '?text=' + encodeURIComponent(data.message || ''), 'whatsapp');
 
@@ -203,7 +203,7 @@
     })
     .catch(function (error) {
       console.warn('[AQX] Latest settings unavailable; using fallback settings.', error);
-      data = { bookingPage: 'https://ads.alqurmanix.com/aqx-booking.html' };
+      data = { bookingPage: 'https://alqurmanix-oss.github.io/temp-mail/aqx-booking.html' };
       open();
     });
 })();
