@@ -148,13 +148,13 @@
   function fillSlot(slot, choice) {
     if (choice.source === 'network') {
       var fallback = el('iframe'); fallback.title = 'إعلان'; fallback.setAttribute('scrolling','no');
-      fallback.setAttribute('sandbox','allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox'); fallback.referrerPolicy='no-referrer';
+      fallback.setAttribute('sandbox','allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox');
       fallback.srcdoc='<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;overflow:hidden">'+NETWORK_AD+'</body></html>';
       slot.appendChild(fallback); return;
     }
     if (choice.ad && choice.ad.creative_type === 'html_tag' && choice.ad.embed_code) {
       var tagFrame=el('iframe'); tagFrame.title='إعلان'; tagFrame.setAttribute('scrolling','no');
-      tagFrame.setAttribute('sandbox','allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox'); tagFrame.referrerPolicy='no-referrer';
+      tagFrame.setAttribute('sandbox','allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox');
       tagFrame.srcdoc='<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;overflow:hidden">'+choice.ad.embed_code+'</body></html>';
       slot.appendChild(tagFrame); return;
     }
