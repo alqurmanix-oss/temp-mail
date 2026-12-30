@@ -171,6 +171,22 @@
     destroy: function () { ended = true; close(); font.remove(); }
   };
 
-  /* إظهار النافذة فور تحميل المحرك، حتى قبل وصول ملف الإعدادات */
+  /* إظهار النافذة فور تحميل المحرك */
   open();
+
+  /* جلب أحدث إعدادات الحجز مباشرة من GitHub RAW، دون الاعتماد على نسخة CDN */
+  fetch('https://raw.githubusercontent.com/alqurmanix-oss/temp-mail/main/aqx-ads.json?v=' + Date.now(), {
+    cache: 'no-store'
+  })
+    .then(function (response) {
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      return response.json();
+    })
+    .then(function (settings) {
+      data = settings || {};
+      open();
+    })
+    .catch(function (error) {
+      console.warn('[AQX] Latest settings unavailable; using current settings.', error);
+    });
 })();
