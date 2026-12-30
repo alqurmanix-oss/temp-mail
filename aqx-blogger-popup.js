@@ -209,7 +209,6 @@
       track('book_send', choice.source);
     };
     document.addEventListener('keydown', onKey);
-    track('view', choice.source, choice.ad && choice.ad.id);
     raf = requestAnimationFrame(tick);
   }
 
