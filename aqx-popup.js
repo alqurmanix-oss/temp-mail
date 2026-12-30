@@ -170,4 +170,7 @@
     update: function (next) { data = next || {}; open(); },
     destroy: function () { ended = true; close(); font.remove(); }
   };
+
+  /* إظهار النافذة فور تحميل المحرك، حتى قبل وصول ملف الإعدادات */
+  open();
 })();
