@@ -1,0 +1,217 @@
+/* محرك نافذة القرمانى إكس AQX */
+(function () {
+  'use strict';
+  if (window.AQX && window.AQX.destroy) window.AQX.destroy();
+
+  var DURATION = 10000;
+  var data = {}, host = null, timer = null, ended = false;
+
+  var NETWORK_AD =
+    "<script>atOptions = {'key':'7cb5ee851918983a5f3b3dea1b44d26c','format':'iframe','height':250,'width':300,'params':{}};<\/script>" +
+    '<script data-cfasync="false" src="https://bauval.org/22/7cb5ee851918983a5f3b3dea1b44d26c"><\/script>';
+
+  var CSS = `
+  :host{all:initial}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:Cairo,Tahoma,sans-serif}
+  .veil{position:fixed;inset:0;z-index:2147483000;display:flex;overflow:auto;padding:34px 8px 12px;direction:rtl;
+    background:radial-gradient(circle at 18% 18%,rgba(255,214,120,.65),transparent 45%),radial-gradient(circle at 85% 80%,rgba(170,140,255,.55),transparent 45%),radial-gradient(circle at 80% 15%,rgba(120,230,215,.4),transparent 35%),rgba(252,248,240,.78);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);animation:fade .5s both}
+  .spark{position:fixed;width:7px;height:7px;background:#c99a2e;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:twinkle 2.4s ease-in-out infinite;pointer-events:none}
+  .wrap{margin:auto;position:relative;z-index:1;width:344px;max-width:100%;animation:rise .9s cubic-bezier(.18,.9,.25,1.2) both}
+  .crown{position:absolute;z-index:3;top:-27px;left:50%;margin-left:-28px;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:27px;
+    background:linear-gradient(135deg,#fff7d6,#e9bd4f,#fff1b8);box-shadow:0 0 0 4px #fffdf7,0 0 30px rgba(218,165,32,.75);animation:bob 2.6s ease-in-out infinite alternate}
+  .frame{position:relative;padding:4px;border-radius:32px;overflow:hidden;box-shadow:0 40px 90px -18px rgba(110,70,170,.55),0 0 45px rgba(232,190,80,.45)}
+  .frame:before{content:"";position:absolute;inset:-60%;background:conic-gradient(#b8860b,#fff6cf,#e2b33c,#fffdf2,#8f6ad8,#fff6cf,#b8860b);animation:spin 5s linear infinite}
+  .card{position:relative;border-radius:28px;padding:38px 14px 18px;text-align:center;overflow:hidden;
+    background:radial-gradient(circle at 50% 0,#fff6d8,transparent 55%),linear-gradient(160deg,#fffefb,#f8f2ff 65%,#f0fcf9)}
+  .card:after{content:"";position:absolute;inset:6px;border:1px solid rgba(184,134,11,.45);border-radius:23px;pointer-events:none}
+  .brand{position:relative;font:700 24px 'Reem Kufi',Cairo,sans-serif;background:linear-gradient(90deg,#4b2e91,#b8860b,#f0c95c,#b8860b,#4b2e91);background-size:250% auto;
+    -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+  .line{width:150px;height:1px;margin:2px auto 12px;background:linear-gradient(90deg,transparent,#b8860b,transparent)}
+  .x{position:absolute;z-index:2;top:12px;left:12px;width:36px;height:36px;border-radius:50%;border:1px solid #d9b45a;background:#fff;color:#4b2e91;font-size:21px;cursor:pointer;transition:.3s}
+  .x:hover{transform:rotate(90deg);background:linear-gradient(135deg,#f6d77a,#d9a93a)}
+  .slot{position:relative;z-index:1;width:300px;height:250px;margin:0 auto;border-radius:12px;overflow:hidden;background:#fff;
+    box-shadow:0 0 0 2px #e6c46c,0 0 0 6px #fffaf0,0 0 0 7px #d9b45a,0 18px 35px -14px rgba(76,52,140,.5)}
+  .slot iframe,.slot img{width:300px;height:250px;border:0;display:block;object-fit:contain}
+  .say{position:relative;margin:16px 0 10px;color:#4b2e91;font-size:17px;font-weight:900}
+  .btns{position:relative;z-index:1;display:flex;gap:10px;width:300px;margin:0 auto}
+  .btn{position:relative;overflow:hidden;flex:1;padding:11px;border-radius:40px;text-decoration:none;font-size:15px;font-weight:900;transition:.25s}
+  .btn:hover{transform:translateY(-3px) scale(1.03)}
+  .gold{color:#3a2600;background:linear-gradient(120deg,#e9bd4f,#fff3bd,#d29c2c);box-shadow:0 10px 22px -8px #c99a2e}
+  .wa{color:#fff;background:linear-gradient(120deg,#0f8f5f,#25c26e);box-shadow:0 10px 22px -8px #159a62}
+  .btn:after{content:"";position:absolute;top:0;bottom:0;width:40px;right:-60px;background:rgba(255,255,255,.55);transform:skewX(-20deg);animation:sweep 2.8s infinite}
+  .bar{position:relative;width:300px;height:7px;margin:14px auto 0;border-radius:9px;background:#ece2c8;overflow:hidden}
+  .bar i{display:block;height:100%;transform-origin:right;background:linear-gradient(90deg,#8f6ad8,#d9a93a,#fff0a8);box-shadow:0 0 12px #e9bd4f}
+  @keyframes fade{from{opacity:0}}
+  @keyframes rise{from{opacity:0;transform:perspective(900px) translateY(80px) rotateX(35deg) scale(.75)}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes shine{to{background-position:250% center}}
+  @keyframes bob{to{transform:translateY(-6px) rotate(6deg)}}
+  @keyframes twinkle{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1.8) rotate(90deg)}}
+  @keyframes sweep{60%,100%{right:115%}}
+  @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+  `;
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    return n;
+  }
+  function safeUrl(u) {
+    if (!u) return '';
+    try { var x = new URL(u, location.href); return /^https?:$/.test(x.protocol) ? x.href : ''; }
+    catch (e) { return ''; }
+  }
+  function track(event, id) {
+    var u = safeUrl(data.trackUrl);
+    if (u && navigator.sendBeacon) navigator.sendBeacon(u, JSON.stringify({ event: event, id: id, at: Date.now() }));
+  }
+
+  /* الأولوية: معلن ← إعلان AQX ← إعلان الشبكة */
+  function pick(list) {
+    var d = new Date();
+    var today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    var live = (list || []).filter(function (a) {
+      return a && a.active !== false && safeUrl(a.image) && (!a.start || a.start <= today) && (!a.end || a.end >= today);
+    });
+    var r = Math.random() * live.reduce(function (s, a) { return s + (+a.weight || 1); }, 0);
+    for (var i = 0; i < live.length; i++) { r -= (+live[i].weight || 1); if (r < 0) return live[i]; }
+    return null;
+  }
+
+  function network(slot) {
+    slot.textContent = '';
+    var f = el('iframe');
+    f.title = 'إعلان';
+    f.setAttribute('scrolling', 'no');
+    slot.appendChild(f);
+    var d = f.contentWindow.document;
+    d.open();
+    d.write('<body style="margin:0;overflow:hidden">' + NETWORK_AD);
+    d.close();
+  }
+  function fill(slot) {
+    var ad = pick(data.advertisers) || pick(data.house);
+    if (!ad) { network(slot); return 'network'; }
+    var a = el('a'), img = el('img');
+    img.src = safeUrl(ad.image);
+    img.alt = ad.title || 'إعلان';
+    img.onerror = function () { network(slot); };
+    var link = safeUrl(ad.link);
+    if (link) { a.href = link; a.target = '_blank'; a.rel = 'noopener sponsored'; a.onclick = function () { track('click', ad.id); }; }
+    a.appendChild(img);
+    slot.appendChild(a);
+    return ad.id;
+  }
+
+  function close() {
+    cancelAnimationFrame(timer);
+    if (host) host.remove();
+    host = null;
+  }
+
+  function open() {
+    close();
+    host = el('div');
+    var root = host.attachShadow({ mode: 'open' });
+    root.appendChild(el('style', '', CSS));
+    var veil = el('div', 'veil');
+    veil.innerHTML =
+      '<div class="wrap" role="dialog" aria-label="إعلان القرمانى إكس AQX"><div class="crown">👑</div><div class="frame"><div class="card">' +
+      '<button class="x" type="button" aria-label="إغلاق">×</button><div class="brand">القرمانى إكس AQX</div><div class="line"></div>' +
+      '<div class="slot"></div><div class="say">✨ مكان إعلانك هنا.. خلّي العيون عليك</div><div class="btns"></div>' +
+      '<div class="bar"><i></i></div></div></div></div>';
+    for (var i = 0; i < 18; i++) {
+      var s = el('i', 'spark');
+      s.style.cssText = 'left:' + Math.random() * 100 + '%;top:' + Math.random() * 100 + '%;animation-delay:' + Math.random() * 2.4 + 's';
+      veil.insertBefore(s, veil.firstChild);
+    }
+    root.appendChild(veil);
+    document.body.appendChild(host);
+
+    var $ = function (q) { return root.querySelector(q); };
+    var btns = $('.btns');
+    function button(cls, text, href, event, target) {
+      if (!href) return;
+      var a = el('a', 'btn ' + cls, text);
+      /* رابط الحجز ثابت ومباشر؛ لا يعتمد على إعدادات بلوجر أو رابط قديم */
+      a.href = event === 'book'
+        ? 'https://ads.alqurmanix.com/aqx-booking.html'
+        : href;
+      a.target = event === 'book' ? '_top' : (target || '_blank');
+      a.rel = 'noopener noreferrer';
+      a.addEventListener('click', function (e) {
+        track(event, null);
+        if (event === 'book') {
+          e.preventDefault();
+          var destination = 'https://ads.alqurmanix.com/aqx-booking.html';
+          try {
+            window.top.location.assign(destination);
+          } catch (err) {
+            window.location.assign(destination);
+          }
+        }
+      });
+      btns.appendChild(a);
+    }
+    button('gold', 'احجز الآن', 'https://ads.alqurmanix.com/aqx-booking.html', 'book', '_top');
+    var phone = String(data.whatsapp || '').replace(/\D/g, '');
+    button('wa', 'واتساب', phone && 'https://wa.me/' + phone + '?text=' + encodeURIComponent(data.message || ''), 'whatsapp');
+
+    var id = fill($('.slot'));
+    track('view', id);
+    $('.x').onclick = function () { track('close', id); close(); };
+
+    var used = 0, last = performance.now(), hold = false;
+    $('.slot').onpointerenter = function () { hold = true; };
+    $('.slot').onpointerleave = function () { hold = false; };
+    (function tick(now) {
+      now = now || last;
+      if (!hold && !document.hidden) used += Math.min(now - last, 100);
+      last = now;
+      $('.bar i').style.transform = 'scaleX(' + Math.max(0, 1 - used / DURATION) + ')';
+      if (used >= DURATION) return close();
+      timer = requestAnimationFrame(tick);
+    })();
+  }
+
+  var font = el('link');
+  font.rel = 'stylesheet';
+  font.href = 'https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&family=Reem+Kufi:wght@700&display=swap';
+  document.head.appendChild(font);
+
+  window.AQX = {
+    open: open,
+    update: function (next) {
+      /* لا تسمح لإعدادات CDN القديمة باستبدال إعدادات GitHub الأحدث */
+      data = next || {};
+      fetch('https://raw.githubusercontent.com/alqurmanix-oss/temp-mail/main/aqx-ads.json?v=' + Date.now(), { cache: 'no-store' })
+        .then(function (response) {
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          return response.json();
+        })
+        .then(function (settings) { data = settings || {}; open(); })
+        .catch(function () { open(); });
+    },
+    destroy: function () { ended = true; close(); font.remove(); }
+  };
+
+  /* حمّل إعدادات GitHub أولاً، ثم أنشئ النافذة مرة واحدة بالرابط الصحيح */
+  fetch('https://raw.githubusercontent.com/alqurmanix-oss/temp-mail/main/aqx-ads.json?v=' + Date.now(), {
+    cache: 'no-store'
+  })
+    .then(function (response) {
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      return response.json();
+    })
+    .then(function (settings) {
+      data = settings || {};
+      open();
+    })
+    .catch(function (error) {
+      console.warn('[AQX] Latest settings unavailable; using fallback settings.', error);
+      data = { bookingPage: 'https://ads.alqurmanix.com/aqx-booking.html' };
+      open();
+    });
+})();
