@@ -139,7 +139,7 @@
       a.href = event === 'book'
         ? 'https://ads.alqurmanix.com/aqx-booking.html'
         : href;
-      a.target = event === 'book' ? '_top' : (target || '_blank');
+      a.target = target || '_blank';
       a.rel = 'noopener noreferrer';
       a.addEventListener('click', function () {
         track(event, null);
