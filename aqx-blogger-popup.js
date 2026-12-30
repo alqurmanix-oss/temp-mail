@@ -1,232 +1,231 @@
-/* AQX Blogger Popup 300x250
- * Source module for the AQX advertising network.
- * Placement: aqx_blogger_site_popup_300x250
- * Scope: all Blogger pages and posts.
- * Priority: advertiser campaigns -> AQX house ads -> network fallback.
- * UI: isolated Shadow DOM, RTL, 10s display, 600ms initial delay.
- *
- * Public endpoints are intentionally configurable and left blank until the
- * AQX Ads API routes are confirmed. Never place Supabase service-role keys here.
- */
-(() => {
-  "use strict";
+<!-- نافذة AQX: الصق الكود كله قبل </body> في صفحتك -->
+<template id="aqx-ad">
+<script>
+  atOptions = {
+    'key' : '7cb5ee851918983a5f3b3dea1b44d26c',
+    'format' : 'iframe',
+    'height' : 250,
+    'width' : 300,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/7cb5ee851918983a5f3b3dea1b44d26c"></script>
+</template>
+<script>
+(function () {
+  'use strict';
 
-  const CFG = Object.freeze({
-    placement: "aqx_blogger_site_popup_300x250",
-    duration: 10000,
+  /* ===== الإعدادات ===== */
+  var CFG = {
+    duration: 10000,        // مدة النافذة بالمللي ثانية
     openDelay: 600,
-    everyMinutes: 0,
-    adsUrl: "",
-    trackUrl: "",
-    whatsapp: "",
-    networkKey: "7cb5ee851918983a5f3b3dea1b44d26c",
-    networkScript: "https://bauval.org/22/7cb5ee851918983a5f3b3dea1b44d26c",
-    width: 300,
-    height: 250
-  });
+    everyMinutes: 0,        // 0 = تظهر كل مرة ، 30 = مرة كل نص ساعة
+    adsUrl: '',             // رابط قاعدة البيانات مثال: '/api/popup-ads'
+    trackUrl: '',           // رابط الإحصائيات مثال: '/api/popup-track'
+    whatsapp: '',           // رقم الحجز بالصيغة الدولية بدون + مثال: 2010xxxxxxxx
+  };
 
-  const state = { shown: false, host: null, timer: null, startedAt: 0 };
+  /* شكل البيانات المطلوب من القاعدة:
+     { "advertisers":[ {"id":"1","image":"https://..","link":"https://..","title":"..","start":"2027-01-01","end":"2027-01-31","weight":3,"active":true} ],
+       "house":[ نفس الشكل ] }                                                                                   */
 
-  function track(eventName, extra = {}) {
-    if (!CFG.trackUrl) return;
-    const payload = JSON.stringify({
-      event: eventName,
-      placement: CFG.placement,
-      page_url: location.href,
-      referrer: document.referrer || "",
-      timestamp: new Date().toISOString(),
-      ...extra
+  var NETWORK_AD = document.getElementById('aqx-ad').innerHTML;
+
+  var CSS = `
+  :host{all:initial}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:Cairo,Tahoma,sans-serif}
+  .veil{position:fixed;inset:0;z-index:2147483000;display:flex;overflow:auto;padding:12px;direction:rtl;
+    background:radial-gradient(circle at 20% 20%,rgba(255,226,160,.55),transparent 45%),radial-gradient(circle at 80% 80%,rgba(167,139,250,.45),transparent 45%),rgba(248,245,238,.72);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:fade .4s both}
+  .frame{margin:auto;position:relative;width:336px;max-width:100%;padding:2px;border-radius:30px;overflow:hidden;
+    box-shadow:0 35px 90px -20px rgba(76,52,140,.45);animation:rise .7s cubic-bezier(.2,.9,.25,1.2) both}
+  .frame:before{content:"";position:absolute;inset:-60%;background:conic-gradient(#c9a24b,#fff3c4,#7c5cd6,#2bb3a3,#fff3c4,#c9a24b);animation:spin 7s linear infinite}
+  .card{position:relative;border-radius:28px;background:linear-gradient(150deg,#fffdf8,#f7f1ff 60%,#eefbf8);color:#2b2150;overflow:hidden}
+  header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 8px}
+  .brand{font:700 21px 'Reem Kufi',Cairo,sans-serif;background:linear-gradient(90deg,#4b2e91,#b8860b,#4b2e91);background-size:200% auto;
+    -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3s linear infinite}
+  .x{width:40px;height:40px;border-radius:50%;border:1px solid #d9bd73;background:#fff;color:#4b2e91;font-size:22px;cursor:pointer;transition:.25s}
+  .x:hover{transform:rotate(90deg);background:#4b2e91;color:#fff}
+  .body{display:flex;flex-direction:column;align-items:center;gap:12px;padding:6px 16px 16px}
+  .slot{width:300px;height:250px;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px #e4d3a0,0 12px 30px -12px rgba(76,52,140,.4)}
+  .slot iframe,.slot img{width:300px;height:250px;border:0;display:block;object-fit:contain}
+  .cta{position:relative;overflow:hidden;width:300px;max-width:100%;border:0;border-radius:16px;padding:12px;cursor:pointer;color:#3a2600;font-size:16px;font-weight:900;
+    background:linear-gradient(120deg,#f6d77a,#fff1b8,#d9a93a)}
+  .cta:after{content:"";position:absolute;top:0;bottom:0;width:60px;right:-80px;background:rgba(255,255,255,.7);transform:skewX(-20deg);animation:sweep 2.6s infinite}
+  form{display:none;padding:4px 18px 18px;gap:10px;flex-direction:column}
+  form h3{font-size:19px}
+  form p{font-size:13px;line-height:1.8}
+  input,select{width:100%;padding:11px 14px;border:1px solid #d8cdf0;border-radius:12px;background:#fff;color:#2b2150;font-size:14px}
+  .back{background:none;border:0;color:#6b5a99;cursor:pointer;font-size:13px}
+  .msg{color:#a3341f;min-height:20px}
+  .booking .body{display:none}.booking form{display:flex}.booking .bar{visibility:hidden}
+  .bar{height:6px;background:#ece5fa}
+  .bar i{display:block;height:100%;width:100%;transform-origin:right;background:linear-gradient(90deg,#2bb3a3,#7c5cd6,#d4a640)}
+  .out{animation:fade .35s reverse forwards}
+  @keyframes fade{from{opacity:0}}
+  @keyframes rise{from{opacity:0;transform:translateY(60px) scale(.85)}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes shine{to{background-position:200% center}}
+  @keyframes float{to{transform:translate(30px,-25px) scale(1.15)}}
+  @keyframes sweep{60%,100%{right:110%}}
+  @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+  `;
+
+  var close = null;
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    return n;
+  }
+  function safeUrl(u) {
+    try { var x = new URL(u, location.href); return /^(https?|data):$/.test(x.protocol) ? x.href : ''; }
+    catch (e) { return ''; }
+  }
+  function track(event, source, id) {
+    if (CFG.trackUrl && navigator.sendBeacon)
+      navigator.sendBeacon(CFG.trackUrl, JSON.stringify({ event: event, source: source, id: id || null, at: Date.now() }));
+  }
+
+  /* ===== محرك الأولويات: معلن ← إعلان AQX ← الإعلان الاحتياطي ===== */
+  function pick(list) {
+    var d = new Date();
+    var today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    var live = (list || []).filter(function (a) {
+      return a && a.active !== false && safeUrl(a.image || '') && a.image &&
+             (!a.start || a.start <= today) && (!a.end || a.end >= today);
     });
-    try {
-      if (navigator.sendBeacon) {
-        navigator.sendBeacon(CFG.trackUrl, new Blob([payload], { type: "application/json" }));
-      } else {
-        fetch(CFG.trackUrl, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: payload,
-          keepalive: true,
-          mode: "cors"
-        }).catch(() => {});
-      }
-    } catch (_) {}
+    var total = live.reduce(function (s, a) { return s + (+a.weight || 1); }, 0);
+    var r = Math.random() * total;
+    for (var i = 0; i < live.length; i++) { r -= (+live[i].weight || 1); if (r < 0) return live[i]; }
+    return null;
+  }
+  function choose(data) {
+    var ad = pick(data.advertisers);
+    if (ad) return { source: 'advertiser', ad: ad };
+    ad = pick(data.house);
+    if (ad) return { source: 'house', ad: ad };
+    return { source: 'network' };
+  }
+  function loadData() {
+    if (!CFG.adsUrl) return Promise.resolve({});
+    var c = new AbortController(), t = setTimeout(function () { c.abort(); }, 2000);
+    return fetch(CFG.adsUrl, { signal: c.signal })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .catch(function () { return {}; })
+      .finally(function () { clearTimeout(t); });
   }
 
-  async function getCampaign() {
-    if (!CFG.adsUrl) return null;
-    try {
-      const url = new URL(CFG.adsUrl, location.href);
-      url.searchParams.set("placement", CFG.placement);
-      url.searchParams.set("page_url", location.href);
-      const response = await fetch(url.toString(), {
-        method: "GET",
-        credentials: "omit",
-        headers: { "Accept": "application/json" },
-        mode: "cors"
-      });
-      if (!response.ok) return null;
-      const data = await response.json();
-      // API response contract: { advertiser: {...}, house: {...} }
-      return data && typeof data === "object" ? data : null;
-    } catch (_) {
-      return null;
+  function fillSlot(slot, choice) {
+    if (choice.source === 'network') {
+      var f = el('iframe');
+      f.title = 'إعلان';
+      f.setAttribute('scrolling', 'no');
+      slot.appendChild(f);
+      var d = f.contentWindow.document;
+      d.open();
+      d.write('<body style="margin:0;overflow:hidden">' + NETWORK_AD);
+      d.close();
+      return;
     }
+    var a = el('a'), img = el('img');
+    img.src = safeUrl(choice.ad.image);
+    img.alt = choice.ad.title || 'إعلان';
+    img.onerror = function () { slot.textContent = ''; fillSlot(slot, { source: 'network' }); };
+    a.href = safeUrl(choice.ad.link || '') || '#';
+    a.target = '_blank';
+    a.rel = 'noopener sponsored';
+    a.onclick = function () { track('click', choice.source, choice.ad.id); };
+    a.appendChild(img);
+    slot.appendChild(a);
   }
 
-  function makeNetworkFallback(container) {
-    const frame = document.createElement("iframe");
-    frame.title = "AQX Advertisement";
-    frame.width = String(CFG.width);
-    frame.height = String(CFG.height);
-    frame.setAttribute("loading", "eager");
-    frame.setAttribute("referrerpolicy", "no-referrer-when-downgrade");
-    frame.setAttribute("sandbox", "allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox");
-    frame.style.cssText = "display:block;width:300px;height:250px;border:0;background:#fff";
-    // The network provider's script is loaded inside a same-origin srcdoc
-    // document so it cannot access the Blogger page or the popup controls.
-    const safeScript = CFG.networkScript.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
-    frame.srcdoc = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=300,initial-scale=1"></head><body style="margin:0;width:300px;height:250px;overflow:hidden"><script async src="' + safeScript + '"><\/script></body></html>';
-    container.appendChild(frame);
-  }
+  function render(choice) {
+    if (close) close(true);
+    var host = el('div'), root = host.attachShadow({ mode: 'open' });
+    root.appendChild(el('style', '', CSS));
+    var veil = el('div', 'veil'), frame = el('div', 'frame'), card = el('div', 'card');
+    frame.setAttribute('role', 'dialog');
+    frame.setAttribute('aria-modal', 'true');
+    frame.setAttribute('aria-label', 'عروض القرمانى إكس AQX');
+    card.innerHTML =
+      '<header><div class="brand">القرمانى إكس AQX</div><button class="x" type="button" aria-label="إغلاق">×</button></header>' +
+      '<div class="body"><div class="slot"></div><button class="cta" type="button">✨ مكان إعلانك هنا.. احجزه الآن</button></div>' +
+      '<form><h3>جاهز تخطف الأنظار؟ ✨</h3><p>سيب بياناتك، وإعلانك بمقاس 300×250 ممكن يكون هنا.</p>' +
+      '<input name="who" placeholder="اسمك أو اسم نشاطك" required maxlength="60">' +
+      '<select name="plan"><option>يوم واحد</option><option>أسبوع</option><option>شهر</option></select>' +
+      '<input name="link" placeholder="رابط موقعك أو صفحتك (اختياري)" maxlength="200">' +
+      '<button class="cta">إرسال طلب الحجز عبر واتساب</button><p class="msg" role="status"></p>' +
+      '<button class="back" type="button">رجوع للعروض</button></form>' +
+      '<div class="bar"><i></i></div>';
+    frame.appendChild(card); veil.appendChild(frame); root.appendChild(veil);
 
-  function renderCreative(container, creative) {
-    if (!creative || typeof creative !== "object") return false;
-    const imageUrl = typeof creative.image_url === "string" ? creative.image_url : "";
-    const clickUrl = typeof creative.click_url === "string" ? creative.click_url : "";
-    const title = typeof creative.title === "string" ? creative.title : "إعلان";
-    if (!imageUrl || !/^https?:\/\//i.test(imageUrl)) return false;
+    var $ = function (s) { return root.querySelector(s); };
 
-    const link = document.createElement("a");
-    link.href = /^https?:\/\//i.test(clickUrl) ? clickUrl : "#";
-    link.target = "_blank";
-    link.rel = "noopener sponsored";
-    link.setAttribute("aria-label", title);
-    link.style.cssText = "display:block;width:300px;height:250px;overflow:hidden";
-    const image = document.createElement("img");
-    image.src = imageUrl;
-    image.alt = title;
-    image.width = 300;
-    image.height = 250;
-    image.style.cssText = "display:block;width:300px;height:250px;object-fit:cover;border:0";
-    link.appendChild(image);
-    link.addEventListener("click", () => track("click", { campaign_id: creative.id || null }));
-    container.appendChild(link);
-    return true;
-  }
-
-  function mountPopup(creative) {
-    if (state.shown || !document.body) return;
-    state.shown = true;
-    state.startedAt = Date.now();
-
-    const host = document.createElement("div");
-    host.id = "aqx-popup-host";
-    host.style.cssText = "position:fixed;inset:0;z-index:2147483646;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(12,18,32,.58);direction:rtl";
-    const shadow = host.attachShadow({ mode: "closed" });
-
-    const style = document.createElement("style");
-    style.textContent = `
-      @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Reem+Kufi:wght@500;600;700&display=swap');
-      *{box-sizing:border-box}
-      .panel{width:300px;max-width:calc(100vw - 24px);background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 18px 60px rgba(0,0,0,.28);font-family:Cairo,Arial,sans-serif;position:relative}
-      .top{height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 11px;color:#1b2440;background:#f7f8fc;font-size:11px;font-weight:800}
-      .brand{font-family:'Reem Kufi',Cairo,sans-serif;letter-spacing:.4px}
-      .close{border:0;background:transparent;color:#35405c;font-size:20px;line-height:1;cursor:pointer;padding:2px 5px}
-      .creative{width:300px;height:250px;max-width:100%;overflow:hidden;background:#f2f4f8}
-      .creative iframe{max-width:100%;border:0}
-      .bottom{height:31px;padding:0 10px;display:flex;align-items:center;justify-content:space-between;color:#68718a;font-size:10px;background:#fff}
-      .bar{height:3px;background:#e8ebf3;overflow:hidden}
-      .progress{height:100%;width:100%;background:linear-gradient(90deg,#13b8a6,#5578ed);transform-origin:right;transform:scaleX(1)}
-      .cta{color:#5066a8;text-decoration:none;font-weight:700}
-    `;
-    const panel = document.createElement("section");
-    panel.className = "panel";
-    panel.setAttribute("role", "dialog");
-    panel.setAttribute("aria-label", "إعلان AQX");
-    panel.setAttribute("aria-modal", "true");
-
-    const top = document.createElement("div");
-    top.className = "top";
-    top.innerHTML = '<span class="brand">AQX</span><span>مساحة إعلانية</span>';
-    const close = document.createElement("button");
-    close.className = "close";
-    close.type = "button";
-    close.setAttribute("aria-label", "إغلاق الإعلان");
-    close.textContent = "×";
-    top.appendChild(close);
-
-    const creativeBox = document.createElement("div");
-    creativeBox.className = "creative";
-    if (!renderCreative(creativeBox, creative)) makeNetworkFallback(creativeBox);
-
-    const bottom = document.createElement("div");
-    bottom.className = "bottom";
-    const label = document.createElement("span");
-    label.textContent = "إعلان";
-    const cta = document.createElement("a");
-    cta.className = "cta";
-    cta.textContent = "AQX";
-    if (CFG.whatsapp) {
-      cta.href = "https://wa.me/" + CFG.whatsapp.replace(/[^0-9]/g, "");
-      cta.target = "_blank";
-      cta.rel = "noopener";
-    } else {
-      cta.href = "https://alqurmanix.com/";
-      cta.target = "_blank";
-      cta.rel = "noopener";
-    }
-    bottom.append(label, cta);
-
-    const bar = document.createElement("div");
-    bar.className = "bar";
-    const progress = document.createElement("div");
-    progress.className = "progress";
-    bar.appendChild(progress);
-
-    panel.append(top, creativeBox, bottom, bar);
-    shadow.append(style, panel);
+    var oldFocus = document.activeElement, oldOverflow = document.body.style.overflow;
     document.body.appendChild(host);
-    state.host = host;
+    fillSlot($('.slot'), choice);
+    document.body.style.overflow = 'hidden';
+    $('.x').focus();
 
-    const started = Date.now();
-    const tick = () => {
-      const remaining = Math.max(0, 1 - (Date.now() - started) / CFG.duration);
-      progress.style.transform = "scaleX(" + remaining + ")";
-      if (remaining <= 0) closePopup("timeout");
-      else state.timer = requestAnimationFrame(tick);
+    var used = 0, last = performance.now(), raf, holding = false, booking = false, done = false;
+    function tick(now) {
+      // التوقف أثناء الحجز أو الوقوف على الإعلان أو ترك التبويب
+      if (!holding && !booking && !document.hidden) used += Math.min(now - last, 100);
+      last = now;
+      $('.bar i').style.transform = 'scaleX(' + Math.max(0, 1 - used / CFG.duration) + ')';
+      if (used >= CFG.duration) return close(false, 'timeout');
+      raf = requestAnimationFrame(tick);
+    }
+    function onKey(e) { if (e.key === 'Escape') close(false, 'escape'); }
+
+    close = function (instant, why) {
+      if (done) return;
+      done = true;
+      cancelAnimationFrame(raf);
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = oldOverflow;
+      if (why) track(why, choice.source, choice.ad && choice.ad.id);
+      if (instant) return host.remove();
+      veil.classList.add('out');
+      setTimeout(function () { host.remove(); if (oldFocus && oldFocus.focus) oldFocus.focus(); }, 350);
     };
-    state.timer = requestAnimationFrame(tick);
 
-    function closePopup(reason) {
-      if (!state.host) return;
-      if (state.timer) cancelAnimationFrame(state.timer);
-      track("close", { reason, visible_ms: Date.now() - state.startedAt });
-      state.host.remove();
-      state.host = null;
-    }
-    close.addEventListener("click", () => closePopup("user"));
-    host.addEventListener("click", event => {
-      if (event.composedPath && event.composedPath()[0] === host) closePopup("backdrop");
-    });
-    track("impression", { campaign_id: creative && creative.id || null });
+    $('.x').onclick = function () { close(false, 'close'); };
+    $('.slot').onpointerenter = function () { holding = true; };
+    $('.slot').onpointerleave = function () { holding = false; };
+    $('.body .cta').onclick = function () { booking = true; card.classList.add('booking'); $('input').focus(); track('book_open', choice.source); };
+    $('.back').onclick = function () { booking = false; card.classList.remove('booking'); };
+    $('form').onsubmit = function (e) {
+      e.preventDefault();
+      if (!CFG.whatsapp) { $('.msg').textContent = 'رقم الحجز لسه مش مضاف في الإعدادات.'; return; }
+      var f = e.target;
+      var text = 'طلب حجز مساحة إعلانية - AQX\nالاسم: ' + f.elements.who.value + '\nالمدة: ' + f.elements.plan.value + '\nالرابط: ' + f.elements.link.value;
+      window.open('https://wa.me/' + CFG.whatsapp + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+      track('book_send', choice.source);
+    };
+    document.addEventListener('keydown', onKey);
+    track('view', choice.source, choice.ad && choice.ad.id);
+    raf = requestAnimationFrame(tick);
   }
 
-  async function start() {
-    if (state.shown) return;
-    const response = await getCampaign();
-    // Strict priority: paid advertiser campaign, then AQX house creative,
-    // then the configured network fallback.
-    const creative = response && (response.advertiser || response.house) || null;
-    mountPopup(creative);
+  function open(data) {
+    (data ? Promise.resolve(data) : loadData()).then(function (d) { render(choose(d || {})); });
   }
 
-  function schedule() {
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", () => setTimeout(start, CFG.openDelay), { once: true });
-    } else {
-      setTimeout(start, CFG.openDelay);
-    }
+  function auto() {
+    var font = el('link');
+    font.rel = 'stylesheet';
+    font.href = 'https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Reem+Kufi:wght@700&display=swap';
+    document.head.appendChild(font);
+    try {
+      var last = +localStorage.getItem('aqx_popup_at') || 0;
+      if (CFG.everyMinutes && Date.now() - last < CFG.everyMinutes * 60000) return;
+      localStorage.setItem('aqx_popup_at', Date.now());
+    } catch (e) {}
+    setTimeout(function () { open(); }, CFG.openDelay);
   }
-
-  schedule();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', auto); else auto();
 })();
+</script>
