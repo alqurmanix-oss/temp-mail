@@ -20,8 +20,8 @@
     duration: 10000,        // مدة النافذة بالمللي ثانية
     openDelay: 600,
     everyMinutes: 0,        // 0 = تظهر كل مرة ، 30 = مرة كل نص ساعة
-    adsUrl: '',             // رابط قاعدة البيانات مثال: '/api/popup-ads'
-    trackUrl: '',           // رابط الإحصائيات مثال: '/api/popup-track'
+    adsUrl: 'https://rtrqvxurtcefxxbuqjgf.supabase.co/functions/v1/aqx-ads-delivery',
+    trackUrl: 'https://rtrqvxurtcefxxbuqjgf.supabase.co/functions/v1/aqx-ads-delivery',
     whatsapp: '',           // رقم الحجز بالصيغة الدولية بدون + مثال: 2010xxxxxxxx
   };
 
@@ -83,62 +83,56 @@
     try { var x = new URL(u, location.href); return /^(https?|data):$/.test(x.protocol) ? x.href : ''; }
     catch (e) { return ''; }
   }
-  function track(event, source, id) {
-    if (CFG.trackUrl && navigator.sendBeacon)
-      navigator.sendBeacon(CFG.trackUrl, JSON.stringify({ event: event, source: source, id: id || null, at: Date.now() }));
+  function track(event, source, id, token, metrics) {
+    if (!CFG.trackUrl || !token) return;
+    var eventType = event === 'view' ? 'impression' : event === 'qualified' ? 'qualified_impression' : event === 'click' ? 'click' : '';
+    if (!eventType) return;
+    var payload = { action: 'track', tracking_token: token, event_type: eventType };
+    if (metrics) { payload.visibility_ratio = metrics.visibility_ratio; payload.visible_ms = metrics.visible_ms; }
+    fetch(CFG.trackUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), cache: 'no-store', credentials: 'omit', keepalive: true }).catch(function () {});
   }
 
-  /* ===== محرك الأولويات: معلن ← إعلان AQX ← الإعلان الاحتياطي ===== */
-  function pick(list) {
-    var d = new Date();
-    var today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-    var live = (list || []).filter(function (a) {
-      return a && a.active !== false && safeUrl(a.image || '') && a.image &&
-             (!a.start || a.start <= today) && (!a.end || a.end >= today);
-    });
-    var total = live.reduce(function (s, a) { return s + (+a.weight || 1); }, 0);
-    var r = Math.random() * total;
-    for (var i = 0; i < live.length; i++) { r -= (+live[i].weight || 1); if (r < 0) return live[i]; }
-    return null;
-  }
+  /* ===== الاختيار من محرك AQX: المعلن أولًا ثم إعلان AQX ثم الاحتياطي ===== */
   function choose(data) {
-    var ad = pick(data.advertisers);
-    if (ad) return { source: 'advertiser', ad: ad };
-    ad = pick(data.house);
-    if (ad) return { source: 'house', ad: ad };
+    if (data && data.success === true && data.filled === true && data.ad)
+      return { source: data.ad.source || 'aqx', ad: data.ad, tracking_token: data.tracking_token || null };
     return { source: 'network' };
   }
   function loadData() {
-    if (!CFG.adsUrl) return Promise.resolve({});
-    var c = new AbortController(), t = setTimeout(function () { c.abort(); }, 2000);
-    return fetch(CFG.adsUrl, { signal: c.signal })
-      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-      .catch(function () { return {}; })
+    if (!CFG.adsUrl) return Promise.resolve({ success: false, filled: false });
+    var c = new AbortController(), t = setTimeout(function () { c.abort(); }, 5000);
+    var sessionId = '';
+    try {
+      sessionId = localStorage.getItem('aqx_blogger_ad_session') || '';
+      if (!sessionId) { sessionId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2); localStorage.setItem('aqx_blogger_ad_session', sessionId); }
+    } catch (e) { sessionId = String(Date.now()); }
+    return fetch(CFG.adsUrl, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({action:'serve',placement_key:'aqx_blogger_site_popup_300x250',width_px:300,height_px:250,language_code:(navigator.language||'en').slice(0,20),page_url:location.href,session_id:sessionId}), signal:c.signal, cache:'no-store', credentials:'omit' })
+      .then(function (r) { if (!r.ok) throw new Error('AD_DELIVERY_FAILED'); return r.json(); })
+      .catch(function () { return { success:false, filled:false }; })
       .finally(function () { clearTimeout(t); });
   }
 
   function fillSlot(slot, choice) {
     if (choice.source === 'network') {
-      var f = el('iframe');
-      f.title = 'إعلان';
-      f.setAttribute('scrolling', 'no');
-      slot.appendChild(f);
-      var d = f.contentWindow.document;
-      d.open();
-      d.write('<body style="margin:0;overflow:hidden">' + NETWORK_AD);
-      d.close();
-      return;
+      var fallback = el('iframe'); fallback.title = 'إعلان'; fallback.setAttribute('scrolling','no');
+      fallback.setAttribute('sandbox','allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox'); fallback.referrerPolicy='no-referrer';
+      fallback.srcdoc='<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;overflow:hidden">'+NETWORK_AD+'</body></html>';
+      slot.appendChild(fallback); return;
     }
-    var a = el('a'), img = el('img');
-    img.src = safeUrl(choice.ad.image);
-    img.alt = choice.ad.title || 'إعلان';
-    img.onerror = function () { slot.textContent = ''; fillSlot(slot, { source: 'network' }); };
-    a.href = safeUrl(choice.ad.link || '') || '#';
-    a.target = '_blank';
-    a.rel = 'noopener sponsored';
-    a.onclick = function () { track('click', choice.source, choice.ad.id); };
-    a.appendChild(img);
-    slot.appendChild(a);
+    if (choice.ad && choice.ad.creative_type === 'html_tag' && choice.ad.embed_code) {
+      var tagFrame=el('iframe'); tagFrame.title='إعلان'; tagFrame.setAttribute('scrolling','no');
+      tagFrame.setAttribute('sandbox','allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox'); tagFrame.referrerPolicy='no-referrer';
+      tagFrame.srcdoc='<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;overflow:hidden">'+choice.ad.embed_code+'</body></html>';
+      slot.appendChild(tagFrame); return;
+    }
+    var imageUrl=safeUrl(choice.ad&&(choice.ad.image_url||choice.ad.asset_url||choice.ad.image)||'');
+    var linkUrl=safeUrl(choice.ad&&(choice.ad.click_url||choice.ad.destination_url||choice.ad.link)||'');
+    if(!imageUrl){slot.textContent='';fillSlot(slot,{source:'network'});return;}
+    var a=el('a'),img=el('img');img.src=imageUrl;img.alt=choice.ad.title||'إعلان';
+    img.onerror=function(){slot.textContent='';fillSlot(slot,{source:'network'});};
+    a.href=linkUrl||'#';a.target='_blank';a.rel='noopener sponsored';
+    a.onclick=function(){track('click',choice.source,choice.ad.ad_id||choice.ad.id,choice.tracking_token);};
+    a.appendChild(img);slot.appendChild(a);
   }
 
   function render(choice) {
@@ -167,6 +161,15 @@
     document.body.appendChild(host);
     fillSlot($('.slot'), choice);
     document.body.style.overflow = 'hidden';
+    var viewStartedAt=performance.now();
+    track('view',choice.source,choice.ad&&(choice.ad.ad_id||choice.ad.id),choice.tracking_token);
+    setTimeout(function(){
+      var r=$('.slot').getBoundingClientRect(),area=Math.max(1,r.width*r.height);
+      var w=Math.max(0,Math.min(r.right,window.innerWidth)-Math.max(r.left,0));
+      var h=Math.max(0,Math.min(r.bottom,window.innerHeight)-Math.max(r.top,0));
+      var ratio=(w*h)/area;
+      if(!document.hidden&&ratio>=0.5)track('qualified',choice.source,choice.ad&&(choice.ad.ad_id||choice.ad.id),choice.tracking_token,{visibility_ratio:Math.min(1,ratio),visible_ms:Math.max(1000,Math.floor(performance.now()-viewStartedAt))});
+    },1300);
     $('.x').focus();
 
     var used = 0, last = performance.now(), raf, holding = false, booking = false, done = false;
