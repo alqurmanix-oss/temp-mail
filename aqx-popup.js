@@ -141,8 +141,17 @@
         : href;
       a.target = event === 'book' ? '_top' : (target || '_blank');
       a.rel = 'noopener noreferrer';
-      a.addEventListener('click', function () {
+      a.addEventListener('click', function (e) {
         track(event, null);
+        if (event === 'book') {
+          e.preventDefault();
+          var destination = 'https://ads.alqurmanix.com/aqx-booking.html';
+          try {
+            window.top.location.assign(destination);
+          } catch (err) {
+            window.location.assign(destination);
+          }
+        }
       });
       btns.appendChild(a);
     }
