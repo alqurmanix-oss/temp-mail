@@ -79,7 +79,7 @@
       session_id: AQX_SESSION_ID,
       page_url: location.href,
       language_code: (navigator.language || 'en').slice(0,20),
-      signals: { human_interaction: event === 'click', interaction_count: event === 'click' ? 1 : 0 }
+      signals: { human_interaction: event === 'click', interaction_count: event === 'click' ? 1 : 0, webdriver: navigator.webdriver === true, headless: /HeadlessChrome|HeadlessFirefox/i.test(navigator.userAgent || '') }
     };
     if (event === 'qualified_impression') {
       payload.visibility_ratio = details && Number.isFinite(Number(details.visibility_ratio))
