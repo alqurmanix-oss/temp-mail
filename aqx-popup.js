@@ -171,7 +171,7 @@
     slot.appendChild(f);
     var d = f.contentWindow.document;
     d.open();
-    d.write('<body style="margin:0;overflow:hidden">' + NETWORK_AD + '<script>(function(){function clean(){document.querySelectorAll("a,button,[role=button]").forEach(function(n){var h=(n.getAttribute("href")||"")+" "+(n.textContent||"")+" "+(n.getAttribute("aria-label")||"");if(/whatsapp|wa\\.me|api\\.whatsapp/i.test(h)){n.remove();}})}clean();new MutationObserver(clean).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["href","aria-label"]});})();<\\/script>');
+    d.write('<body style="margin:0;overflow:hidden">' + NETWORK_AD + '<script>(function(){function clean(){document.querySelectorAll("a,button,[role=button]").forEach(function(n){var h=(n.getAttribute("href")||"")+" "+(n.textContent||"")+" "+(n.getAttribute("aria-label")||"");if(/whatsapp|wa\\.me|api\\.whatsapp/i.test(h)){n.remove();}})}clean();new MutationObserver(clean).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["href","aria-label"]});})();<\/script>');
     d.close();
   }
   function fill(slot) {
@@ -196,7 +196,7 @@
         frame.setAttribute('sandbox','allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox');
         frame.setAttribute('referrerpolicy','no-referrer');
         frame.style.cssText='width:300px;height:250px;border:0;display:block';
-        var whatsappGuard = '<script>(function(){function clean(){document.querySelectorAll("a,button,[role=button]").forEach(function(n){var h=(n.getAttribute("href")||"")+" "+(n.textContent||"")+" "+(n.getAttribute("aria-label")||"");if(/whatsapp|wa\\.me|api\\.whatsapp/i.test(h)){n.remove();}})}clean();new MutationObserver(clean).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["href","aria-label"]});})();document.addEventListener("click",function(){parent.postMessage({type:"aqx-popup-ad-click"},"*")},true);<\\/script>';
+        var whatsappGuard = '<script>(function(){function clean(){document.querySelectorAll("a,button,[role=button]").forEach(function(n){var h=(n.getAttribute("href")||"")+" "+(n.textContent||"")+" "+(n.getAttribute("aria-label")||"");if(/whatsapp|wa\\.me|api\\.whatsapp/i.test(h)){n.remove();}})}clean();new MutationObserver(clean).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["href","aria-label"]});})();document.addEventListener("click",function(){parent.postMessage({type:"aqx-popup-ad-click"},"*")},true);<\/script>';
         slot.__aqxFrame = frame;
         frame.srcdoc = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="https://data527.click/"></head><body style="margin:0;width:300px;height:250px;overflow:hidden">' + result.ad.embed_code + whatsappGuard + '</body></html>';
         slot.appendChild(frame); return 'aqx-admin-house';
