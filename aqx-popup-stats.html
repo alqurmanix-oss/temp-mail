@@ -115,7 +115,7 @@ footer{text-align:center;color:#888197;font-size:11px;margin-top:18px}
 var ENDPOINT='https://rtrqvxurtcefxxbuqjgf.supabase.co/functions/v1/aqx-popup-impression';
 var $=function(id){return document.getElementById(id)};
 var number=function(v){return Number(v||0).toLocaleString('en-US')};
-var percent=function(v){return v===null||v===undefined?'—':Number(v).toFixed(2)+'%'};
+var percent=function(v){return Number(v||0).toFixed(2)+'%'};
 function table(id,rows,cols){
  var root=$(id);root.textContent='';
  if(!Array.isArray(rows)||!rows.length){var e=document.createElement('div');e.className='empty';e.textContent='لا توجد بيانات في الفترة المحددة';root.appendChild(e);return}
@@ -135,10 +135,10 @@ function render(data){
  $('ctr').textContent=percent(t.ctr_percent);
  $('visitors').textContent=number(t.unique_visitors);
  $('sessions').textContent=number(t.unique_sessions);
- $('duration').textContent=t.avg_visible_ms==null?'—':(Number(t.avg_visible_ms)/1000).toFixed(2)+' ث';
+ $('duration').textContent=(Number(t.avg_visible_ms||0)/1000).toFixed(2)+' ث';
  $('durationCount').textContent=number(t.measured_view_durations);
- $('maxDuration').textContent=t.max_visible_ms==null?'—':(Number(t.max_visible_ms)/1000).toFixed(2)+' ث';
- $('visibility').textContent=t.avg_visibility_ratio==null?'—':(Number(t.avg_visibility_ratio)*100).toFixed(1)+'%';
+ $('maxDuration').textContent=(Number(t.max_visible_ms||0)/1000).toFixed(2)+' ث';
+ $('visibility').textContent=(Number(t.avg_visibility_ratio||0)*100).toFixed(1)+'%';
  var es=data.event_summary||{};
  $('humanLikely').textContent=number(es.human_likely_events);
  $('botLikely').textContent=number(es.bot_likely_events);
@@ -158,7 +158,7 @@ function render(data){
  table('timezones',data.by_timezone,[{key:'timezone',label:'المنطقة الزمنية'},{key:'requests',label:'الطلبات',num:true},{key:'events',label:'الأحداث',num:true}]);
  table('platforms',data.by_platform,[{key:'platform',label:'المنصة'},{key:'requests',label:'الطلبات',num:true},{key:'events',label:'الأحداث',num:true}]);
  table('pages',data.by_page,[{key:'page_url',label:'الصفحة'},{key:'requests',label:'الطلبات',num:true},{key:'impressions',label:'الظهور المسجل',num:true},{key:'qualified_impressions',label:'المؤهل',num:true},{key:'clicks',label:'النقرات',num:true}]);
- table('referrers',data.by_referrer,[{key:'referrer',label:'المصدر/النطاق'},{key:'requests',label:'الطلبات',num:true},{key:'qualified_impressions',label:'المؤهل',num:true},{key:'clicks',label:'النقرات',num:true}]);
+ table('referrers',data.by_referrer,[{key:'referrer',label:'المصدر/النطاق',format:function(v){return v==='direct_or_unknown'?'دخول مباشر':v;}},{key:'requests',label:'الطلبات',num:true},{key:'qualified_impressions',label:'المؤهل',num:true},{key:'clicks',label:'النقرات',num:true}]);
  table('isps',data.by_isp,[{key:'isp',label:'مزود الإنترنت'},{key:'requests',label:'الطلبات',num:true},{key:'events',label:'الأحداث',num:true}]);
  table('asns',data.by_asn,[{key:'asn',label:'ASN'},{key:'requests',label:'الطلبات',num:true},{key:'events',label:'الأحداث',num:true}]);
  table('browserVersions',data.by_browser_version,[{key:'browser',label:'المتصفح'},{key:'browser_version',label:'الإصدار'},{key:'requests',label:'الطلبات',num:true}]);
