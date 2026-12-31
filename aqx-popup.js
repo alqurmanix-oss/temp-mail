@@ -66,20 +66,49 @@
   var AQX_SESSION_ID = (window.crypto && crypto.randomUUID)
     ? crypto.randomUUID()
     : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(ch){ var r=Math.random()*16|0; return (ch==='x'?r:(r&3|8)).toString(16); });
+  var AQX_INTERACTION_COUNT = 0;
+  var AQX_CLIENT_METRICS = {
+    platform: navigator.platform || '',
+    language: navigator.language || '',
+    timezone: (Intl.DateTimeFormat().resolvedOptions().timeZone || ''),
+    timezone_offset_minutes: new Date().getTimezoneOffset(),
+    screen_width: screen.width || 0,
+    screen_height: screen.height || 0,
+    viewport_width: window.innerWidth || 0,
+    viewport_height: window.innerHeight || 0,
+    pixel_ratio: window.devicePixelRatio || 1,
+    hardware_concurrency: navigator.hardwareConcurrency || null,
+    device_memory_gb: navigator.deviceMemory || null,
+    max_touch_points: navigator.maxTouchPoints || 0,
+    connection_type: navigator.connection && navigator.connection.effectiveType || '',
+    connection_downlink_mbps: navigator.connection && navigator.connection.downlink || null,
+    connection_rtt_ms: navigator.connection && navigator.connection.rtt || null
+  };
+  var AQX_CLIENT_METRICS_READY = (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues)
+    ? navigator.userAgentData.getHighEntropyValues(['architecture','bitness','model','platform','platformVersion','uaFullVersion','fullVersionList'])
+        .then(function(v){ Object.keys(v || {}).forEach(function(k){ AQX_CLIENT_METRICS['ua_'+k] = v[k]; }); return AQX_CLIENT_METRICS; })
+        .catch(function(){ return AQX_CLIENT_METRICS; })
+    : Promise.resolve(AQX_CLIENT_METRICS);
 
   function track(event, id, details) {
-    if (event !== 'request' && event !== 'view' && event !== 'qualified_impression' && event !== 'click') return;
+    if (event !== 'request' && event !== 'view' && event !== 'qualified_impression' && event !== 'click' && event !== 'close' && event !== 'engagement') return;
     if (event === 'click' && id === 'network') return;
     var payload = {
       event_id: details && details.event_id ? details.event_id : ((window.crypto && crypto.randomUUID)
         ? crypto.randomUUID()
         : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(ch){ var r=Math.random()*16|0; return (ch==='x'?r:(r&3|8)).toString(16); })),
-      event_type: event === 'request' ? 'ad_request' : (event === 'view' ? 'impression' : event),
+      event_type: event === 'request' ? 'ad_request' : (event === 'view' ? 'impression' : (event === 'close' ? 'popup_close' : event)),
       ad_source: id === 'network' ? 'no_fill' : 'aqx',
       session_id: AQX_SESSION_ID,
       page_url: location.href,
       language_code: (navigator.language || 'en').slice(0,20),
-      signals: { human_interaction: event === 'click', interaction_count: event === 'click' ? 1 : 0, webdriver: navigator.webdriver === true, headless: /HeadlessChrome|HeadlessFirefox/i.test(navigator.userAgent || '') }
+      signals: {
+        human_interaction: !!(details && details.human_interaction) || event === 'click' || event === 'close' || event === 'engagement' || AQX_INTERACTION_COUNT > 0,
+        interaction_count: Math.max(AQX_INTERACTION_COUNT, event === 'click' || event === 'close' || event === 'engagement' ? 1 : 0),
+        webdriver: navigator.webdriver === true,
+        headless: /HeadlessChrome|HeadlessFirefox/i.test(navigator.userAgent || '')
+      },
+      client_metrics: AQX_CLIENT_METRICS
     };
     if (event === 'qualified_impression') {
       payload.visibility_ratio = details && Number.isFinite(Number(details.visibility_ratio))
@@ -87,19 +116,29 @@
       payload.visible_ms = details && Number.isFinite(Number(details.visible_ms))
         ? Math.floor(Number(details.visible_ms)) : 1000;
     }
-    fetch('https://rtrqvxurtcefxxbuqjgf.supabase.co/functions/v1/aqx-popup-impression', {
-      method: 'POST',
-      mode: 'cors',
-      credentials: 'omit',
-      keepalive: true,
-      headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
-      body: JSON.stringify(payload)
+    AQX_CLIENT_METRICS_READY.then(function(metrics){
+      payload.client_metrics = metrics;
+      return fetch('https://rtrqvxurtcefxxbuqjgf.supabase.co/functions/v1/aqx-popup-impression', {
+        method: 'POST',
+        mode: 'cors',
+        credentials: 'omit',
+        keepalive: true,
+        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+        body: JSON.stringify(payload)
+      });
     }).then(function (response) {
       if (!response.ok) console.warn('[AQX] Popup analytics rejected:', response.status);
     }).catch(function (error) {
       console.warn('[AQX] Popup analytics failed:', error);
     });
   }
+  function markHumanInteraction() {
+    AQX_INTERACTION_COUNT++;
+    if (AQX_INTERACTION_COUNT === 1) track('engagement', 'aqx-popup');
+  }
+  ['pointerdown','touchstart','keydown','scroll'].forEach(function(type){
+    window.addEventListener(type, markHumanInteraction, {passive:true, once:true});
+  });
 
   function trackViewOnce(slot, id) {
     if (!slot || slot.__aqxViewSent) return;
@@ -265,7 +304,7 @@
         else { observer.unobserve(slot); observer.observe(slot); }
       });
     });
-    $('.x').onclick = function () { track('close', 'aqx-popup'); close(); };
+    $('.x').onclick = function () { track('close', 'aqx-popup', {human_interaction:true}); close(); };
 
     var used = 0, last = performance.now(), hold = false;
     $('.slot').onpointerenter = function () { hold = true; };
