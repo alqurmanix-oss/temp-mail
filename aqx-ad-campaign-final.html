@@ -1,2 +1,105 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>المرحلة التالية للحملة | AQX</title></head><body></body></html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071b38">
+<title>الفاتورة والدفع التجريبي | AQX</title>
+<style>
+:root{--navy:#071b38;--teal:#087b79;--gold:#d9b75f;--ink:#183345;--muted:#71838c;--line:#e4ecee;--bg:#f3f7f8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+header{background:linear-gradient(125deg,#071b38,#0a5b60);color:#fff;padding:27px 0 66px}.wrap{width:min(1000px,calc(100% - 28px));margin:auto}.brand{direction:ltr;text-align:left;color:#f1d78f;font-weight:900;letter-spacing:2px}.hero{padding-top:22px}h1{font-size:clamp(27px,4vw,40px);margin:0}.hero p{color:#d6e4e7;margin:5px 0 0;font-size:14px}
+main{margin-top:-36px;padding-bottom:55px}.card{background:#fff;border:1px solid var(--line);border-radius:19px;padding:clamp(17px,3vw,28px);margin-bottom:17px;box-shadow:0 12px 35px #071b380b}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h2{font-size:20px;color:var(--navy);margin:0}.tag{background:#fff4d7;color:#80601c;padding:5px 11px;border-radius:30px;font-size:11px;font-weight:bold}
+.note{font-size:12px;color:var(--muted);margin:7px 0 18px}
+.invoice-head{display:flex;justify-content:space-between;gap:15px;align-items:flex-start;margin:20px 0}.invoice-no{font-size:12px;color:var(--muted)}.invoice-no b{display:block;color:var(--navy);font-size:14px;direction:ltr}
+table{width:100%;border-collapse:collapse}th,td{padding:13px 10px;border-bottom:1px solid var(--line);text-align:right;font-size:13px}th{color:#647780;background:#f7f9fa;font-size:11px}td:last-child,th:last-child{text-align:left;white-space:nowrap}.sub{display:block;color:var(--muted);font-size:10px}
+.totals{width:min(390px,100%);margin:17px 0 0 auto}.total-line{display:flex;justify-content:space-between;padding:7px 0;font-size:13px}.grand{margin-top:9px;padding:15px 17px;border-radius:13px;background:linear-gradient(120deg,#071b38,#0a555a);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px}.grand strong{font-size:27px;color:#f0d17e;direction:ltr}
+.info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.info{background:#f5f8f9;border-radius:11px;padding:12px}.info small{display:block;color:var(--muted);font-size:10px}.info b{display:block;font-size:13px;overflow-wrap:anywhere}
+.wallet{border:1px solid #dce9e8;border-radius:15px;padding:18px;background:linear-gradient(135deg,#f7fbfa,#edf6f4)}.wallet-row{display:flex;justify-content:space-between;gap:12px;align-items:center}.wallet-brand{font-weight:900;letter-spacing:1px;color:var(--teal);direction:ltr}.balance{font-size:24px;font-weight:900;color:var(--navy);direction:ltr}.wallet small{color:var(--muted);font-size:11px}
+button{font:inherit;border:0;border-radius:12px;padding:14px 20px;cursor:pointer;font-weight:bold}.pay{width:100%;margin-top:17px;color:#fff;background:linear-gradient(110deg,#087b79,#064c56);box-shadow:0 9px 22px #087b7930}.pay:disabled{opacity:.65;cursor:wait}.back{background:#edf3f4;color:#31515c}.footnote{font-size:11px;color:var(--muted);text-align:center;margin-top:12px}
+.overlay{position:fixed;inset:0;background:#04172be8;display:none;align-items:center;justify-content:center;padding:16px;z-index:9}.overlay.show{display:flex}.success{width:min(490px,100%);background:linear-gradient(145deg,#fff,#f4faf8);border-radius:24px;padding:28px;text-align:center;box-shadow:0 25px 90px #0007;animation:pop .35s ease}.check{width:72px;height:72px;border-radius:50%;margin:0 auto 13px;background:#e1f5ec;color:#14875a;display:grid;place-items:center;font-size:38px;font-weight:bold}.success h2{font-size:24px;color:#0c634b}.amount{font-size:31px;font-weight:900;color:#087b67;margin:9px 0}.receipt{background:#f0f5f5;border-radius:12px;padding:12px;margin:13px 0;text-align:right;font-size:12px}.receipt div{display:flex;justify-content:space-between;gap:10px;padding:5px 0}.receipt b{direction:ltr}.count{color:var(--muted);font-size:11px}.progress{height:5px;background:#e1e9e9;border-radius:10px;overflow:hidden;margin-top:9px}.progress span{display:block;width:100%;height:100%;background:#0c9873;transform-origin:right;animation:shrink 15s linear forwards}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}@keyframes shrink{to{transform:scaleX(0)}}
+@media(max-width:600px){.info-grid{grid-template-columns:1fr}.invoice-head{flex-direction:column}th,td{padding:10px 6px;font-size:11px}.grand strong{font-size:23px}}
+</style></head>
+<body>
+<header><div class="wrap"><div class="brand">AQX ADVERTISING</div><div class="hero"><h1>الفاتورة النهائية</h1><p>راجع تفاصيل تكلفة حملتك قبل تجربة عملية الدفع.</p></div></div></header>
+<main class="wrap">
+<section class="card">
+ <div class="head"><h2>تفاصيل الفاتورة</h2><span class="tag">بيانات تجريبية فقط</span></div>
+ <div class="invoice-head"><div><b style="color:#071b38">AQX · فاتورة حملة إعلانية</b><div class="note" style="margin:3px 0">ملخص الرسوم والتكلفة المستحقة</div></div><div class="invoice-no">رقم الفاتورة التجريبي<b id="invoiceNo">AQX-TEST-000001</b><span id="invoiceDate"></span></div></div>
+ <div style="overflow-x:auto"><table><thead><tr><th>البند</th><th>التفاصيل</th><th>القيمة</th></tr></thead><tbody id="invoiceRows"></tbody></table></div>
+ <div class="totals">
+  <div class="total-line"><span>إجمالي قبل الخصم</span><b id="subtotal">—</b></div>
+  <div class="total-line"><span>الخصم</span><b id="discount">0.00 ج.م</b></div>
+  <div class="grand"><div><small>الإجمالي المطلوب</small><div>المبلغ التجريبي للخصم</div></div><strong id="grandTotal">—</strong></div>
+ </div>
+</section>
+<section class="card">
+ <div class="head"><h2>بيانات الحملة</h2><span class="tag">مراجعة نهائية</span></div>
+ <p class="note">هذه البيانات مأخوذة من الخطوات السابقة إن كانت متاحة، وإلا ستظهر قيم توضيحية.</p>
+ <div class="info-grid" id="campaignInfo"></div>
+</section>
+<section class="card">
+ <div class="head"><h2>الدفع من محفظة AQX</h2><span class="tag">محاكاة غير متصلة</span></div>
+ <p class="note">واجهة تجريبية لا تتصل بالمحفظة ولا تخصم أموالًا حقيقية. زر الدفع ينشئ إيصالًا ورقم عملية وهميين لاختبار شكل التجربة فقط.</p>
+ <div class="wallet"><div class="wallet-row"><div><div class="wallet-brand">AQX WALLET</div><small>رصيد تجريبي للعرض فقط</small></div><div style="text-align:left"><small>الرصيد الافتراضي</small><div class="balance" id="walletBalance">5,000.00 ج.م</div></div></div></div>
+ <button class="pay" id="payButton">تجربة الدفع والخصم من محفظة AQX</button>
+ <div class="footnote">لن يتم تنفيذ أي خصم فعلي أو إرسال بيانات إلى أي خدمة خارجية.</div>
+</section>
+<div style="display:flex;justify-content:flex-start"><button class="back" onclick="history.back()">العودة لمراجعة الحملة</button></div>
+</main>
+<div class="overlay" id="successOverlay" role="dialog" aria-modal="true">
+ <div class="success">
+  <div class="check">✓</div><h2>تم الخصم التجريبي بنجاح</h2>
+  <p style="margin:4px 0;color:#63777b;font-size:13px">تم تسجيل محاكاة الخصم من محفظة AQX</p>
+  <div class="amount" id="successAmount">—</div>
+  <div class="receipt"><div><span>رقم العملية التجريبي</span><b id="transactionId">—</b></div><div><span>رقم الفاتورة</span><b id="receiptInvoice">—</b></div><div><span>حالة العملية</span><b style="color:#14875a">ناجحة · تجريبية</b></div></div>
+  <div class="count">سيتم الانتقال تلقائيًا إلى الصفحة البيضاء خلال <b id="seconds">15</b> ثانية</div><div class="progress"><span></span></div>
+ </div>
+</div>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+let draft={},done={};try{draft=JSON.parse(localStorage.getItem('aqx_campaign_draft')||'{}')}catch(e){}try{done=JSON.parse(localStorage.getItem('aqx_campaign_completion')||'{}')}catch(e){}
+const fmt=n=>Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' ج.م';
+const clean=s=>String(s??'').trim();
+const money=s=>{if(typeof s==='number')return s;const m=String(s??'').replace(/,/g,'').match(/[0-9]+(?:\.[0-9]{1,2})?/);return m?Number(m[0]):NaN};
+const pick=(...v)=>v.map(clean).find(Boolean)||'غير محدد';
+const amountCandidate=money(draft.estimatedPrice??draft.price??done.finalPrice??done.estimatedPrice);
+const total=Number.isFinite(amountCandidate)&&amountCandidate>0?amountCandidate:1250;
+const sample=!(Number.isFinite(amountCandidate)&&amountCandidate>0);
+const campaignName=pick(draft.name,done.campaignName,'حملة AQX التجريبية');
+const surface=pick(draft.surfaceLabel,done.surface,'مساحة 300×250');
+const country=pick(draft.countryLabel,done.country,'مصر');
+const impressions=Number(draft.impressions||draft.visitors||done.visitors||10000);
+const start=pick(draft.startDate,done.startDate,'يحدد لاحقًا');
+const objective=pick(draft.objectiveLabel,done.objective,'زيادة الزيارات');
+const fmtNum=n=>Number(n||0).toLocaleString('en-US');
+const date=new Date();$('invoiceDate').textContent=date.toLocaleDateString('ar-EG');
+$('invoiceNo').textContent='AQX-TEST-'+String(date.getTime()).slice(-8);
+const rows=[
+ ['حجز المساحة الإعلانية',surface,fmt(total*.72)],
+ ['توزيع الظهورات المستهدفة',fmtNum(impressions)+' ظهور تجريبي',fmt(total*.20)],
+ ['إعداد وتجهيز الحملة',country+' · '+objective,fmt(total*.08)]
+];
+$('invoiceRows').innerHTML=rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>').join('');
+$('subtotal').textContent=fmt(total);$('discount').textContent=fmt(0);$('grandTotal').textContent=fmt(total);
+$('campaignInfo').innerHTML=[
+ ['اسم الحملة',campaignName],['المساحة الإعلانية',surface],['الدولة',country],['الهدف',objective],['الظهورات المستهدفة',fmtNum(impressions)],['تاريخ البدء',start],['رابط الوجهة',pick(draft.landingUrl,done.landingUrl,'غير مضاف')]
+].map(x=>'<div class="info"><small>'+x[0]+'</small><b>'+x[1]+'</b></div>').join('');
+if(sample){const n=document.createElement('div');n.className='note';n.textContent='لم يصل سعر معتمد من الخطوة السابقة؛ لذلك تستخدم الفاتورة مبلغًا تجريبيًا توضيحيًا.';$('invoiceRows').parentElement.after(n)}
+let balance=5000,locked=false;
+$('payButton').addEventListener('click',()=>{
+ if(locked)return;locked=true;
+ if(total>balance){$('payButton').textContent='الرصيد التجريبي غير كافٍ';locked=false;return}
+ balance-=total;$('walletBalance').textContent=fmt(balance);
+ const txn='AQX-DEMO-'+Math.random().toString(36).slice(2,10).toUpperCase();
+ $('successAmount').textContent=fmt(total);$('transactionId').textContent=txn;$('receiptInvoice').textContent=$('invoiceNo').textContent;
+ $('successOverlay').classList.add('show');$('payButton').disabled=true;$('payButton').textContent='اكتملت المحاكاة';
+ let left=15;$('seconds').textContent=left;
+ const tick=setInterval(()=>{left--;if(left<0){clearInterval(tick);location.href='aqx-ad-campaign-blank.html';return}$('seconds').textContent=left},1000);
+});
+})();
+</script>
+</body></html>
