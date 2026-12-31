@@ -91,7 +91,7 @@
     : Promise.resolve(AQX_CLIENT_METRICS);
 
   function track(event, id, details) {
-    if (event !== 'request' && event !== 'view' && event !== 'qualified_impression' && event !== 'click' && event !== 'close' && event !== 'engagement') return;
+    if (event !== 'request' && event !== 'view' && event !== 'qualified_impression' && event !== 'click' && event !== 'close' && event !== 'engagement' && event !== 'popup_open' && event !== 'frame_load') return;
     if (event === 'click' && id === 'network') return;
     var payload = {
       event_id: details && details.event_id ? details.event_id : ((window.crypto && crypto.randomUUID)
@@ -164,8 +164,8 @@
     f.title = 'إعلان';
     f.setAttribute('scrolling', 'no');
     f.addEventListener('load', function(){
-      slot.setAttribute('data-aqx-loaded','1');
-      trackViewOnce(slot, 'network');
+      slot.setAttribute('data-aqx-frame-loaded','1');
+      track('frame_load', 'network');
       if (slot.__aqxObserver) { slot.__aqxObserver.unobserve(slot); slot.__aqxObserver.observe(slot); }
     }, { once: true });
     slot.appendChild(f);
@@ -250,8 +250,9 @@
     }
     button('gold', 'احجز الآن', 'https://ads.alqurmanix.com/aqx-booking.html', 'book', '_top');
 
-    track('request', 'aqx');
+    track('popup_open', 'aqx-popup');
     fill($('.slot')).then(function(id){
+      track('request', id === 'network' ? 'network' : 'aqx');
       var slot = $('.slot'), timerId = null, qualifiedStarted = false;
       var visibleStart = 0, totalVisible = 0;
       var qualifiedEventId = (window.crypto && crypto.randomUUID)
@@ -271,7 +272,7 @@
       flushCurrentViewability = flushViewability;
       /* احتياط لترتيب أحداث تحميل iframe: سجّل بعد اكتمال التعبئة إذا سبق حدث load */
       if (slot.getAttribute('data-aqx-loaded') === '1') trackViewOnce(slot, id);
-      if (!('IntersectionObserver' in window)) return;
+      if (id === 'network' || !('IntersectionObserver' in window)) return;
       var observer = new IntersectionObserver(function(entries){
         entries.forEach(function(entry){
           var visible = entry.isIntersecting && entry.intersectionRatio >= 0.5 &&
