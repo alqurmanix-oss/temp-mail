@@ -138,10 +138,6 @@
     AQX_INTERACTION_COUNT++;
     if (AQX_INTERACTION_COUNT === 1) track('engagement', 'aqx-popup');
   }
-  ['pointerdown','touchstart','keydown','scroll'].forEach(function(type){
-    window.addEventListener(type, markHumanInteraction, {passive:true, once:true});
-  });
-
   function trackViewOnce(slot, id) {
     if (!slot || slot.__aqxViewSent) return;
     slot.__aqxViewSent = true;
@@ -242,6 +238,9 @@
     }
     root.appendChild(veil);
     document.body.appendChild(host);
+    ['pointerdown','touchstart','keydown','scroll'].forEach(function(type){
+      veil.addEventListener(type, markHumanInteraction, {passive:true, once:true});
+    });
 
     var $ = function (q) { return root.querySelector(q); };
     var btns = $('.btns');
