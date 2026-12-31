@@ -93,16 +93,27 @@
   }
   function fill(slot) {
     var ad = pick(data.advertisers) || pick(data.house);
-    if (!ad) { network(slot); return 'network'; }
-    var a = el('a'), img = el('img');
-    img.src = safeUrl(ad.image);
-    img.alt = ad.title || 'إعلان';
-    img.onerror = function () { network(slot); };
-    var link = safeUrl(ad.link);
-    if (link) { a.href = link; a.target = '_blank'; a.rel = 'noopener sponsored'; a.onclick = function () { track('click', ad.id); }; }
-    a.appendChild(img);
-    slot.appendChild(a);
-    return ad.id;
+    if (ad) {
+      var a = el('a'), img = el('img');
+      img.src = safeUrl(ad.image);
+      img.alt = ad.title || 'إعلان';
+      img.onerror = function () { network(slot); };
+      var link = safeUrl(ad.link);
+      if (link) { a.href = link; a.target = '_blank'; a.rel = 'noopener sponsored'; a.onclick = function () { track('click', ad.id); }; }
+      a.appendChild(img); slot.appendChild(a); return Promise.resolve(ad.id);
+    }
+    return fetch('https://rtrqvxurtcefxxbuqjgf.supabase.co/functions/v1/aqx-popup-ad-feed?v=' + Date.now(), {cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw new Error('feed'); return r.json(); })
+      .then(function(result){
+        if (!result || !result.success || !result.ad || !result.ad.embed_code) { network(slot); return 'network'; }
+        var frame = el('iframe');
+        frame.title = result.ad.title || 'إعلان AQX';
+        frame.setAttribute('sandbox','allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox');
+        frame.setAttribute('referrerpolicy','no-referrer');
+        frame.style.cssText='width:300px;height:250px;border:0;display:block';
+        frame.srcdoc = '<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;width:300px;height:250px;overflow:hidden">' + result.ad.embed_code + '</body></html>';
+        slot.appendChild(frame); return 'aqx-admin-house';
+      }).catch(function(){ network(slot); return 'network'; });
   }
 
   function close() {
@@ -151,8 +162,7 @@
     var phone = String(data.whatsapp || '').replace(/\D/g, '');
     button('wa', 'واتساب', phone && 'https://wa.me/' + phone + '?text=' + encodeURIComponent(data.message || ''), 'whatsapp');
 
-    var id = fill($('.slot'));
-    track('view', id);
+    fill($('.slot')).then(function(id){ track('view', id); });
     $('.x').onclick = function () { track('close', id); close(); };
 
     var used = 0, last = performance.now(), hold = false;
