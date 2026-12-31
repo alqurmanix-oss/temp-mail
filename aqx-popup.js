@@ -149,7 +149,7 @@
       var a = el('a', 'btn ' + cls, text);
       /* رابط الحجز ثابت ومباشر؛ لا يعتمد على إعدادات بلوجر أو رابط قديم */
       a.href = event === 'book'
-        ? 'https://raw.githack.com/alqurmanix-oss/temp-mail/main/aqx-booking.html'
+        ? 'https://ads.alqurmanix.com/aqx-booking.html'
         : href;
       /* افتح صفحة الحجز كرابط عادي في تبويب مستقل لتجاوز قيود iframe وWebView */
       a.target = event === 'book' ? '_blank' : (target || '_blank');
@@ -159,7 +159,7 @@
       });
       btns.appendChild(a);
     }
-    button('gold', 'احجز الآن', 'https://raw.githack.com/alqurmanix-oss/temp-mail/main/aqx-booking.html', 'book', '_top');
+    button('gold', 'احجز الآن', 'https://ads.alqurmanix.com/aqx-booking.html', 'book', '_top');
     var wa = el('a', 'btn wa', 'احجز إعلانك');
     var waText = data.message || 'السلام عليكم، أرغب في حجز مساحة إعلانية لدى AQX.';
     wa.href = 'https://wa.me/201027834695?text=' + encodeURIComponent(waText);
@@ -228,7 +228,7 @@
     })
     .catch(function (error) {
       console.warn('[AQX] Latest settings unavailable; using fallback settings.', error);
-      data = { bookingPage: 'https://raw.githack.com/alqurmanix-oss/temp-mail/main/aqx-booking.html' };
+      data = { bookingPage: 'https://ads.alqurmanix.com/aqx-booking.html' };
       open();
     });
 })();
