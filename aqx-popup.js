@@ -163,7 +163,7 @@
     wa.href = 'https://wa.me/201027834695?text=' + encodeURIComponent(data.message || 'السلام عليكم، أرغب في حجز مساحة إعلانية لدى AQX.');
     wa.target = '_blank';
     wa.rel = 'noopener noreferrer';
-    wa.style.cssText = 'display:flex!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:2147483001!important;flex:1 1 0!important;min-width:0!important;min-height:46px!important;align-items:center!important;justify-content:center!important;text-align:center!important;cursor:pointer!important;color:#fff!important;background:#16a765!important;border-radius:40px!important;font-size:16px!important;font-weight:900!important;text-decoration:none!important;';
+    wa.style.cssText = 'display:flex!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:2147483001!important;flex:1 1 0!important;min-width:0!important;min-height:46px!important;align-items:center!important;justify-content:center!important;text-align:center!important;cursor:pointer!important;color:#77551b!important;background:linear-gradient(135deg,#fffdf7 0%,#f4e6c5 100%)!important;border:1px solid #d8bd82!important;border-radius:40px!important;font-size:14px!important;font-weight:900!important;text-decoration:none!important;box-shadow:0 5px 16px rgba(130,96,38,.12)!important;';
     wa.addEventListener('click', function () { track('whatsapp', null); });
     btns.appendChild(wa);
 
