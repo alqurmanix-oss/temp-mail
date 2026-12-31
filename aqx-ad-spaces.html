@@ -30,7 +30,7 @@ footer{text-align:center;padding:24px;color:#829199;font-size:11px}
 <main class="wrap">
 <section id="catalog"><div class="intro"><h2>كتالوج المساحات والوحدات الإعلانية</h2><p>اختر نوع الإعلان أولًا، ثم افتح صفحته الخاصة لمراجعة تفاصيله.</p></div>
 <div id="categories"></div>
-<div class="note">هذه صفحة استعراض واختيار للمساحات فقط. الأسعار، التوفر، وشروط المكافآت تُحدد في صفحاتها وخطواتها التالية بعد اعتماد إعدادات كل نوع.</div>
+
 </section>
 <section id="detail" class="detail" aria-live="polite"><a class="back" href="aqx-ad-spaces.html">← الرجوع إلى جميع المساحات</a><div class="detailvisual" id="dVisual"><div class="mock"><b>AQX AD</b><span>AD PREVIEW</span></div></div><div class="code" id="dCode"></div><h2 id="dTitle"></h2><p id="dDesc"></p><div class="detailSpecs" id="dSpecs"></div><div class="note" id="dNote"></div></section>
 </main><footer>AQX · نقود الرؤية. نصنع التأثير.</footer>
@@ -102,9 +102,6 @@ const groups=[
 ['qrcode','إعلان برمز QR','QR code ad','رمز قابل للمسح','QR','mock square','تصميم إعلاني يتضمن رمزًا يمكّن الزائر من الانتقال إلى وجهة محددة عبر المسح.','يجب اختبار الرمز والوجهة وتوفير رابط بديل قابل للنقر.'],
 ['map','إعلان موقع جغرافي','Location/map ad','خريطة أو بطاقة مكان','مكاني','mock','بطاقة ترويجية لنشاط أو موقع على خريطة أو ضمن دليل أماكن.','يتطلب بيانات موقع صحيحة وموافقة المستخدم عند استخدام موقعه.']
 ]},
-{title:'الإعلانات المنبثقة',sub:'مساحات مستقلة للإعلانات التي تفتح نافذة أو تبويبًا خلفيًا',icon:'↗',items:[
-['popunder','إعلان منبثق خلفي','Popunder','حسب سلوك الشبكة','نافذة خلفية','mock full','إعلان يُحمّل عبر كود شبكة خارجي وقد يفتح صفحة إعلانية خلف الصفحة الحالية.','كود الشبكة محفوظ لهذه المساحة المستقلة.']
-]}
 ];
 const root=document.getElementById('categories'),all={};let n=0;
 groups.forEach(g=>{
