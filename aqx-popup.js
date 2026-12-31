@@ -263,7 +263,7 @@
       a.target = event === 'book' ? '_blank' : (target || '_blank');
       a.rel = 'noopener noreferrer';
       a.addEventListener('click', function () {
-        if (event === 'book') track('click', 'popup-booking');
+        if (event === 'book') track('engagement', 'popup-booking');
         else track('engagement', 'popup-cta');
       });
       btns.appendChild(a);
