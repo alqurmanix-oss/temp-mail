@@ -63,8 +63,10 @@
     catch (e) { return ''; }
   }
   function track(event, id) {
-    var u = safeUrl(data.trackUrl);
-    if (u && navigator.sendBeacon) navigator.sendBeacon(u, JSON.stringify({ event: event, id: id, at: Date.now() }));
+    if (event !== 'view' && event !== 'qualified_impression') return;
+    var payload = { event_id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : ('aqx-' + Date.now() + '-' + Math.random().toString(16).slice(2)), event_type: event === 'view' ? 'impression' : event, ad_source: id === 'network' ? 'no_fill' : 'aqx' };
+    if (event === 'qualified_impression') { payload.visibility_ratio = 0.5; payload.visible_ms = 1000; }
+    fetch('https://rtrqvxurtcefxxbuqjgf.supabase.co/functions/v1/aqx-popup-impression', { method: 'POST', mode: 'cors', credentials: 'omit', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }).catch(function () {});
   }
 
   /* الأولوية: معلن ← إعلان AQX ← إعلان الشبكة */
@@ -160,7 +162,27 @@
     }
     button('gold', 'احجز الآن', 'https://ads.alqurmanix.com/aqx-booking.html', 'book', '_top');
 
-    fill($('.slot')).then(function(id){ track('view', id); });
+    fill($('.slot')).then(function(id){
+      track('view', id);
+      var slot = $('.slot'), timerId = null, sent = false;
+      if (!('IntersectionObserver' in window)) return;
+      var observer = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if (sent) return;
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.5 && !document.hidden) {
+            if (timerId === null) timerId = setTimeout(function(){
+              timerId = null;
+              if (!sent && !document.hidden) {
+                sent = true;
+                track('qualified_impression', id);
+                observer.disconnect();
+              }
+            }, 1000);
+          } else if (timerId !== null) { clearTimeout(timerId); timerId = null; }
+        });
+      }, { threshold: [0, 0.5, 1] });
+      observer.observe(slot);
+    });
     $('.x').onclick = function () { track('close', 'aqx-popup'); close(); };
 
     var used = 0, last = performance.now(), hold = false;
