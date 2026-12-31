@@ -38,8 +38,6 @@
   .btn{position:relative;overflow:hidden;flex:1;padding:11px;border-radius:40px;text-decoration:none;font-size:15px;font-weight:900;transition:.25s}
   .btn:hover{transform:translateY(-3px) scale(1.03)}
   .gold{color:#3a2600;background:linear-gradient(120deg,#e9bd4f,#fff3bd,#d29c2c);box-shadow:0 10px 22px -8px #c99a2e}
-  .wa{color:#77551b;background:linear-gradient(135deg,#fffdf7 0%,#f4e6c5 100%);border:1px solid #d8bd82;box-shadow:0 5px 16px rgba(130,96,38,.12)}
-  .wa:before{content:"✦";display:inline-grid;place-items:center;width:22px;height:22px;margin-left:7px;border-radius:50%;color:#9a742d;background:linear-gradient(135deg,#fff8df,#e8d09a);font-size:15px;vertical-align:middle}
   .btn:after{content:"";position:absolute;top:0;bottom:0;width:40px;right:-60px;background:rgba(255,255,255,.55);transform:skewX(-20deg);animation:sweep 2.8s infinite}
   .bar{position:relative;width:300px;height:7px;margin:14px auto 0;border-radius:9px;background:#ece2c8;overflow:hidden}
   .bar i{display:block;height:100%;transform-origin:right;background:linear-gradient(90deg,#8f6ad8,#d9a93a,#fff0a8);box-shadow:0 0 12px #e9bd4f}
@@ -160,22 +158,6 @@
       btns.appendChild(a);
     }
     button('gold', 'احجز الآن', 'https://ads.alqurmanix.com/aqx-booking.html', 'book', '_top');
-    var wa = el('a', 'btn wa', 'احجز إعلانك');
-    var waText = data.message || 'السلام عليكم، أرغب في حجز مساحة إعلانية لدى AQX.';
-    wa.href = 'https://wa.me/201027834695?text=' + encodeURIComponent(waText);
-    wa.target = '_top';
-    wa.rel = 'noopener';
-    wa.setAttribute('aria-label', 'احجز إعلانك');
-    wa.style.cssText = 'display:flex!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:2147483001!important;flex:1 1 0!important;min-width:0!important;min-height:46px!important;align-items:center!important;justify-content:center!important;text-align:center!important;cursor:pointer!important;pointer-events:auto!important;color:#77551b!important;background:linear-gradient(135deg,#fffdf7 0%,#f4e6c5 100%)!important;border:1px solid #d8bd82!important;border-radius:40px!important;font-size:14px!important;font-weight:900!important;text-decoration:none!important;box-shadow:0 5px 16px rgba(130,96,38,.12)!important;';
-    wa.addEventListener('click', function (event) {
-      track('whatsapp', null);
-      event.preventDefault();
-      var destination = wa.href;
-      /* تنقّل مباشر من نقرة المستخدم، مع تجاوز قيود فتح النوافذ داخل WebView */
-      try { window.top.location.assign(destination); }
-      catch (e) { window.location.assign(destination); }
-    });
-    btns.appendChild(wa);
 
     fill($('.slot')).then(function(id){ track('view', id); });
     $('.x').onclick = function () { track('close', 'aqx-popup'); close(); };
