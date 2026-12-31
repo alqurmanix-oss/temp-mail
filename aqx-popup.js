@@ -69,6 +69,12 @@
     fetch('https://rtrqvxurtcefxxbuqjgf.supabase.co/functions/v1/aqx-popup-impression', { method: 'POST', mode: 'cors', credentials: 'omit', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(payload) }).then(function (response) { if (!response.ok) console.warn('[AQX] Impression tracking rejected:', response.status); }).catch(function (error) { console.warn('[AQX] Impression tracking failed:', error); });
   }
 
+  function trackViewOnce(slot, id) {
+    if (!slot || slot.__aqxViewSent) return;
+    slot.__aqxViewSent = true;
+    track('view', id);
+  }
+
   /* الأولوية: معلن ← إعلان AQX ← إعلان الشبكة */
   function pick(list) {
     var d = new Date();
@@ -86,7 +92,7 @@
     var f = el('iframe');
     f.title = 'إعلان';
     f.setAttribute('scrolling', 'no');
-    f.addEventListener('load', function(){ slot.setAttribute('data-aqx-loaded','1'); track('view','network'); if (slot.__aqxObserver) { slot.__aqxObserver.unobserve(slot); slot.__aqxObserver.observe(slot); } }, { once: true });
+    f.addEventListener('load', function(){ slot.setAttribute('data-aqx-loaded','1'); trackViewOnce(slot,'network'); if (slot.__aqxObserver) { slot.__aqxObserver.unobserve(slot); slot.__aqxObserver.observe(slot); } }, { once: true });
     slot.appendChild(f);
     var d = f.contentWindow.document;
     d.open();
@@ -98,7 +104,7 @@
     if (ad) {
       var a = el('a'), img = el('img');
       img.alt = ad.title || 'إعلان';
-      img.onload = function () { slot.setAttribute('data-aqx-loaded','1'); track('view','aqx'); if (slot.__aqxObserver) { slot.__aqxObserver.unobserve(slot); slot.__aqxObserver.observe(slot); } };
+      img.onload = function () { slot.setAttribute('data-aqx-loaded','1'); trackViewOnce(slot,'aqx'); if (slot.__aqxObserver) { slot.__aqxObserver.unobserve(slot); slot.__aqxObserver.observe(slot); } };
       img.src = safeUrl(ad.image);
       img.onerror = function () { network(slot); };
       var link = safeUrl(ad.link);
@@ -167,6 +173,8 @@
 
     fill($('.slot')).then(function(id){
       var slot = $('.slot'), timerId = null, sent = false;
+      /* احتياط لترتيب أحداث تحميل iframe: سجّل بعد اكتمال التعبئة إذا سبق حدث load */
+      if (slot.getAttribute('data-aqx-loaded') === '1') trackViewOnce(slot, id);
       if (!('IntersectionObserver' in window)) return;
       var observer = new IntersectionObserver(function(entries){
         entries.forEach(function(entry){
