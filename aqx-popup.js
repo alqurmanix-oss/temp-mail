@@ -34,7 +34,7 @@
     box-shadow:0 0 0 2px #e6c46c,0 0 0 6px #fffaf0,0 0 0 7px #d9b45a,0 18px 35px -14px rgba(76,52,140,.5)}
   .slot iframe,.slot img{width:300px;height:250px;border:0;display:block;object-fit:contain}
   .say{position:relative;margin:16px 0 10px;color:#4b2e91;font-size:17px;font-weight:900}
-  .btns{position:relative;z-index:1;display:flex;gap:10px;width:300px;margin:0 auto}
+  .btns{position:relative!important;z-index:20!important;display:flex!important;visibility:visible!important;opacity:1!important;gap:10px;width:300px;min-height:46px;margin:10px auto 0}
   .btn{position:relative;overflow:hidden;flex:1;padding:11px;border-radius:40px;text-decoration:none;font-size:15px;font-weight:900;transition:.25s}
   .btn:hover{transform:translateY(-3px) scale(1.03)}
   .gold{color:#3a2600;background:linear-gradient(120deg,#e9bd4f,#fff3bd,#d29c2c);box-shadow:0 10px 22px -8px #c99a2e}
@@ -163,7 +163,7 @@
     wa.href = 'https://wa.me/201027834695?text=' + encodeURIComponent(data.message || 'السلام عليكم، أرغب في حجز مساحة إعلانية لدى AQX.');
     wa.target = '_blank';
     wa.rel = 'noopener noreferrer';
-    wa.style.cssText = 'display:block!important;visibility:visible!important;opacity:1!important;min-width:0;cursor:pointer;';
+    wa.style.cssText = 'display:flex!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:2147483001!important;flex:1 1 0!important;min-width:0!important;min-height:46px!important;align-items:center!important;justify-content:center!important;text-align:center!important;cursor:pointer!important;color:#fff!important;background:#16a765!important;border-radius:40px!important;font-size:16px!important;font-weight:900!important;text-decoration:none!important;';
     wa.addEventListener('click', function () { track('whatsapp', null); });
     btns.appendChild(wa);
 
