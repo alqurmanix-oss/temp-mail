@@ -159,7 +159,7 @@
       btns.appendChild(a);
     }
     button('gold', 'احجز الآن', 'https://raw.githack.com/alqurmanix-oss/temp-mail/main/aqx-booking.html', 'book', '_top');
-    var phone = String(data.whatsapp || '').replace(/\D/g, '');
+    var phone = String(data.whatsapp || '201027834695').replace(/\D/g, '');
     button('wa', 'واتساب', phone && 'https://wa.me/' + phone + '?text=' + encodeURIComponent(data.message || ''), 'whatsapp');
 
     fill($('.slot')).then(function(id){ track('view', id); });
