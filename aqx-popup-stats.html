@@ -60,6 +60,10 @@ footer{text-align:center;color:#888197;font-size:11px;margin-top:18px}
 
 <section class="grid" id="metrics">
   <div class="metric"><span>مرات فتح النافذة</span><strong id="popupOpens">—</strong></div>
+  <div class="metric"><span>طلبات إعلانات AQX المتاحة</span><strong id="aqxRequests">—</strong></div>
+  <div class="metric"><span>طلبات بلا إعلان (No Fill)</span><strong id="noFillRequests">—</strong></div>
+  <div class="metric"><span>تحميلات التصميم الإعلاني</span><strong id="aqxRenders">—</strong></div>
+  <div class="metric"><span>أحداث غير مصنفة</span><strong id="unclassified">—</strong></div>
   <div class="metric"><span>تحميل إطار إعلان الشبكة</span><strong id="frameLoads">—</strong></div>
   <div class="metric"><span>طلبات الإعلان</span><strong id="requests">—</strong></div>
   <div class="metric"><span>الظهور المسجل</span><strong id="impressions">—</strong></div>
@@ -80,7 +84,7 @@ footer{text-align:center;color:#888197;font-size:11px;margin-top:18px}
 </section>
 
 <div class="note" id="measurementNote">
-  تُسجل الطلبات والظهور المؤهل والنقرات والإغلاق والتفاعل من أحداث مستقلة. إعلانات الشبكات الخارجية يُقاس تحميل إطارها ورؤية حاويتها، ولا تُنسب نقرات داخل إطار خارجي لا يسمح بقراءتها. تصنيف الزيارة آلي اعتمادًا على بصمة المتصفح وإشارات التشغيل الآلي والتفاعل، ويُعرض كمؤشر ترجيحي.
+  العدادات تفصل بين طلب الإعلان، وتوفر إعلان AQX، وطلب بلا إعلان، وظهور التصميم، والمشاهدة المؤهلة، والنقر. تحميل إطار شبكة خارجية ليس ظهورًا إعلانيًا ولا يثبت مشاهدة الإعلان. تصنيف البشر والبوتات ترجيحي وليس إثبات هوية.
 </div>
 
 <section class="sections">
@@ -143,6 +147,10 @@ function render(data){
  $('visibility').textContent=(Number(t.avg_visibility_ratio||0)*100).toFixed(1)+'%';
  var es=data.event_summary||{};
  $('popupOpens').textContent=number(es.popup_opens);
+ $('aqxRequests').textContent=number(es.aqx_ad_requests);
+ $('noFillRequests').textContent=number(es.network_fallback_requests);
+ $('aqxRenders').textContent=number(es.aqx_creative_renders);
+ $('unclassified').textContent=number(es.unclassified_events);
  $('frameLoads').textContent=number(es.external_frame_loads);
  $('humanLikely').textContent=number(es.human_likely_events);
  $('botLikely').textContent=number(es.bot_likely_events);
@@ -156,8 +164,8 @@ function render(data){
  table('browsers',data.by_browser,[{key:'browser',label:'المتصفح'},{key:'requests',label:'الطلبات',num:true},{key:'impressions',label:'الظهور',num:true},{key:'qualified_impressions',label:'المؤهل',num:true},{key:'clicks',label:'النقرات',num:true}]);
  table('systems',data.by_os,[{key:'operating_system',label:'النظام'},{key:'requests',label:'الطلبات',num:true},{key:'impressions',label:'الظهور',num:true},{key:'qualified_impressions',label:'المؤهل',num:true},{key:'clicks',label:'النقرات',num:true}]);
  table('sources',data.by_source,[{key:'ad_source',label:'المصدر'},{key:'requests',label:'الطلبات',num:true},{key:'impressions',label:'الظهور',num:true},{key:'qualified_impressions',label:'المؤهل',num:true},{key:'clicks',label:'النقرات',num:true}]);
- table('traffic',data.by_traffic_class,[{key:'traffic_class',label:'التصنيف',format:function(v){return v==='bot_likely'?'بوت مرجح':'بشري مرجح'}},{key:'risk_score',label:'مؤشر المخاطر',num:true},{key:'requests',label:'الطلبات',num:true},{key:'events',label:'الأحداث',num:true}]);
- table('visitClasses',data.by_visit_class,[{key:'traffic_class',label:'تصنيف الجلسة',format:function(v){return v==='bot_likely'?'بوت مرجح':'بشري مرجح'}},{key:'sessions',label:'الجلسات',num:true},{key:'visitors',label:'الزوار',num:true},{key:'requests',label:'الطلبات',num:true},{key:'events',label:'الأحداث',num:true}]);
+ table('traffic',data.by_traffic_class,[{key:'traffic_class',label:'التصنيف',format:function(v){return v==='bot_likely'?'بوت مرجح':(v==='human_likely'?'بشري مرجح':'غير مصنف')}},{key:'risk_score',label:'مؤشر المخاطر',num:true},{key:'requests',label:'الطلبات',num:true},{key:'events',label:'الأحداث',num:true}]);
+ table('visitClasses',data.by_visit_class,[{key:'traffic_class',label:'تصنيف الجلسة',format:function(v){return v==='bot_likely'?'بوت مرجح':(v==='human_likely'?'بشري مرجح':'غير مصنف')}},{key:'sessions',label:'الجلسات',num:true},{key:'visitors',label:'الزوار',num:true},{key:'requests',label:'الطلبات',num:true},{key:'events',label:'الأحداث',num:true}]);
  table('languages',data.by_language,[{key:'language',label:'اللغة'},{key:'requests',label:'الطلبات',num:true},{key:'events',label:'الأحداث',num:true}]);
  table('timezones',data.by_timezone,[{key:'timezone',label:'المنطقة الزمنية'},{key:'requests',label:'الطلبات',num:true},{key:'events',label:'الأحداث',num:true}]);
  table('platforms',data.by_platform,[{key:'platform',label:'المنصة'},{key:'requests',label:'الطلبات',num:true},{key:'events',label:'الأحداث',num:true}]);
