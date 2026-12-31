@@ -175,7 +175,18 @@ byId('completeCampaign').addEventListener('click',function(e){
  var n=Number(visitor.value);
  if(!name.value.trim()){e.preventDefault();byId('campaignStatus').textContent='اكتب اسم الحملة أولًا.';name.focus();return}
  if(!Number.isInteger(n)||n<1){e.preventDefault();byId('campaignStatus').textContent='أدخل عدد زوار مستهدف صحيح.';visitor.focus();return}
-  byId('campaignStatus').textContent='جارٍ فتح ملف استكمال الحملة…';
+ var payload={
+  name:name.value.trim(), objective:byId('campaignObjective').value,
+  objectiveLabel:byId('campaignObjective').selectedOptions[0].textContent,
+  visitors:n,startDate:byId('startDate').value,landingUrl:byId('landingUrl').value.trim(),
+  notes:byId('campaignNotes').value.trim(),surface:selected,
+  surfaceLabel:document.getElementById('surfaceName').textContent,
+  country:country.value,countryLabel:country.options[country.selectedIndex].textContent,
+  estimatedPrice:document.getElementById('total').textContent,
+  createdAt:new Date().toISOString()
+ };
+ try{localStorage.setItem('aqx_campaign_draft',JSON.stringify(payload))}catch(err){}
+ byId('campaignStatus').textContent='تم تجهيز بيانات الحملة للانتقال إلى صفحة الاستكمال.';
 });
 updateSummary();
 })();
