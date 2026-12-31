@@ -273,52 +273,48 @@
     track('popup_open', 'aqx-popup');
     fill($('.slot')).then(function(id){
       track('request', id);
-      var slot = $('.slot'), timerId = null, qualifiedStarted = false;
-      var visibleStart = 0, totalVisible = 0;
+      var slot = $('.slot'), viewRaf = 0, qualifiedStarted = false, qualifiedSent = false;
+      var totalVisible = 0, lastSample = performance.now(), lastRatio = 0;
       var qualifiedEventId = (window.crypto && crypto.randomUUID)
         ? crypto.randomUUID()
         : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(ch){ var r=Math.random()*16|0; return (ch==='x'?r:(r&3|8)).toString(16); });
+      function measureSlot(){
+        var rect = slot.getBoundingClientRect();
+        var width = Math.max(0, Math.min(rect.right, document.documentElement.clientWidth) - Math.max(rect.left, 0));
+        var height = Math.max(0, Math.min(rect.bottom, document.documentElement.clientHeight) - Math.max(rect.top, 0));
+        var area = Math.max(0, rect.width) * Math.max(0, rect.height);
+        return area > 0 ? (width * height) / area : 0;
+      }
+      function sampleViewability(){
+        var now = performance.now();
+        var delta = Math.max(0, Math.min(250, now - lastSample));
+        lastSample = now;
+        lastRatio = measureSlot();
+        var visible = !document.hidden && lastRatio >= 0.5 && slot.isConnected;
+        if (visible) {
+          trackViewOnce(slot, id);
+          totalVisible += delta;
+          if (totalVisible >= 1000) qualifiedStarted = true;
+        }
+        if (host && slot.isConnected) viewRaf = requestAnimationFrame(sampleViewability);
+      }
       function flushViewability(){
-        if (timerId !== null) { clearTimeout(timerId); timerId = null; }
-        if (visibleStart) { totalVisible += Math.max(0, performance.now() - visibleStart); visibleStart = 0; }
-        if (qualifiedStarted && totalVisible >= 1000) {
+        if (viewRaf) cancelAnimationFrame(viewRaf);
+        viewRaf = 0;
+        if (!qualifiedSent && qualifiedStarted && totalVisible >= 1000) {
+          qualifiedSent = true;
           track('qualified_impression', id, {
             event_id: qualifiedEventId,
             visible_ms: Math.min(300000, Math.floor(totalVisible)),
-            visibility_ratio: 0.5
+            visibility_ratio: Math.max(0.5, Math.min(1, lastRatio))
           });
         }
       }
       flushCurrentViewability = flushViewability;
-      /* احتياط لترتيب أحداث تحميل iframe: سجّل بعد اكتمال التعبئة إذا سبق حدث load */
-      if (!('IntersectionObserver' in window)) return;
-      var observer = new IntersectionObserver(function(entries){
-        entries.forEach(function(entry){
-          var visible = entry.isIntersecting && entry.intersectionRatio >= 0.5 && !document.hidden;
-          if (visible) {
-            trackViewOnce(slot, id);
-            if (qualifiedStarted) {
-              if (!visibleStart) visibleStart = performance.now();
-            } else if (timerId === null) {
-              timerId = setTimeout(function(){
-                timerId = null;
-                if (!document.hidden) {
-                  qualifiedStarted = true;
-                  totalVisible = 1000;
-                  visibleStart = performance.now();
-                }
-              }, 1000);
-            }
-          } else {
-            flushViewability();
-          }
-        });
-      }, { threshold: [0, 0.5, 1] });
-      slot.__aqxObserver = observer;
-      observer.observe(slot);
+      /* قياس هندسي مباشر للمساحة داخل نافذة العرض، دون الاعتماد على IntersectionObserver */
+      viewRaf = requestAnimationFrame(sampleViewability);
       document.addEventListener('visibilitychange', function(){
-        if (document.hidden) flushViewability();
-        else { observer.unobserve(slot); observer.observe(slot); }
+        lastSample = performance.now();
       });
     });
     $('.x').onclick = function () { close(true); };
