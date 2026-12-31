@@ -15,7 +15,7 @@ header{background:radial-gradient(circle at 15% 20%,#176b70 0,transparent 33%),l
 main{margin-top:-35px;padding-bottom:55px}.intro{background:#fff;border:1px solid var(--line);border-radius:18px;padding:21px 24px;box-shadow:0 12px 38px #071b3810;margin-bottom:22px}.intro h2{margin:0;color:var(--n);font-size:20px}.intro p{margin:4px 0 0;color:var(--m);font-size:13px}
 .category{margin:24px 0 30px}.categoryhead{display:flex;align-items:center;gap:11px;margin-bottom:13px}.categoryhead .ico{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#e5f3f1;color:var(--t);font-size:21px}.categoryhead h2{margin:0;color:var(--n);font-size:20px}.categoryhead p{margin:0;color:var(--m);font-size:11px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.card{background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden;display:flex;flex-direction:column;min-width:0;transition:.2s;box-shadow:0 8px 24px #071b3808}.card:hover{transform:translateY(-3px);border-color:#a8d4d1;box-shadow:0 15px 32px #071b3814}
-.visual{height:145px;background:linear-gradient(135deg,#e6f4f2,#edf1f8);display:grid;place-items:center;position:relative;overflow:hidden}.visual:before{content:"";position:absolute;width:180px;height:180px;border:1px solid #087b7928;border-radius:50%}
+.visual{height:145px;background:linear-gradient(135deg,#e6f4f2,#edf1f8);display:grid;place-items:center;position:relative;overflow:hidden}.visual:before{content:"";position:absolute;width:180px;height:180px;border:1px solid #087b7928;border-radius:50%}.visual.ad-300x250{height:270px;min-height:270px;overflow:visible;background:#fff;padding:10px}.visual.ad-300x250:before{display:none}.ad-slot-300x250{width:300px;height:250px;max-width:100%;display:block;position:relative;z-index:2;overflow:hidden}
 .mock{z-index:1;background:white;border:1px solid #d4e0e4;box-shadow:0 9px 23px #071b3820;border-radius:7px;width:190px;height:82px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;color:var(--n);font-size:10px}.mock b{font-size:12px}.mock span{color:var(--t);background:#e8f6f4;border-radius:4px;padding:2px 8px;font-weight:bold}
 .mock.square{width:105px;height:92px}.mock.tall{width:64px;height:115px}.mock.wide{width:230px;height:48px}.mock.full{width:100%;height:100%;border-radius:0;background:linear-gradient(90deg,#e8f5f3,#fff);}.mock.video{width:190px;height:107px;background:#132f45;color:white}.mock.video span{background:#dcece9}.mock.reward{border:2px solid #d7b65f;border-radius:15px}
 .body{padding:16px;display:flex;flex-direction:column;flex:1}.code{font-size:10px;color:var(--t);font-weight:bold;letter-spacing:1px}.body h3{font-size:16px;color:var(--n);margin:3px 0 5px}.body p{font-size:11px;color:var(--m);margin:0 0 12px;min-height:42px}.specs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}.specs span{font-size:10px;color:#4d6671;background:#f1f6f7;border:1px solid #e7edef;border-radius:20px;padding:3px 8px}
@@ -111,7 +111,14 @@ groups.forEach(g=>{
   n++;const [id,title,en,size,tag,visual,desc,note]=item;all[id]=item;
   const card=document.createElement('article');card.className='card';
   const v=document.createElement('div');v.className='visual';
-  const mock=document.createElement('div');mock.className=visual;mock.innerHTML='<b>AQX AD</b><span>'+size+'</span>';v.appendChild(mock);
+  if(id==='b300x250'){
+   v.classList.add('ad-300x250');
+   const slot=document.createElement('div');slot.className='ad-slot-300x250';slot.setAttribute('aria-label','إعلان 300×250');v.appendChild(slot);
+   const config=document.createElement('script');config.textContent="var atOptions = {'key':'3d7f7d10b6e0f772d433f592f2713cf5','format':'iframe','height':250,'width':300,'params':{}};";slot.appendChild(config);
+   const adScript=document.createElement('script');adScript.setAttribute('data-cfasync','false');adScript.src='https://bicea.org/22/3d7f7d10b6e0f772d433f592f2713cf5';slot.appendChild(adScript);
+  }else{
+   const mock=document.createElement('div');mock.className=visual;mock.innerHTML='<b>AQX AD</b><span>'+size+'</span>';v.appendChild(mock);
+  }
   const body=document.createElement('div');body.className='body';
   const code=document.createElement('div');code.className='code';code.textContent='AQX SPACE '+String(n).padStart(2,'0');
   const h=document.createElement('h3');h.textContent=title;
