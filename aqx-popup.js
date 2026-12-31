@@ -165,7 +165,9 @@
     f.setAttribute('scrolling', 'no');
     f.addEventListener('load', function(){
       slot.setAttribute('data-aqx-frame-loaded','1');
+      slot.setAttribute('data-aqx-loaded','1');
       track('frame_load', 'network');
+      trackViewOnce(slot, 'network');
       if (slot.__aqxObserver) { slot.__aqxObserver.unobserve(slot); slot.__aqxObserver.observe(slot); }
     }, { once: true });
     slot.appendChild(f);
@@ -285,7 +287,7 @@
       flushCurrentViewability = flushViewability;
       /* احتياط لترتيب أحداث تحميل iframe: سجّل بعد اكتمال التعبئة إذا سبق حدث load */
       if (slot.getAttribute('data-aqx-loaded') === '1') trackViewOnce(slot, id);
-      if (id === 'network' || !('IntersectionObserver' in window)) return;
+      if (!('IntersectionObserver' in window)) return;
       var observer = new IntersectionObserver(function(entries){
         entries.forEach(function(entry){
           var visible = entry.isIntersecting && entry.intersectionRatio >= 0.5 &&
