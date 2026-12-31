@@ -209,7 +209,8 @@
       }).catch(function(){ network(slot); return 'network'; });
   }
 
-  function close() {
+  function close(userInitiated) {
+    if (host) track('close', 'aqx-popup', {human_interaction: !!userInitiated});
     cancelAnimationFrame(timer);
     if (flushCurrentViewability) {
       try { flushCurrentViewability(); } catch (e) { console.warn('[AQX] Viewability flush failed:', e); }
@@ -321,7 +322,7 @@
         else { observer.unobserve(slot); observer.observe(slot); }
       });
     });
-    $('.x').onclick = function () { track('close', 'aqx-popup', {human_interaction:true}); close(); };
+    $('.x').onclick = function () { close(true); };
 
     var used = 0, last = performance.now(), hold = false;
     $('.slot').onpointerenter = function () { hold = true; };
