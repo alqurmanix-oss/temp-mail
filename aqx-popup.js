@@ -111,7 +111,7 @@
         frame.setAttribute('sandbox','allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox');
         frame.setAttribute('referrerpolicy','no-referrer');
         frame.style.cssText='width:300px;height:250px;border:0;display:block';
-        frame.srcdoc = '<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;width:300px;height:250px;overflow:hidden">' + result.ad.embed_code + '</body></html>';
+        frame.srcdoc = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="https://data527.click/"></head><body style="margin:0;width:300px;height:250px;overflow:hidden">' + result.ad.embed_code + '</body></html>';
         slot.appendChild(frame); return 'aqx-admin-house';
       }).catch(function(){ network(slot); return 'network'; });
   }
