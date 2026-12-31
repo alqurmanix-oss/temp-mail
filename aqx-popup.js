@@ -70,9 +70,9 @@
     if (event !== 'request' && event !== 'view' && event !== 'qualified_impression' && event !== 'click') return;
     if (event === 'click' && id === 'network') return;
     var payload = {
-      event_id: (window.crypto && crypto.randomUUID)
+      event_id: details && details.event_id ? details.event_id : ((window.crypto && crypto.randomUUID)
         ? crypto.randomUUID()
-        : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(ch){ var r=Math.random()*16|0; return (ch==='x'?r:(r&3|8)).toString(16); }),
+        : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(ch){ var r=Math.random()*16|0; return (ch==='x'?r:(r&3|8)).toString(16); })),
       event_type: event === 'request' ? 'ad_request' : (event === 'view' ? 'impression' : event),
       ad_source: id === 'network' ? 'no_fill' : 'aqx',
       session_id: AQX_SESSION_ID,
@@ -81,8 +81,10 @@
       signals: { human_interaction: event === 'click', interaction_count: event === 'click' ? 1 : 0 }
     };
     if (event === 'qualified_impression') {
-      payload.visibility_ratio = 0.5;
-      payload.visible_ms = 1000;
+      payload.visibility_ratio = details && Number.isFinite(Number(details.visibility_ratio))
+        ? Number(details.visibility_ratio) : 0.5;
+      payload.visible_ms = details && Number.isFinite(Number(details.visible_ms))
+        ? Math.floor(Number(details.visible_ms)) : 1000;
     }
     fetch('https://rtrqvxurtcefxxbuqjgf.supabase.co/functions/v1/aqx-popup-impression', {
       method: 'POST',
@@ -121,7 +123,7 @@
     var f = el('iframe');
     f.title = 'إعلان';
     f.setAttribute('scrolling', 'no');
-    f.addEventListener('load', function(){ slot.setAttribute('data-aqx-loaded','1'); trackViewOnce(slot,'network'); if (slot.__aqxObserver) { slot.__aqxObserver.unobserve(slot); slot.__aqxObserver.observe(slot); } }, { once: true });
+    f.addEventListener('load', function(){ slot.setAttribute('data-aqx-loaded','1'); }, { once: true });
     slot.appendChild(f);
     var d = f.contentWindow.document;
     d.open();
@@ -202,6 +204,7 @@
 
     track('request', 'aqx');\n    fill($('.slot')).then(function(id){
       var slot = $('.slot'), timerId = null, qualifiedStarted = false;
+      if (id === 'network') return;
       var visibleStart = 0, totalVisible = 0;
       var qualifiedEventId = (window.crypto && crypto.randomUUID)
         ? crypto.randomUUID()
