@@ -272,7 +272,7 @@
 
     track('popup_open', 'aqx-popup');
     fill($('.slot')).then(function(id){
-      track('request', id === 'network' ? 'network' : 'aqx');
+      track('request', id);
       var slot = $('.slot'), timerId = null, qualifiedStarted = false;
       var visibleStart = 0, totalVisible = 0;
       var qualifiedEventId = (window.crypto && crypto.randomUUID)
