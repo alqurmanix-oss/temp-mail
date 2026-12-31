@@ -5,7 +5,7 @@
 
   var DURATION = 10000;
   var data = {}, host = null, timer = null, ended = false;
-  var flushCurrentViewability = null;
+  var flushCurrentViewability = null, popupMessageHandler = null;
 
   var NETWORK_AD =
     "<script>atOptions = {'key':'7cb5ee851918983a5f3b3dea1b44d26c','format':'iframe','height':250,'width':300,'params':{}};<\/script>" +
@@ -196,7 +196,8 @@
         frame.setAttribute('sandbox','allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox');
         frame.setAttribute('referrerpolicy','no-referrer');
         frame.style.cssText='width:300px;height:250px;border:0;display:block';
-        var whatsappGuard = '<script>(function(){function clean(){document.querySelectorAll("a,button,[role=button]").forEach(function(n){var h=(n.getAttribute("href")||"")+" "+(n.textContent||"")+" "+(n.getAttribute("aria-label")||"");if(/whatsapp|wa\\.me|api\\.whatsapp/i.test(h)){n.remove();}})}clean();new MutationObserver(clean).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["href","aria-label"]});})();<\\/script>';
+        var whatsappGuard = '<script>(function(){function clean(){document.querySelectorAll("a,button,[role=button]").forEach(function(n){var h=(n.getAttribute("href")||"")+" "+(n.textContent||"")+" "+(n.getAttribute("aria-label")||"");if(/whatsapp|wa\\.me|api\\.whatsapp/i.test(h)){n.remove();}})}clean();new MutationObserver(clean).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["href","aria-label"]});})();document.addEventListener("click",function(){parent.postMessage({type:"aqx-popup-ad-click"},"*")},true);<\\/script>';
+        slot.__aqxFrame = frame;
         frame.srcdoc = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="https://data527.click/"></head><body style="margin:0;width:300px;height:250px;overflow:hidden">' + result.ad.embed_code + whatsappGuard + '</body></html>';
         slot.appendChild(frame); return 'aqx-admin-house';
       }).catch(function(){ network(slot); return 'network'; });
@@ -207,6 +208,10 @@
     if (flushCurrentViewability) {
       try { flushCurrentViewability(); } catch (e) { console.warn('[AQX] Viewability flush failed:', e); }
       flushCurrentViewability = null;
+    }
+    if (popupMessageHandler) {
+      window.removeEventListener('message', popupMessageHandler);
+      popupMessageHandler = null;
     }
     if (host) host.remove();
     host = null;
@@ -233,6 +238,14 @@
 
     var $ = function (q) { return root.querySelector(q); };
     var btns = $('.btns');
+    popupMessageHandler = function (event) {
+      var slot = $('.slot');
+      if (slot && slot.__aqxFrame && event.source === slot.__aqxFrame.contentWindow &&
+          event.data && event.data.type === 'aqx-popup-ad-click') {
+        track('click', 'aqx-house');
+      }
+    };
+    window.addEventListener('message', popupMessageHandler);
     function button(cls, text, href, event, target) {
       if (!href) return;
       var a = el('a', 'btn ' + cls, text);
