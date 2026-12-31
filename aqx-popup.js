@@ -271,7 +271,7 @@
     track('popup_open', 'aqx-popup');
     fill($('.slot')).then(function(id){
       track('request', id);
-      var slot = $('.slot'), viewRaf = 0, qualifiedStarted = false, qualifiedSent = false;
+      var slot = $('.slot'), viewTimer = 0, qualifiedStarted = false, qualifiedSent = false;
       var totalVisible = 0, lastSample = performance.now(), lastRatio = 0;
       var qualifiedEventId = (window.crypto && crypto.randomUUID)
         ? crypto.randomUUID()
@@ -294,11 +294,11 @@
           totalVisible += delta;
           if (totalVisible >= 1000) qualifiedStarted = true;
         }
-        if (host && slot.isConnected) viewRaf = requestAnimationFrame(sampleViewability);
+        /* المؤقت الدوري يعمل كمسار قياس مستقل عن requestAnimationFrame */
       }
       function flushViewability(){
-        if (viewRaf) cancelAnimationFrame(viewRaf);
-        viewRaf = 0;
+        if (viewTimer) clearInterval(viewTimer);
+        viewTimer = 0;
         if (!qualifiedSent && qualifiedStarted && totalVisible >= 1000) {
           qualifiedSent = true;
           track('qualified_impression', id, {
@@ -310,7 +310,8 @@
       }
       flushCurrentViewability = flushViewability;
       /* قياس هندسي مباشر للمساحة داخل نافذة العرض، دون الاعتماد على IntersectionObserver */
-      viewRaf = requestAnimationFrame(sampleViewability);
+      viewTimer = setInterval(sampleViewability, 200);
+      sampleViewability();
       document.addEventListener('visibilitychange', function(){
         lastSample = performance.now();
       });
