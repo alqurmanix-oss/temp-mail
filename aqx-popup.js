@@ -250,7 +250,7 @@
       observer.observe(slot);
       document.addEventListener('visibilitychange', function(){
         if (document.hidden) flushViewability();
-        else if (qualifiedStarted && !visibleStart && !slot.hidden) visibleStart = performance.now();
+        else { observer.unobserve(slot); observer.observe(slot); }
       });
     });
     $('.x').onclick = function () { track('close', 'aqx-popup'); close(); };
