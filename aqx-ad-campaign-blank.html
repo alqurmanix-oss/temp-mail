@@ -1,5 +1,110 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title></title><style>html,body{margin:0;width:100%;height:100%;background:#fff}</style></head>
-<body></body>
-</html>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071b38">
+<title>متابعة الحملة الإعلانية | AQX</title>
+<style>
+:root{--navy:#071b38;--teal:#087b79;--gold:#d9b75f;--ink:#173044;--muted:#71838c;--line:#e3ebed;--bg:#f3f7f8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+header{background:linear-gradient(125deg,#071b38,#0a5b60);color:#fff;padding:27px 0 65px}.wrap{width:min(1050px,calc(100% - 28px));margin:auto}.brand{direction:ltr;text-align:left;color:#f1d78f;font-weight:900;letter-spacing:2px}.hero{padding-top:22px}h1{font-size:clamp(27px,4vw,40px);margin:0}.hero p{color:#d6e4e7;margin:5px 0 0;font-size:14px}
+main{margin-top:-35px;padding-bottom:55px}.card{background:#fff;border:1px solid var(--line);border-radius:19px;padding:clamp(17px,3vw,27px);margin-bottom:17px;box-shadow:0 12px 35px #071b380b}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h2{font-size:19px;color:var(--navy);margin:0}.pill{padding:6px 13px;border-radius:30px;font-size:12px;font-weight:bold;background:#fff2d3;color:#805e16}.pill.active{background:#e3f6ed;color:#13744d}
+.statusbox{display:flex;gap:15px;align-items:center;background:#fff9e9;border:1px solid #f0dfb2;border-radius:15px;padding:18px;margin-top:18px}.statusbox.active{background:#edf9f3;border-color:#ccebd9}.symbol{width:48px;height:48px;flex:0 0 48px;border-radius:50%;display:grid;place-items:center;background:#f7e9c5;color:#8a671b;font-size:24px}.active .symbol{background:#d9f1e4;color:#168052}.statusbox strong{display:block;font-size:17px;color:var(--navy)}.statusbox p{margin:2px 0 0;font-size:12px;color:var(--muted)}
+.info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-top:18px}.info{background:#f5f8f9;border-radius:11px;padding:12px;min-width:0}.info small{display:block;color:var(--muted);font-size:10px}.info b{display:block;font-size:13px;overflow-wrap:anywhere}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-top:17px}.stat{border:1px solid var(--line);border-radius:14px;padding:15px;background:#fff}.stat small{display:block;color:var(--muted);font-size:11px}.stat b{display:block;font-size:25px;color:var(--navy);direction:ltr;text-align:right}.stat em{font-style:normal;color:var(--teal);font-size:10px}
+.progress{height:10px;background:#e8eff0;border-radius:20px;overflow:hidden;margin-top:9px}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#087b79,#d8b65d);border-radius:20px;transition:width .35s}
+.btn{border:0;border-radius:11px;padding:12px 19px;font:inherit;font-weight:bold;cursor:pointer}.primary{background:linear-gradient(120deg,#087b79,#064c56);color:white}.soft{background:#edf3f4;color:#31515c}.demo{font-size:11px;color:#98742b;background:#fff8e8;border-radius:9px;padding:9px 12px;margin-top:13px}.muted{font-size:12px;color:var(--muted);margin:7px 0 0}.hidden{display:none!important}
+.log{display:grid;gap:10px;margin-top:15px}.logrow{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:9px 0;font-size:12px}.logrow:last-child{border:0}.logrow b{direction:ltr}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.info-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:430px){.info-grid{grid-template-columns:1fr}.statusbox{align-items:flex-start}.stat b{font-size:22px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">AQX ADVERTISING</div><div class="hero"><h1>متابعة حملتك الإعلانية</h1><p>كل تفاصيل حملتك وحالة المراجعة وأداء الإعلان في مكان واحد.</p></div></div></header>
+<main class="wrap">
+<section class="card">
+ <div class="topline"><h2>حالة الحملة</h2><span class="pill" id="statePill">بانتظار المراجعة</span></div>
+ <div class="statusbox" id="statusBox"><div class="symbol" id="statusSymbol">…</div><div><strong id="statusTitle">حملتك بانتظار المراجعة</strong><p id="statusText">تم استلام بيانات الحملة في الوضع التجريبي. ستظهر لوحة الإحصائيات بعد الموافقة.</p></div></div>
+ <div class="actions" id="reviewActions"><button class="btn primary" id="approveBtn">محاكاة الموافقة على الحملة</button></div>
+ <div class="demo" id="demoNotice">وضع تجريبي: زر الموافقة يحاكي قرار المراجعة محليًا على هذا المتصفح فقط، ولا يرسل طلبًا إلى فريق مراجعة حقيقي.</div>
+</section>
+<section class="card">
+ <div class="topline"><h2>بيانات الحملة</h2><span class="pill">ملف الحملة</span></div>
+ <div class="info-grid" id="campaignInfo"></div>
+</section>
+<section class="card hidden" id="statsSection">
+ <div class="topline"><h2>إحصائيات الحملة</h2><span class="pill active">بيانات اختبار</span></div>
+ <p class="muted">الأرقام التالية مولّدة للاختبار فقط وليست زيارات أو ظهورات حقيقية.</p>
+ <div class="stats">
+  <div class="stat"><small>مرات الظهور</small><b id="impressions">—</b><em>إجمالي تجريبي</em></div>
+  <div class="stat"><small>النقرات</small><b id="clicks">—</b><em>إجمالي تجريبي</em></div>
+  <div class="stat"><small>الزيارات</small><b id="visits">—</b><em>إجمالي تجريبي</em></div>
+  <div class="stat"><small>معدل النقر CTR</small><b id="ctr">—</b><em>نسبة تجريبية</em></div>
+ </div>
+ <div style="margin-top:20px"><div class="topline"><b style="font-size:13px">تحقيق هدف الحملة</b><b id="goalText" style="direction:ltr">—</b></div><div class="progress"><span id="goalBar"></span></div></div>
+ <div class="log" id="activityLog"></div>
+ <div class="demo">يمكنك إعادة حالة الحملة إلى «بانتظار المراجعة» من زر إعادة التجربة أدناه.</div>
+ <div class="actions"><button class="btn soft" id="resetBtn">إعادة التجربة من البداية</button></div>
+</section>
+</main>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+let draft={},completion={},state='pending';
+try{draft=JSON.parse(localStorage.getItem('aqx_campaign_draft')||'{}')}catch(e){}
+try{completion=JSON.parse(localStorage.getItem('aqx_campaign_completion')||'{}')}catch(e){}
+try{state=localStorage.getItem('aqx_campaign_review_status')||'pending'}catch(e){}
+const pick=(...values)=>values.map(v=>String(v??'').trim()).find(Boolean)||'غير محدد';
+const number=(v,fallback)=>{const n=Number(String(v??'').replace(/,/g,''));return Number.isFinite(n)&&n>0?n:fallback};
+const goal=number(draft.visitors||completion.visitors,5000);
+const name=pick(draft.name,completion.campaignName,'حملة AQX التجريبية');
+const data=[
+ ['اسم الحملة',name],
+ ['المساحة الإعلانية',pick(draft.surfaceLabel,completion.surface,'مساحة 300×250')],
+ ['الدولة المستهدفة',pick(draft.countryLabel,completion.country,'مصر')],
+ ['هدف الحملة',pick(draft.objectiveLabel,completion.objective,'زيادة الزيارات')],
+ ['الزيارات المستهدفة',goal.toLocaleString('en-US')],
+ ['تاريخ البدء',pick(draft.startDate,completion.startDate,'لم يحدد')],
+ ['رابط الوجهة',pick(draft.landingUrl,completion.landingUrl,'غير مضاف')],
+ ['تفاصيل إضافية',pick(draft.notes,completion.notes,'لا توجد')]
+];
+$('campaignInfo').innerHTML=data.map(([k,v])=>'<div class="info"><small>'+k+'</small><b>'+v.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</b></div>').join('');
+function showPending(){
+ $('statePill').textContent='بانتظار المراجعة';$('statePill').className='pill';
+ $('statusBox').className='statusbox';$('statusSymbol').textContent='…';
+ $('statusTitle').textContent='حملتك بانتظار المراجعة';
+ $('statusText').textContent='تم استلام بيانات الحملة في الوضع التجريبي. ستظهر لوحة الإحصائيات بعد الموافقة.';
+ $('reviewActions').classList.remove('hidden');$('statsSection').classList.add('hidden');
+}
+function showApproved(){
+ $('statePill').textContent='تمت الموافقة · نشطة';$('statePill').className='pill active';
+ $('statusBox').className='statusbox active';$('statusSymbol').textContent='✓';
+ $('statusTitle').textContent='تمت الموافقة على حملتك';
+ $('statusText').textContent='الحملة معتمدة في المحاكاة التجريبية، ولوحة المتابعة والإحصائيات أصبحت متاحة.';
+ $('reviewActions').classList.add('hidden');$('statsSection').classList.remove('hidden');
+ const impressions=Math.max(1,Math.round(goal*.68));
+ const clicks=Math.max(1,Math.round(impressions*.043));
+ const visits=Math.max(1,Math.round(clicks*.82));
+ const ctr=(clicks/impressions*100).toFixed(2)+'%';
+ $('impressions').textContent=impressions.toLocaleString('en-US');
+ $('clicks').textContent=clicks.toLocaleString('en-US');
+ $('visits').textContent=visits.toLocaleString('en-US');
+ $('ctr').textContent=ctr;
+ const percent=Math.min(100,Math.round(visits/goal*100));
+ $('goalText').textContent=percent+'%';$('goalBar').style.width=percent+'%';
+ $('activityLog').innerHTML=[
+  ['حالة الحملة','تمت الموافقة (تجريبي)'],
+  ['الظهورات المسجلة','+ '+impressions.toLocaleString('en-US')],
+  ['النقرات المسجلة','+ '+clicks.toLocaleString('en-US')],
+  ['آخر تحديث',new Date().toLocaleString('ar-EG')]
+ ].map(x=>'<div class="logrow"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>').join('');
+}
+$('approveBtn').addEventListener('click',()=>{state='approved';try{localStorage.setItem('aqx_campaign_review_status','approved')}catch(e){}showApproved()});
+$('resetBtn').addEventListener('click',()=>{state='pending';try{localStorage.setItem('aqx_campaign_review_status','pending')}catch(e){}showPending();window.scrollTo({top:0,behavior:'smooth'})});
+if(state==='approved')showApproved();else showPending();
+})();
+</script>
+</body></html>
