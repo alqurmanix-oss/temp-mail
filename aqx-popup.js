@@ -159,8 +159,13 @@
       btns.appendChild(a);
     }
     button('gold', 'احجز الآن', 'https://raw.githack.com/alqurmanix-oss/temp-mail/main/aqx-booking.html', 'book', '_top');
-    var phone = String(data.whatsapp || '201027834695').replace(/\D/g, '');
-    button('wa', 'واتساب', phone && 'https://wa.me/' + phone + '?text=' + encodeURIComponent(data.message || ''), 'whatsapp');
+    var wa = el('a', 'btn wa', 'واتساب');
+    wa.href = 'https://wa.me/201027834695?text=' + encodeURIComponent(data.message || 'السلام عليكم، أرغب في حجز مساحة إعلانية لدى AQX.');
+    wa.target = '_blank';
+    wa.rel = 'noopener noreferrer';
+    wa.style.cssText = 'display:block!important;visibility:visible!important;opacity:1!important;min-width:0;cursor:pointer;';
+    wa.addEventListener('click', function () { track('whatsapp', null); });
+    btns.appendChild(wa);
 
     fill($('.slot')).then(function(id){ track('view', id); });
     $('.x').onclick = function () { track('close', 'aqx-popup'); close(); };
