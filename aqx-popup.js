@@ -165,6 +165,10 @@
 
   function close() {
     cancelAnimationFrame(timer);
+    if (flushCurrentViewability) {
+      try { flushCurrentViewability(); } catch (e) { console.warn('[AQX] Viewability flush failed:', e); }
+      flushCurrentViewability = null;
+    }
     if (host) host.remove();
     host = null;
   }
@@ -205,7 +209,7 @@
       });
       btns.appendChild(a);
     }
-    button('gold', 'احجز الآن', 'https://ads.alqurmanix.com/aqx-booking.html', 'click', '_top');
+    button('gold', 'احجز الآن', 'https://ads.alqurmanix.com/aqx-booking.html', 'book', '_top');
 
     track('request', 'aqx');
     fill($('.slot')).then(function(id){
