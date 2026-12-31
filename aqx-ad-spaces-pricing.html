@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071b38">
+<title>مساحات AQX الإعلانية | التسعير الجغرافي</title>
+<meta name="description" content="اختر موضع إعلان AQX والدولة وعدد مرات الظهور واحصل على السعر الجغرافي المباشر من قاعدة بيانات AQX.">
+<style>
+:root{--navy:#071b38;--teal:#087b79;--mint:#00bdb3;--gold:#c9a34b;--ink:#173044;--muted:#71818b;--line:#e4ecee;--soft:#f4f8f8}
+*{box-sizing:border-box}body{margin:0;background:#f6f9fa;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+.wrap{width:min(1080px,calc(100% - 30px));margin:auto}
+header{background:linear-gradient(120deg,#071b38,#0a4d56);color:white;padding:26px 0 50px}
+.brand{font-weight:900;letter-spacing:1px;color:#f0cf78;direction:ltr;text-align:left}
+.hero{padding-top:34px}.eyebrow{color:#f0cf78;font-size:12px;font-weight:bold}
+h1{font-size:clamp(29px,5vw,46px);line-height:1.35;margin:7px 0 10px}
+.lead{color:#d5e5e8;max-width:700px;margin:0}
+main{margin-top:-24px;padding-bottom:55px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(17px,3vw,30px);box-shadow:0 16px 45px #071b3810}
+h2{font-size:20px;margin:0 0 5px;color:var(--navy)}
+.sub{font-size:13px;color:var(--muted);margin:0 0 22px}
+.options{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.option{border:1px solid var(--line);border-radius:15px;padding:17px;background:#fff;text-align:right;cursor:pointer;transition:.2s;min-height:145px}
+.option:hover{border-color:#85c9c4;transform:translateY(-2px)}
+.option[aria-pressed=true]{border:2px solid var(--teal);background:#f0fbfa;box-shadow:0 7px 20px #087b7915}
+.symbol{width:38px;height:38px;border-radius:11px;background:#e8f6f4;color:var(--teal);display:grid;place-items:center;font-size:20px;margin-bottom:9px}
+.option b{display:block;color:var(--navy);font-size:15px}.option small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+label{display:block;font-size:12px;font-weight:bold;color:#526872;margin-bottom:6px}
+select,input{width:100%;border:1px solid #dce6e8;border-radius:10px;background:#fff;padding:13px;color:var(--ink);font:inherit;outline:none}
+select:focus,input:focus{border-color:var(--teal);box-shadow:0 0 0 3px #087b7915}
+.result{margin-top:20px;background:linear-gradient(125deg,#071b38,#0a555a);color:white;border-radius:17px;padding:22px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:15px}
+.result small{color:#c8dfe1}.price{font-size:clamp(32px,6vw,46px);font-weight:900;direction:ltr;text-align:left;color:#f3d47e;line-height:1.2}
+.meta{font-size:12px;color:#d5e5e8;margin-top:8px}
+.status{font-size:12px;color:var(--muted);margin-top:12px;min-height:22px}
+.pill{display:inline-block;border:1px solid #ffffff35;border-radius:30px;padding:4px 10px;font-size:10px;color:#d9ecec;margin-bottom:9px}
+.tablebox{overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:22px}
+table{border-collapse:collapse;width:100%;min-width:550px;font-size:12px}
+th,td{padding:11px 13px;text-align:right;border-bottom:1px solid var(--line)}
+th{background:#f0f6f6;color:#36535e}tr:last-child td{border:0}
+.note{margin-top:18px;padding:13px 15px;background:#fff9e9;border:1px solid #f0e2b8;border-radius:12px;color:#79632c;font-size:12px}
+footer{text-align:center;color:#84939a;font-size:11px;padding:22px}
+@media(max-width:700px){.options{grid-template-columns:1fr}.option{min-height:0;display:grid;grid-template-columns:40px 1fr;column-gap:10px;align-items:center}.symbol{grid-row:span 2;margin:0}.formgrid{grid-template-columns:1fr}.result{grid-template-columns:1fr}.price{text-align:right}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand">AQX ADVERTISING</div>
+<div class="hero"><div class="eyebrow">نظام المساحات والتسعير الجغرافي</div><h1>اختر موضع إعلانك<br>واحسب تكلفته حسب الدولة</h1><p class="lead">ثلاثة مواضع إعلانية مستقلة بمقاس 300×250، وأسعار مختلفة حسب الدولة وعدد مرات الظهور الصالح.</p></div>
+</div></header>
+<main class="wrap">
+<section class="panel">
+<h2>1. اختر نوع مساحة العرض</h2>
+<p class="sub">كل موضع له سعر مستقل حتى لو كان المقاس واحدًا.</p>
+<div class="options" id="options">
+<button class="option" data-surface="blogger_popup_300x250" aria-pressed="true"><span class="symbol">▣</span><b>نافذة منبثقة</b><small>تظهر كنافذة فوق محتوى الصفحة · 300×250</small></button>
+<button class="option" data-surface="blogger_inpage_300x250" aria-pressed="false"><span class="symbol">▤</span><b>إعلان ثابت داخل الصفحة</b><small>موضع ثابت ضمن محتوى الصفحة · 300×250</small></button>
+<button class="option" data-surface="blogger_notification_300x250" aria-pressed="false"><span class="symbol">◉</span><b>إشعار إعلاني</b><small>موضع إشعار مستقل · 300×250</small></button>
+</div>
+<div class="formgrid">
+<div><label for="country">الدولة المستهدفة</label><select id="country"><option value="EG">مصر</option></select></div>
+<div><label for="impressions">عدد مرات الظهور المطلوبة</label><input id="impressions" type="number" min="1" max="100000000" step="1000" value="10000"></div>
+</div>
+<div class="result" aria-live="polite">
+<div><span class="pill">تسعير مباشر من قاعدة AQX</span><div><b id="surfaceName">نافذة منبثقة 300×250</b></div><div class="meta" id="rateMeta">السعر لكل 1,000 ظهور صالح: —</div><div class="meta" id="tierMeta">الفئة الجغرافية: —</div></div>
+<div><small>التكلفة التقديرية بالدولار</small><div class="price" id="total">$—</div></div>
+</div>
+<div class="status" id="status" role="status">جارٍ تحميل الأسعار…</div>
+<div class="note">الاحتساب مبني على الظهورات الصالحة فقط. هذه الصفحة تقرأ جدول الأسعار الحي وتعرض تقدير التكلفة؛ لا تخصم رصيدًا ولا تنشئ حجزًا أو حملة إعلانية.</div>
+</section>
+<section class="panel" style="margin-top:18px">
+<h2>2. أسعار مواضع العرض في الدولة المختارة</h2>
+<p class="sub">يتم تحديث الجدول من قاعدة البيانات عند تغيير الدولة أو نوع المساحة أو عدد الظهورات.</p>
+<div class="tablebox"><table><thead><tr><th>موضع الإعلان</th><th>سعر الألف ظهور</th><th>التكلفة للعدد المختار</th></tr></thead><tbody id="rates"><tr><td colspan="3">جارٍ التحميل…</td></tr></tbody></table></div>
+</section>
+</main>
+<footer>AQX · نقود الرؤية. نصنع التأثير.</footer>
+<script>
+(function(){
+'use strict';
+var API='https://rtrqvxurtcefxxbuqjgf.supabase.co/functions/v1/aqx-ad-geo-pricing';
+var selected='blogger_popup_300x250';
+var country=document.getElementById('country'), count=document.getElementById('impressions');
+var status=document.getElementById('status'), ratesBody=document.getElementById('rates');
+var surfaces=[
+{key:'blogger_popup_300x250',name:'نافذة منبثقة 300×250'},
+{key:'blogger_inpage_300x250',name:'ثابت داخل الصفحة 300×250'},
+{key:'blogger_notification_300x250',name:'إشعار إعلاني 300×250'}
+];
+var cache={};
+function money(n){return new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:4}).format(n)}
+function countryName(code){
+try{return new Intl.DisplayNames(['ar'],{type:'region'}).of(code)||code}catch(e){return code}
+}
+function query(surface,cc,imps){return API+'?surface='+encodeURIComponent(surface)+'&country='+encodeURIComponent(cc)+'&impressions='+encodeURIComponent(imps)}
+async function load(){
+var cc=country.value||'EG', imps=Math.floor(Number(count.value));
+if(!Number.isSafeInteger(imps)||imps<1||imps>100000000){status.textContent='أدخل عدد ظهور صحيحًا بين 1 و100,000,000.';return}
+status.textContent='جارٍ جلب السعر الفعلي من قاعدة AQX…';
+document.getElementById('total').textContent='…';
+try{
+var results=await Promise.all(surfaces.map(async s=>{
+var response=await fetch(query(s.key,cc,imps),{cache:'no-store'});
+var data=await response.json();
+if(!response.ok||!data.success)throw new Error(data.error||'PRICING_LOAD_FAILED');
+cache[s.key]=data;return {surface:s,data:data};
+}));
+var current=cache[selected];
+if(!current)throw new Error('SELECTED_RATE_MISSING');
+document.getElementById('surfaceName').textContent=current.surface.surface_name;
+document.getElementById('rateMeta').textContent='سعر الألف ظهور الصالح: '+money(current.rate);
+document.getElementById('tierMeta').textContent='الدولة: '+countryName(cc)+' · الفئة '+current.country.tier_code+' — '+current.country.tier_label;
+document.getElementById('total').textContent=money(current.estimated_total);
+ratesBody.innerHTML='';
+results.forEach(function(item){
+var tr=document.createElement('tr');
+[surfaceName(item.surface),money(item.data.rate),money(item.data.estimated_total)].forEach(function(v){var td=document.createElement('td');td.textContent=v;tr.appendChild(td)});
+ratesBody.appendChild(tr);
+});
+status.textContent='تم تحديث الأسعار مباشرة من قاعدة البيانات · '+new Date(current.generated_at).toLocaleTimeString('ar-EG');
+if(country.options.length<200){
+var known=new Set(Array.from(country.options).map(o=>o.value));
+(current.countries||[]).forEach(function(c){if(!known.has(c.country_code)){var o=document.createElement('option');o.value=c.country_code;o.textContent=countryName(c.country_code)+' ('+c.country_code+')';country.appendChild(o)}});
+}
+}catch(e){status.textContent='تعذر تحميل السعر من قاعدة AQX: '+e.message;document.getElementById('total').textContent='—';ratesBody.innerHTML='<tr><td colspan="3">تعذر قراءة الأسعار. حاول مرة أخرى.</td></tr>'}
+}
+function surfaceName(s){return s.name}
+document.querySelectorAll('[data-surface]').forEach(function(btn){btn.addEventListener('click',function(){selected=btn.dataset.surface;document.querySelectorAll('[data-surface]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));load()})});
+country.addEventListener('change',load);
+count.addEventListener('change',load);
+count.addEventListener('input',function(){clearTimeout(window.__aqxPricingTimer);window.__aqxPricingTimer=setTimeout(load,450)});
+load();
+})();
+</script>
+</body>
+</html>
