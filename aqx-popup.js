@@ -301,9 +301,6 @@
                   qualifiedStarted = true;
                   totalVisible = 1000;
                   visibleStart = performance.now();
-                  track('qualified_impression', id, {
-                    event_id: qualifiedEventId, visible_ms: 1000, visibility_ratio: 0.5
-                  });
                 }
               }, 1000);
             }
