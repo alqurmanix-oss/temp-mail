@@ -66,7 +66,7 @@
     ? crypto.randomUUID()
     : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(ch){ var r=Math.random()*16|0; return (ch==='x'?r:(r&3|8)).toString(16); });
 
-  function track(event, id) {
+  function track(event, id, details) {
     if (event !== 'request' && event !== 'view' && event !== 'qualified_impression' && event !== 'click') return;
     if (event === 'click' && id === 'network') return;
     var payload = {
@@ -201,27 +201,57 @@
     button('gold', 'احجز الآن', 'https://ads.alqurmanix.com/aqx-booking.html', 'click', '_top');
 
     track('request', 'aqx');\n    fill($('.slot')).then(function(id){
-      var slot = $('.slot'), timerId = null, sent = false;
+      var slot = $('.slot'), timerId = null, qualifiedStarted = false;
+      var visibleStart = 0, totalVisible = 0;
+      var qualifiedEventId = (window.crypto && crypto.randomUUID)
+        ? crypto.randomUUID()
+        : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(ch){ var r=Math.random()*16|0; return (ch==='x'?r:(r&3|8)).toString(16); });
+      function flushViewability(){
+        if (timerId !== null) { clearTimeout(timerId); timerId = null; }
+        if (visibleStart) { totalVisible += Math.max(0, performance.now() - visibleStart); visibleStart = 0; }
+        if (qualifiedStarted && totalVisible >= 1000) {
+          track('qualified_impression', id, {
+            event_id: qualifiedEventId,
+            visible_ms: Math.min(300000, Math.floor(totalVisible)),
+            visibility_ratio: 0.5
+          });
+        }
+      }
+      flushCurrentViewability = flushViewability;
       /* احتياط لترتيب أحداث تحميل iframe: سجّل بعد اكتمال التعبئة إذا سبق حدث load */
       if (slot.getAttribute('data-aqx-loaded') === '1') trackViewOnce(slot, id);
       if (!('IntersectionObserver' in window)) return;
       var observer = new IntersectionObserver(function(entries){
         entries.forEach(function(entry){
-          if (sent) return;
-          if (entry.isIntersecting && entry.intersectionRatio >= 0.5 && !document.hidden && slot.getAttribute('data-aqx-loaded') === '1') {
-            if (timerId === null) timerId = setTimeout(function(){
-              timerId = null;
-              if (!sent && !document.hidden) {
-                sent = true;
-                track('qualified_impression', id);
-                observer.disconnect();
-              }
-            }, 1000);
-          } else if (timerId !== null) { clearTimeout(timerId); timerId = null; }
+          var visible = entry.isIntersecting && entry.intersectionRatio >= 0.5 &&
+            !document.hidden && slot.getAttribute('data-aqx-loaded') === '1';
+          if (visible) {
+            if (qualifiedStarted) {
+              if (!visibleStart) visibleStart = performance.now();
+            } else if (timerId === null) {
+              timerId = setTimeout(function(){
+                timerId = null;
+                if (!document.hidden && slot.getAttribute('data-aqx-loaded') === '1') {
+                  qualifiedStarted = true;
+                  totalVisible = 1000;
+                  visibleStart = performance.now();
+                  track('qualified_impression', id, {
+                    event_id: qualifiedEventId, visible_ms: 1000, visibility_ratio: 0.5
+                  });
+                }
+              }, 1000);
+            }
+          } else {
+            flushViewability();
+          }
         });
       }, { threshold: [0, 0.5, 1] });
       slot.__aqxObserver = observer;
       observer.observe(slot);
+      document.addEventListener('visibilitychange', function(){
+        if (document.hidden) flushViewability();
+        else if (qualifiedStarted && !visibleStart && !slot.hidden) visibleStart = performance.now();
+      });
     });
     $('.x').onclick = function () { track('close', 'aqx-popup'); close(); };
 
