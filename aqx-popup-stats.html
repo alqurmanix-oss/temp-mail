@@ -76,8 +76,7 @@ footer{text-align:center;color:#888197;font-size:11px;margin-top:18px}
 </section>
 
 <div class="note" id="measurementNote">
-  الظهور لا يُحتسب من مجرد طلب الإعلان. وتُحسب المشاهدة المؤهلة عند ظهور 50% على الأقل لمدة ثانية.
-  إعلانات الشبكات الخارجية قد يظهر لها قياس تحميل إطار/حاوية فقط، وليس تأكيدًا من مزود الشبكة على ظهور الإعلان داخلها.
+  الظهور المسجل لإعلانات AQX يعني عرض المادة الإعلانية داخل الصفحة. وفي إعلانات الشبكات الخارجية قد يكون القياس تحميل إطار/حاوية فقط، وليس تأكيدًا من مزود الشبكة على ظهور الإعلان داخلها. المشاهدة المؤهلة تتطلب ظهور 50% على الأقل لمدة ثانية. تصنيف بشري مرجح يعتمد على تفاعل فعلي، والبوت مرجح يعتمد على إشارات آلية؛ وما عدا ذلك يظل غير محسوم.
 </div>
 
 <section class="sections">
@@ -89,6 +88,11 @@ footer{text-align:center;color:#888197;font-size:11px;margin-top:18px}
   <article class="panel"><h2>أنظمة التشغيل</h2><div class="table-wrap" id="systems"></div></article>
   <article class="panel"><h2>مصادر الإعلان</h2><div class="table-wrap" id="sources"></div></article>
   <article class="panel"><h2>تصنيف الزيارات ومؤشر المخاطر</h2><div class="table-wrap" id="traffic"></div></article>
+  <article class="panel"><h2>تصنيف الجلسات والزوار</h2><div class="table-wrap" id="visitClasses"></div></article>
+  <article class="panel"><h2>اللغات</h2><div class="table-wrap" id="languages"></div></article>
+  <article class="panel"><h2>المناطق الزمنية</h2><div class="table-wrap" id="timezones"></div></article>
+  <article class="panel"><h2>المنصات</h2><div class="table-wrap" id="platforms"></div></article>
+  <article class="panel"><h2>الصفحات التي ظهرت فيها النافذة</h2><div class="table-wrap" id="pages"></div></article>
   <article class="panel"><h2>مصادر الزيارة</h2><div class="table-wrap" id="referrers"></div></article>
   <article class="panel"><h2>التوزيع اليومي</h2><div class="table-wrap" id="daily"></div></article>
   <article class="panel"><h2>التوزيع حسب الساعة المحلية</h2><div class="table-wrap" id="hourly"></div></article>
@@ -135,7 +139,12 @@ function render(data){
  table('browsers',data.by_browser,[{key:'browser',label:'المتصفح'},{key:'requests',label:'الطلبات',num:true},{key:'impressions',label:'الظهور',num:true},{key:'qualified_impressions',label:'المؤهل',num:true},{key:'clicks',label:'النقرات',num:true}]);
  table('systems',data.by_os,[{key:'operating_system',label:'النظام'},{key:'requests',label:'الطلبات',num:true},{key:'impressions',label:'الظهور',num:true},{key:'qualified_impressions',label:'المؤهل',num:true},{key:'clicks',label:'النقرات',num:true}]);
  table('sources',data.by_source,[{key:'ad_source',label:'المصدر'},{key:'requests',label:'الطلبات',num:true},{key:'impressions',label:'الظهور',num:true},{key:'qualified_impressions',label:'المؤهل',num:true},{key:'clicks',label:'النقرات',num:true}]);
- table('traffic',data.by_traffic_class,[{key:'traffic_class',label:'التصنيف'},{key:'risk_score',label:'درجة المخاطر',num:true},{key:'events',label:'الأحداث',num:true}]);
+ table('traffic',data.by_traffic_class,[{key:'traffic_class',label:'التصنيف',format:function(v){return v==='bot_likely'?'بوت مرجح':v==='human_likely'?'بشري مرجح':'غير محسوم'}},{key:'risk_score',label:'درجة المخاطر',num:true},{key:'events',label:'الأحداث',num:true}]);
+ table('visitClasses',data.by_visit_class,[{key:'traffic_class',label:'تصنيف الجلسة',format:function(v){return v==='bot_likely'?'بوت مرجح':v==='human_likely'?'بشري مرجح':'غير محسوم'}},{key:'sessions',label:'الجلسات',num:true},{key:'visitors',label:'الزوار',num:true},{key:'requests',label:'الطلبات',num:true},{key:'events',label:'الأحداث',num:true}]);
+ table('languages',data.by_language,[{key:'language',label:'اللغة'},{key:'requests',label:'الطلبات',num:true},{key:'events',label:'الأحداث',num:true}]);
+ table('timezones',data.by_timezone,[{key:'timezone',label:'المنطقة الزمنية'},{key:'requests',label:'الطلبات',num:true},{key:'events',label:'الأحداث',num:true}]);
+ table('platforms',data.by_platform,[{key:'platform',label:'المنصة'},{key:'requests',label:'الطلبات',num:true},{key:'events',label:'الأحداث',num:true}]);
+ table('pages',data.by_page,[{key:'page_url',label:'الصفحة'},{key:'requests',label:'الطلبات',num:true},{key:'impressions',label:'الظهور المسجل',num:true},{key:'qualified_impressions',label:'المؤهل',num:true},{key:'clicks',label:'النقرات',num:true}]);
  table('referrers',data.by_referrer,[{key:'referrer',label:'المصدر/النطاق'},{key:'requests',label:'الطلبات',num:true},{key:'qualified_impressions',label:'المؤهل',num:true},{key:'clicks',label:'النقرات',num:true}]);
  table('daily',data.by_day,[{key:'day',label:'اليوم'},{key:'requests',label:'الطلبات',num:true},{key:'impressions',label:'الظهور',num:true},{key:'qualified_impressions',label:'المؤهل',num:true},{key:'clicks',label:'النقرات',num:true}]);
  table('hourly',data.by_hour_local,[{key:'local_hour',label:'الساعة المحلية',num:true,format:function(v){return String(v).padStart(2,'0')+':00'}},{key:'requests',label:'الطلبات',num:true},{key:'impressions',label:'الظهور',num:true},{key:'qualified_impressions',label:'المؤهل',num:true},{key:'clicks',label:'النقرات',num:true}]);
