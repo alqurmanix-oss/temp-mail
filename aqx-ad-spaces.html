@@ -1,97 +1,110 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071b38">
-<title>مساحات AQX الإعلانية</title>
-<meta name="description" content="تصفح مساحات AQX الإعلانية واختر موضع الإعلان المناسب لحملتك.">
+<title>مساحات AQX الإعلانية | اختر نوع إعلانك</title>
+<meta name="description" content="كتالوج وحدات AQX الإعلانية: البانرات، الفيديو، الإعلانات كاملة العرض، الإعلانات بالمكافأة، والإعلانات الأصلية.">
 <style>
-:root{--navy:#071b38;--navy2:#103b55;--teal:#087b79;--mint:#10b9ad;--gold:#e8c878;--ink:#183448;--muted:#6f818c;--line:#e4ecef;--paper:#f5f8fa}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
-.wrap{width:min(1120px,calc(100% - 32px));margin:auto}
-header{background:radial-gradient(circle at 15% 15%,#176b70 0,transparent 34%),linear-gradient(125deg,var(--navy),#0b4054);color:#fff;padding:24px 0 76px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:900;letter-spacing:2px;color:var(--gold);direction:ltr}
-.tag{font-size:11px;border:1px solid #ffffff35;border-radius:30px;padding:5px 12px;color:#dcebed}
-.hero{text-align:center;padding:48px 0 0}.eyebrow{color:var(--gold);font-size:12px;font-weight:bold;letter-spacing:.5px}
-h1{font-size:clamp(30px,5vw,48px);line-height:1.35;margin:10px 0}.lead{max-width:690px;margin:0 auto;color:#d4e4e8;font-size:15px}
-main{margin-top:-34px;padding-bottom:55px}.intro{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 25px;box-shadow:0 14px 40px #071b3810;margin-bottom:20px}
-.intro h2{margin:0;color:var(--navy);font-size:20px}.intro p{margin:5px 0 0;color:var(--muted);font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-.card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 30px #071b3809;transition:.2s}
-.card:hover{transform:translateY(-4px);box-shadow:0 18px 38px #071b3817;border-color:#a8d4d1}
-.visual{height:174px;background:linear-gradient(135deg,#e7f5f3,#eaf0f7);display:grid;place-items:center;position:relative;overflow:hidden}
-.visual:before,.visual:after{content:"";position:absolute;border:1px solid #087b7925;border-radius:50%;width:220px;height:220px}
-.visual:after{width:160px;height:160px}
-.admock{width:174px;height:116px;background:#fff;border:1px solid #d5e2e5;border-radius:10px;box-shadow:0 12px 28px #071b3820;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:#244653;font-size:10px}
-.admock b{font-size:12px;color:var(--navy)}.admock span{background:#e8f6f4;color:var(--teal);border-radius:5px;padding:4px 9px}
-.popup .admock{outline:8px solid #0b294019}.inpage .admock{width:190px;height:105px;border-top:5px solid var(--teal)}.notification .admock{width:190px;height:85px;border-right:5px solid var(--gold)}
-.cardbody{padding:20px;display:flex;flex-direction:column;flex:1}.number{font-size:10px;color:var(--teal);font-weight:bold;letter-spacing:1px}
-h3{margin:4px 0 6px;color:var(--navy);font-size:19px}.desc{font-size:12px;color:var(--muted);margin:0 0 16px;min-height:48px}
-.specs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}.specs span{font-size:10px;background:#f1f6f7;border:1px solid #e6edef;border-radius:20px;padding:4px 9px;color:#45606b}
-.link{margin-top:auto;display:flex;align-items:center;justify-content:center;text-decoration:none;background:linear-gradient(120deg,var(--teal),#07545c);color:#fff;border-radius:11px;padding:12px 16px;font-weight:bold;font-size:13px}
-.link:hover{filter:brightness(1.07)}.footnote{margin-top:20px;color:#7b8c94;font-size:11px;text-align:center}
-.detail{display:none;background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,38px);box-shadow:0 14px 40px #071b3810}
-.detail.active{display:block}.detailhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.back{color:var(--teal);text-decoration:none;font-size:13px;font-weight:bold}
-.detail h2{font-size:clamp(24px,4vw,34px);color:var(--navy);margin:12px 0 5px}.detail p{color:var(--muted);font-size:14px;max-width:760px}
-.detailvisual{margin:22px 0;background:linear-gradient(135deg,#e7f5f3,#eaf0f7);border-radius:16px;min-height:220px;display:grid;place-items:center}
-.detailvisual .admock{transform:scale(1.25)}.detailcta{display:inline-flex;margin-top:10px;background:var(--navy);color:white;text-decoration:none;padding:13px 22px;border-radius:11px;font-weight:bold}
+:root{--n:#071b38;--n2:#103b55;--t:#087b79;--g:#e8c878;--ink:#183448;--m:#71828b;--line:#e3ebee;--bg:#f4f7f9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+.wrap{width:min(1180px,calc(100% - 30px));margin:auto}
+header{background:radial-gradient(circle at 15% 20%,#176b70 0,transparent 33%),linear-gradient(125deg,var(--n),#0b4054);color:white;padding:24px 0 78px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:900;letter-spacing:2px;color:var(--g);direction:ltr}.tag{font-size:11px;border:1px solid #ffffff38;border-radius:30px;padding:5px 12px;color:#dcebed}
+.hero{text-align:center;padding:42px 0 0}.eyebrow{color:var(--g);font-size:12px;font-weight:bold}h1{font-size:clamp(30px,5vw,48px);line-height:1.35;margin:8px 0}.lead{max-width:760px;margin:auto;color:#d4e4e8;font-size:14px}
+main{margin-top:-35px;padding-bottom:55px}.intro{background:#fff;border:1px solid var(--line);border-radius:18px;padding:21px 24px;box-shadow:0 12px 38px #071b3810;margin-bottom:22px}.intro h2{margin:0;color:var(--n);font-size:20px}.intro p{margin:4px 0 0;color:var(--m);font-size:13px}
+.category{margin:24px 0 30px}.categoryhead{display:flex;align-items:center;gap:11px;margin-bottom:13px}.categoryhead .ico{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#e5f3f1;color:var(--t);font-size:21px}.categoryhead h2{margin:0;color:var(--n);font-size:20px}.categoryhead p{margin:0;color:var(--m);font-size:11px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.card{background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden;display:flex;flex-direction:column;min-width:0;transition:.2s;box-shadow:0 8px 24px #071b3808}.card:hover{transform:translateY(-3px);border-color:#a8d4d1;box-shadow:0 15px 32px #071b3814}
+.visual{height:145px;background:linear-gradient(135deg,#e6f4f2,#edf1f8);display:grid;place-items:center;position:relative;overflow:hidden}.visual:before{content:"";position:absolute;width:180px;height:180px;border:1px solid #087b7928;border-radius:50%}
+.mock{z-index:1;background:white;border:1px solid #d4e0e4;box-shadow:0 9px 23px #071b3820;border-radius:7px;width:190px;height:82px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;color:var(--n);font-size:10px}.mock b{font-size:12px}.mock span{color:var(--t);background:#e8f6f4;border-radius:4px;padding:2px 8px;font-weight:bold}
+.mock.square{width:105px;height:92px}.mock.tall{width:64px;height:115px}.mock.wide{width:230px;height:48px}.mock.full{width:100%;height:100%;border-radius:0;background:linear-gradient(90deg,#e8f5f3,#fff);}.mock.video{width:190px;height:107px;background:#132f45;color:white}.mock.video span{background:#dcece9}.mock.reward{border:2px solid #d7b65f;border-radius:15px}
+.body{padding:16px;display:flex;flex-direction:column;flex:1}.code{font-size:10px;color:var(--t);font-weight:bold;letter-spacing:1px}.body h3{font-size:16px;color:var(--n);margin:3px 0 5px}.body p{font-size:11px;color:var(--m);margin:0 0 12px;min-height:42px}.specs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}.specs span{font-size:10px;color:#4d6671;background:#f1f6f7;border:1px solid #e7edef;border-radius:20px;padding:3px 8px}
+.open{display:flex;justify-content:center;align-items:center;margin-top:auto;text-decoration:none;background:linear-gradient(120deg,var(--t),#07545c);color:#fff;border-radius:10px;padding:10px;font-size:12px;font-weight:bold}
+.detail{display:none;background:white;border:1px solid var(--line);border-radius:20px;padding:clamp(18px,4vw,36px);box-shadow:0 12px 38px #071b3810}.detail.active{display:block}.back{color:var(--t);font-weight:bold;text-decoration:none;font-size:13px}.detail h2{color:var(--n);font-size:clamp(25px,4vw,36px);margin:14px 0 4px}.detail p{color:var(--m);font-size:14px;max-width:850px}.detailvisual{height:260px;border-radius:16px;margin:22px 0;background:linear-gradient(135deg,#e6f4f2,#edf1f8);display:grid;place-items:center;overflow:hidden}.detailvisual .mock{transform:scale(1.35)}.detailSpecs{display:flex;gap:8px;flex-wrap:wrap}.detailSpecs span{background:#f1f6f7;border-radius:20px;padding:6px 12px;font-size:12px}
+.note{background:#fff9e9;border:1px solid #f0e2b8;border-radius:12px;color:#78622d;padding:12px 15px;font-size:11px;margin-top:20px}
 footer{text-align:center;padding:24px;color:#829199;font-size:11px}
-@media(max-width:800px){.grid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.grid{grid-template-columns:1fr}.visual{height:155px}.desc{min-height:0}.hero{padding-top:35px}}
-</style>
-</head>
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.grid{grid-template-columns:1fr}.visual{height:135px}.body p{min-height:0}.hero{padding-top:30px}.detailvisual{height:200px}}
+</style></head>
 <body>
-<header><div class="wrap">
-<div class="top"><div class="brand">AQX ADVERTISING</div><span class="tag">مساحات إعلانية متنوعة</span></div>
-<div class="hero"><div class="eyebrow">اختر مكان ظهور إعلانك</div><h1>مساحات AQX الإعلانية</h1><p class="lead">اكتشف مواضع الإعلان المتاحة، وتعرّف على طريقة ظهور كل مساحة، ثم افتح تفاصيل المساحة التي تناسب هدف حملتك.</p></div>
-</div></header>
+<header><div class="wrap"><div class="top"><div class="brand">AQX ADVERTISING</div><span class="tag">AD FORMAT CATALOG</span></div><div class="hero"><div class="eyebrow">كل أشكال الإعلان في مكان واحد</div><h1>اختر المساحة الإعلانية المناسبة</h1><p class="lead">من البانرات بمقاساتها المختلفة إلى الفيديو والإعلانات كاملة العرض والإعلانات بالمكافأة. افتح أي نوع لمعرفة تفاصيله ومقاساته وطريقة ظهوره.</p></div></div></header>
 <main class="wrap">
-<section id="catalog">
-<div class="intro"><h2>اختر المساحة المناسبة لحملتك</h2><p>كل مساحة لها موضع عرض وتسعير مستقل، حتى عند تطابق أبعاد الإعلان.</p></div>
-<div class="grid">
-<article class="card">
-<div class="visual popup"><div class="admock"><b>إعلان AQX</b><span>300 × 250</span><small>نافذة فوق المحتوى</small></div></div>
-<div class="cardbody"><div class="number">SPACE 01</div><h3>النافذة المنبثقة</h3><p class="desc">تظهر كنافذة إعلانية فوق محتوى الصفحة، لتلفت الانتباه إلى الرسالة أو العرض.</p><div class="specs"><span>300 × 250</span><span>نافذة مستقلة</span></div><a class="link" href="?space=popup">عرض تفاصيل المساحة ←</a></div>
-</article>
-<article class="card">
-<div class="visual inpage"><div class="admock"><b>إعلان AQX</b><span>300 × 250</span><small>داخل محتوى الصفحة</small></div></div>
-<div class="cardbody"><div class="number">SPACE 02</div><h3>الإعلان داخل الصفحة</h3><p class="desc">يظهر داخل محتوى الصفحة في موضع ثابت ومندمج مع تجربة التصفح.</p><div class="specs"><span>300 × 250</span><span>داخل الصفحة</span></div><a class="link" href="?space=inpage">عرض تفاصيل المساحة ←</a></div>
-</article>
-<article class="card">
-<div class="visual notification"><div class="admock"><b>إشعار AQX</b><span>300 × 250</span><small>موضع إشعار إعلاني</small></div></div>
-<div class="cardbody"><div class="number">SPACE 03</div><h3>الإشعار الإعلاني</h3><p class="desc">مساحة مستقلة مخصصة لعرض الإعلان في هيئة إشعار ضمن تجربة الموقع.</p><div class="specs"><span>300 × 250</span><span>إشعار مستقل</span></div><a class="link" href="?space=notification">عرض تفاصيل المساحة ←</a></div>
-</article>
-</div>
-<p class="footnote">تُعرض أنواع المساحات هنا للتعريف والاختيار. الأسعار وتحديد الدولة وعدد الظهورات تتم في الخطوة التالية.</p>
+<section id="catalog"><div class="intro"><h2>كتالوج المساحات والوحدات الإعلانية</h2><p>اختر نوع الإعلان أولًا، ثم افتح صفحته الخاصة لمراجعة تفاصيله.</p></div>
+<div id="categories"></div>
+<div class="note">هذه صفحة استعراض واختيار للمساحات فقط. الأسعار، التوفر، وشروط المكافآت تُحدد في صفحاتها وخطواتها التالية بعد اعتماد إعدادات كل نوع.</div>
 </section>
-<section class="detail" id="detail" aria-live="polite">
-<div class="detailhead"><a class="back" href="aqx-ad-spaces.html">← العودة إلى جميع المساحات</a><span class="tag" style="background:#edf7f6;color:#087b79;border-color:#d7eeeb">مساحة إعلانية · 300×250</span></div>
-<div class="detailvisual" id="detailVisual"><div class="admock"><b>إعلان AQX</b><span>300 × 250</span></div></div>
-<div class="number" id="detailNumber">SPACE</div><h2 id="detailTitle">تفاصيل المساحة</h2><p id="detailDescription"></p>
-<a class="detailcta" href="aqx-ad-spaces-pricing.html">اختيار هذه المساحة والانتقال للتسعير ←</a>
-</section>
-</main>
-<footer>AQX · نقود الرؤية. نصنع التأثير.</footer>
+<section id="detail" class="detail" aria-live="polite"><a class="back" href="aqx-ad-spaces.html">← الرجوع إلى جميع المساحات</a><div class="detailvisual" id="dVisual"><div class="mock"><b>AQX AD</b><span>AD PREVIEW</span></div></div><div class="code" id="dCode"></div><h2 id="dTitle"></h2><p id="dDesc"></p><div class="detailSpecs" id="dSpecs"></div><div class="note" id="dNote"></div></section>
+</main><footer>AQX · نقود الرؤية. نصنع التأثير.</footer>
 <script>
 (function(){
-var data={
-popup:{number:'SPACE 01',title:'النافذة المنبثقة',description:'تظهر هذه المساحة كنافذة إعلانية مستقلة فوق محتوى الصفحة. تناسب إبراز العروض والرسائل التي تحتاج إلى لفت الانتباه. المقاس المعتمد في هذا النموذج 300×250.',className:'popup',label:'نافذة منبثقة'},
-inpage:{number:'SPACE 02',title:'الإعلان داخل الصفحة',description:'تظهر هذه المساحة داخل محتوى الصفحة في موضع ثابت، لتكون جزءًا من تجربة القراءة والتصفح. المقاس المعتمد في هذا النموذج 300×250.',className:'inpage',label:'إعلان داخل الصفحة'},
-notification:{number:'SPACE 03',title:'الإشعار الإعلاني',description:'مساحة إعلانية مستقلة مخصصة للظهور في هيئة إشعار ضمن تجربة الموقع. المقاس المعتمد في هذا النموذج 300×250.',className:'notification',label:'إشعار إعلاني'}
-};
-var key=new URLSearchParams(location.search).get('space');
-if(data[key]){
-document.getElementById('catalog').style.display='none';
-var d=data[key],section=document.getElementById('detail');section.classList.add('active');
-document.title=d.title+' | مساحات AQX';
-document.getElementById('detailNumber').textContent=d.number;
-document.getElementById('detailTitle').textContent=d.title;
-document.getElementById('detailDescription').textContent=d.description;
-document.getElementById('detailVisual').className='detailvisual '+d.className;
-document.querySelector('.detailcta').href='aqx-ad-spaces-pricing.html?surface='+encodeURIComponent(({popup:'blogger_popup_300x250',inpage:'blogger_inpage_300x250',notification:'blogger_notification_300x250'})[key]);
-document.querySelector('.detailcta').textContent='اختيار '+d.label+' والانتقال للتسعير ←';
-}
+const groups=[
+{title:'البانرات الإعلانية',sub:'مقاسات قياسية وأماكن عرض مختلفة',icon:'▤',items:[
+['b300x250','بانر 300 × 250','المستطيل المتوسط','300×250','مستطيل','mock square','وحدة مرنة تناسب العرض داخل المحتوى أو ضمن مواضع إعلانية مستقلة.','يمكن تخصيص موضع العرض: داخل الصفحة أو نافذة منبثقة أو إشعار، ولكل موضع إعداداته.'],
+['b336x280','بانر 336 × 280','المستطيل الكبير','336×280','مستطيل كبير','mock square','مساحة أكبر للمحتوى البصري والنص الإعلاني.','يُحدد موضع العرض والتوفر وفق إعدادات المساحة.'],
+['b320x50','بانر 320 × 50','بانر موبايل أفقي','320×50','موبايل','mock wide','شريط أفقي صغير مناسب لشاشات الهواتف.','مصمم ليتناسب مع عرض الهاتف.'],
+['b320x100','بانر 320 × 100','بانر موبايل كبير','320×100','موبايل','mock wide','مساحة هاتف أوسع لعرض رسالة وصورة أو دعوة لاتخاذ إجراء.','مصمم للهواتف والأجهزة الصغيرة.'],
+['b468x60','بانر 468 × 60','بانر أفقي متوسط','468×60','أفقي','mock wide','بانر أفقي مناسب للمساحات المتوسطة.','يعتمد ظهوره على المساحة المتاحة في الصفحة.'],
+['b728x90','بانر 728 × 90','ليدربورد','728×90','أفقي عريض','mock wide','بانر أفقي عريض مناسب لأعلى الصفحة أو بين أقسام المحتوى.','يتطلب مساحة أفقية مناسبة.'],
+['b970x90','بانر 970 × 90','ليدربورد عريض','970×90','أفقي عريض','mock wide','مساحة بارزة للعلامات التجارية والحملات واسعة الانتشار.','قد يتطلب عرض شاشة مكتبي كبير.'],
+['b970x250','بانر 970 × 250','لوحة إعلانية عريضة','970×250','مساحة كبيرة','mock wide','مساحة أفقية كبيرة تتيح تصميمًا بصريًا غنيًا.','يُراعى توافق التصميم مع عرض الجهاز.'],
+['b160x600','بانر 160 × 600','سكاي سكريبر','160×600','رأسي طويل','mock tall','بانر رأسي طويل يظهر بجوار المحتوى في الصفحات المناسبة.','يتطلب عمودًا جانبيًا بمساحة كافية.'],
+['b300x600','بانر 300 × 600','نصف صفحة','300×600','رأسي كبير','mock tall','وحدة رأسية كبيرة تمنح الإعلان مساحة عرض ممتدة.','يتطلب مساحة رأسية متاحة في تخطيط الصفحة.']
+]},
+{title:'إعلانات الفيديو',sub:'إعلانات مرئية قبل المحتوى أو داخله أو خارجه',icon:'▶',items:[
+['vinstream','فيديو داخل مشغل المحتوى','In-stream video','حسب المشغل','فيديو','mock video','يُعرض الإعلان داخل مشغل فيديو، مثل إعلان قبل المحتوى أو أثناءه أو بعده.','يتطلب مشغل فيديو يدعم موضع الإعلان وملف فيديو بالمواصفات المعتمدة.'],
+['voutstream','فيديو خارج المشغل','Out-stream video','متجاوب','فيديو مستقل','mock video','يظهر الفيديو داخل صفحة المحتوى دون أن يكون جزءًا من مشغل الفيديو الأصلي.','يبدأ التشغيل وفق إعدادات العرض والصوت وسياسات تجربة المستخدم.'],
+['vshort','فيديو عمودي قصير','Vertical video','9:16','عمودي','mock video','صيغة فيديو رأسية تناسب عرض الهاتف والمحتوى القصير.','تُحدد مدة الفيديو ونسبة الأبعاد المقبولة في صفحة تجهيز الإعلان.']
+]},
+{title:'إعلانات كاملة العرض',sub:'مساحات كبيرة تغطي عرض الشاشة أو الصفحة',icon:'▣',items:[
+['fullwidth','بانر كامل عرض الصفحة','Full-width banner','عرض 100%','كامل العرض','mock full','يمتد الإعلان بعرض مساحة الصفحة بدلًا من الالتزام بمقاس بانر صغير.','يجب تجهيز تصميم متجاوب يناسب الهاتف والكمبيوتر.'],
+['billboard','لوحة رئيسية عريضة','Billboard','970×250 أو متجاوب','رئيسية','mock wide','وحدة رئيسية بارزة أعلى الصفحة أو بين أقسامها.','الأبعاد النهائية تتبع قالب الصفحة والمساحة المتاحة.'],
+['takeover','استحواذ بصري على الصفحة','Page takeover','كامل الشاشة','تغطية كاملة','mock full','تجربة إعلانية واسعة تحيط بمحتوى الصفحة أو تغطيه وفق تصميم محدد.','تحتاج إلى ضوابط ظهور وإغلاق واضحة حتى لا تعيق التصفح.'],
+['interstitial','إعلان بين الصفحات','Interstitial','ملء الشاشة','انتقالي','mock full','يظهر في نقطة انتقال مناسبة بين صفحات أو مراحل التصفح.','يُعرض عند انتقال طبيعي، مع وسيلة إغلاق واضحة واحترام تكرار الظهور.']
+]},
+{title:'الإعلانات بالمكافأة',sub:'يشاهد الزائر الإعلان أو يتفاعل معه مقابل مكافأة معلنة',icon:'★',items:[
+['rewardvideo','فيديو بمكافأة','Rewarded video','فيديو','مكافأة مشاهدة','mock reward','يشاهد الزائر فيديو إعلانيًا اختياريًا ويحصل على مكافأة محددة بعد إكمال شروط المشاهدة.','يجب توضيح قيمة المكافأة وشروط استحقاقها قبل بدء الإعلان.'],
+['rewarddisplay','إعلان بمكافأة تفاعلية','Rewarded display','حسب التصميم','مكافأة تفاعل','mock reward','وحدة إعلانية تتيح للزائر تنفيذ تفاعل محدد ومعلن للحصول على مكافأة.','تُحدد آلية التحقق من التفاعل والمكافأة قبل تشغيل النوع.'],
+['rewardvisit','زيارة بمكافأة','Rewarded visit','رابط وجهة','مكافأة زيارة','mock reward','حملة تشجع على زيارة صفحة المعلن مع مكافأة وفق شروط واضحة.','تحتاج إلى قياس زيارة صالح ومنع التكرار أو الزيارات غير المؤهلة.']
+]},
+{title:'الإعلانات الأصلية والمحتوى المدعوم',sub:'إعلانات تندمج بصريًا مع شكل المحتوى',icon:'▧',items:[
+['native','إعلان أصلي','Native ad','متجاوب','بطاقة محتوى','mock','بطاقة إعلانية تشبه تنسيق المحتوى المحيط مع توضيح أنها مادة إعلانية.','يجب أن تحمل تمييزًا واضحًا مثل: إعلان أو محتوى مدعوم.'],
+['sponsored','مقال أو محتوى برعاية','Sponsored content','صفحة كاملة','محتوى مدعوم','mock full','صفحة أو مادة تحريرية برعاية معلن، تعرض رسالته ضمن محتوى منسق.','تخضع المادة للمراجعة وتظهر عليها إشارة الرعاية بوضوح.'],
+['carousel','بطاقات إعلانية متعددة','Carousel ads','بطاقات متعددة','متعدد البطاقات','mock','مجموعة بطاقات متتابعة لعرض منتجات أو خدمات متعددة ضمن وحدة واحدة.','يجب توفير صور وروابط مستقلة لكل بطاقة.']
+]}
+];
+const root=document.getElementById('categories'),all={};let n=0;
+groups.forEach(g=>{
+ const sec=document.createElement('section');sec.className='category';
+ const head=document.createElement('div');head.className='categoryhead';
+ head.innerHTML='<div class="ico">'+g.icon+'</div><div><h2>'+g.title+'</h2><p>'+g.sub+'</p></div>';sec.appendChild(head);
+ const grid=document.createElement('div');grid.className='grid';
+ g.items.forEach(item=>{
+  n++;const [id,title,en,size,tag,visual,desc,note]=item;all[id]=item;
+  const card=document.createElement('article');card.className='card';
+  const v=document.createElement('div');v.className='visual';
+  const mock=document.createElement('div');mock.className=visual;mock.innerHTML='<b>AQX AD</b><span>'+size+'</span>';v.appendChild(mock);
+  const body=document.createElement('div');body.className='body';
+  const code=document.createElement('div');code.className='code';code.textContent='AQX SPACE '+String(n).padStart(2,'0');
+  const h=document.createElement('h3');h.textContent=title;
+  const p=document.createElement('p');p.textContent=desc;
+  const specs=document.createElement('div');specs.className='specs';
+  [size,tag].forEach(x=>{const s=document.createElement('span');s.textContent=x;specs.appendChild(s)});
+  const a=document.createElement('a');a.className='open';a.href='?space='+id;a.textContent='عرض تفاصيل المساحة ←';
+  body.append(code,h,p,specs,a);card.append(v,body);grid.appendChild(card);
+ });
+ sec.appendChild(grid);root.appendChild(sec);
+});
+const key=new URLSearchParams(location.search).get('space');
+if(all[key]){
+ const item=all[key],catalog=document.getElementById('catalog'),detail=document.getElementById('detail');
+ catalog.style.display='none';detail.classList.add('active');
+ const [id,title,en,size,tag,visual,desc,note]=item;
+ document.title=title+' | مساحات AQX';
+ document.getElementById('dCode').textContent='AQX ADVERTISING SPACE · '+en;
+ document.getElementById('dTitle').textContent=title;
+ document.getElementById('dDesc').textContent=desc;
+ document.getElementById('dNote').textContent=note;
+ const v=document.getElementById('dVisual');const mock=document.createElement('div');mock.className=visual;mock.innerHTML='<b>AQX AD</b><span>'+size+'</span>';v.replaceChildren(mock);
+ const specs=document.getElementById('dSpecs');[size,tag,en].forEach(x=>{const s=document.createElement('span');s.textContent=x;specs.appendChild(s)});
+}else if(key){document.getElementById('catalog').innerHTML='<div class="intro"><h2>المساحة غير موجودة</h2><p>ارجع إلى كتالوج المساحات واختر نوعًا متاحًا.</p><a class="open" href="aqx-ad-spaces.html">عرض جميع المساحات</a></div>';}
 })();
-</script>
-</body>
-</html>
+</script></body></html>
