@@ -67,6 +67,8 @@ footer{text-align:center;color:#888197;font-size:11px;margin-top:18px}
   <div class="metric"><span>زوار مميزون</span><strong id="visitors">—</strong></div>
   <div class="metric"><span>الجلسات</span><strong id="sessions">—</strong></div>
   <div class="metric"><span>متوسط مدة المشاهدة</span><strong id="duration">—</strong></div>
+  <div class="metric"><span>أحداث لها مدة مشاهدة مقاسة</span><strong id="durationCount">—</strong></div>
+  <div class="metric"><span>أطول مدة مشاهدة مسجلة</span><strong id="maxDuration">—</strong></div>
   <div class="metric"><span>متوسط نسبة الرؤية</span><strong id="visibility">—</strong></div>
   <div class="metric"><span>أحداث مرفوضة/بوت مرجح</span><strong id="invalid">—</strong></div>
   <div class="metric"><span>طلبات بدولة غير معروفة</span><strong id="unknown">—</strong></div>
@@ -80,7 +82,8 @@ footer{text-align:center;color:#888197;font-size:11px;margin-top:18px}
 
 <section class="sections">
   <article class="panel"><h2>الدول</h2><div class="table-wrap" id="countries"></div></article>
-  <article class="panel"><h2>المناطق والمدن</h2><div class="table-wrap" id="locations"></div></article>
+  <article class="panel"><h2>المناطق</h2><div class="table-wrap" id="locations"></div></article>
+  <article class="panel"><h2>المدن</h2><div class="table-wrap" id="cities"></div></article>
   <article class="panel"><h2>الأجهزة</h2><div class="table-wrap" id="devices"></div></article>
   <article class="panel"><h2>المتصفحات</h2><div class="table-wrap" id="browsers"></div></article>
   <article class="panel"><h2>أنظمة التشغيل</h2><div class="table-wrap" id="systems"></div></article>
@@ -119,12 +122,15 @@ function render(data){
  $('visitors').textContent=number(t.unique_visitors);
  $('sessions').textContent=number(t.unique_sessions);
  $('duration').textContent=t.avg_visible_ms==null?'—':(Number(t.avg_visible_ms)/1000).toFixed(2)+' ث';
+ $('durationCount').textContent=number(t.measured_view_durations);
+ $('maxDuration').textContent=t.max_visible_ms==null?'—':(Number(t.max_visible_ms)/1000).toFixed(2)+' ث';
  $('visibility').textContent=t.avg_visibility_ratio==null?'—':(Number(t.avg_visibility_ratio)*100).toFixed(1)+'%';
  $('invalid').textContent=number(t.invalid_or_bot_events);
  $('unknown').textContent=number(t.unknown_country_requests);
  $('requestRate').textContent=percent(t.request_to_impression_percent);
  table('countries',data.by_country,[{key:'country_name',label:'الدولة'},{key:'country_code',label:'الرمز'},{key:'requests',label:'الطلبات',num:true},{key:'impressions',label:'الظهور',num:true},{key:'qualified_impressions',label:'المؤهل',num:true},{key:'clicks',label:'النقرات',num:true}]);
  table('locations',data.by_region,[{key:'region',label:'المنطقة'},{key:'requests',label:'الطلبات',num:true},{key:'qualified_impressions',label:'المؤهل',num:true},{key:'clicks',label:'النقرات',num:true}]);
+ table('cities',data.by_city,[{key:'city',label:'المدينة'},{key:'requests',label:'الطلبات',num:true},{key:'qualified_impressions',label:'المؤهل',num:true},{key:'clicks',label:'النقرات',num:true}]);
  table('devices',data.by_device,[{key:'device',label:'الجهاز'},{key:'requests',label:'الطلبات',num:true},{key:'impressions',label:'الظهور',num:true},{key:'qualified_impressions',label:'المؤهل',num:true},{key:'clicks',label:'النقرات',num:true}]);
  table('browsers',data.by_browser,[{key:'browser',label:'المتصفح'},{key:'requests',label:'الطلبات',num:true},{key:'impressions',label:'الظهور',num:true},{key:'qualified_impressions',label:'المؤهل',num:true},{key:'clicks',label:'النقرات',num:true}]);
  table('systems',data.by_os,[{key:'operating_system',label:'النظام'},{key:'requests',label:'الطلبات',num:true},{key:'impressions',label:'الظهور',num:true},{key:'qualified_impressions',label:'المؤهل',num:true},{key:'clicks',label:'النقرات',num:true}]);
