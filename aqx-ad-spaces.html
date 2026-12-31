@@ -118,7 +118,7 @@ groups.forEach(g=>{
   const p=document.createElement('p');p.textContent=desc;
   const specs=document.createElement('div');specs.className='specs';
   [size,tag].forEach(x=>{const s=document.createElement('span');s.textContent=x;specs.appendChild(s)});
-  const a=document.createElement('a');a.className='open';a.href='?space='+id;a.textContent='عرض تفاصيل المساحة ←';
+  const a=document.createElement('a');a.className='open';a.href=(id==='b300x250'?'aqx-ad-spaces-pricing.html':'aqx-ad-space-coming-soon.html?space='+encodeURIComponent(id));a.textContent=(id==='b300x250'?'احجز مساحة 300×250 ←':'اكتشف المساحة ←');
   body.append(code,h,p,specs,a);card.append(v,body);grid.appendChild(card);
  });
  sec.appendChild(grid);root.appendChild(sec);
