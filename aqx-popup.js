@@ -67,13 +67,13 @@
     : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(ch){ var r=Math.random()*16|0; return (ch==='x'?r:(r&3|8)).toString(16); });
 
   function track(event, id) {
-    if (event !== 'view' && event !== 'qualified_impression' && event !== 'click') return;
+    if (event !== 'request' && event !== 'view' && event !== 'qualified_impression' && event !== 'click') return;
     if (event === 'click' && id === 'network') return;
     var payload = {
       event_id: (window.crypto && crypto.randomUUID)
         ? crypto.randomUUID()
         : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(ch){ var r=Math.random()*16|0; return (ch==='x'?r:(r&3|8)).toString(16); }),
-      event_type: event === 'view' ? 'impression' : event,
+      event_type: event === 'request' ? 'ad_request' : (event === 'view' ? 'impression' : event),
       ad_source: id === 'network' ? 'no_fill' : 'aqx',
       session_id: AQX_SESSION_ID,
       page_url: location.href,
@@ -198,9 +198,9 @@
       });
       btns.appendChild(a);
     }
-    button('gold', 'احجز الآن', 'https://ads.alqurmanix.com/aqx-booking.html', 'book', '_top');
+    button('gold', 'احجز الآن', 'https://ads.alqurmanix.com/aqx-booking.html', 'click', '_top');
 
-    fill($('.slot')).then(function(id){
+    track('request', 'aqx');\n    fill($('.slot')).then(function(id){
       var slot = $('.slot'), timerId = null, sent = false;
       /* احتياط لترتيب أحداث تحميل iframe: سجّل بعد اكتمال التعبئة إذا سبق حدث load */
       if (slot.getAttribute('data-aqx-loaded') === '1') trackViewOnce(slot, id);
