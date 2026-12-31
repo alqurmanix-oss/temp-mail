@@ -64,7 +64,7 @@
   }
   function track(event, id) {
     if (event !== 'view' && event !== 'qualified_impression') return;
-    var payload = { event_id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : ('aqx-' + Date.now() + '-' + Math.random().toString(16).slice(2)), event_type: event === 'view' ? 'impression' : event, ad_source: id === 'network' ? 'no_fill' : 'aqx' };
+    var payload = { event_id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(ch){ var r=Math.random()*16|0; return (ch==='x'?r:(r&3|8)).toString(16); }), event_type: event === 'view' ? 'impression' : event, ad_source: id === 'network' ? 'no_fill' : 'aqx' };
     if (event === 'qualified_impression') { payload.visibility_ratio = 0.5; payload.visible_ms = 1000; }
     fetch('https://rtrqvxurtcefxxbuqjgf.supabase.co/functions/v1/aqx-popup-impression', { method: 'POST', mode: 'cors', credentials: 'omit', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }).catch(function () {});
   }
