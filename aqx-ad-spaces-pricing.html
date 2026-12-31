@@ -73,6 +73,31 @@ footer{text-align:center;color:#84939a;font-size:11px;padding:22px}
 <p class="sub">يتم تحديث الجدول من قاعدة البيانات عند تغيير الدولة أو نوع المساحة أو عدد الظهورات.</p>
 <div class="tablebox"><table><thead><tr><th>موضع الإعلان</th><th>سعر الألف ظهور</th><th>التكلفة للعدد المختار</th></tr></thead><tbody id="rates"><tr><td colspan="3">جارٍ التحميل…</td></tr></tbody></table></div>
 </section>
+
+<section class="panel" style="margin-top:18px" id="campaign-builder">
+<h2>3. إعداد الحملة الإعلانية</h2>
+<p class="sub">جهّز بيانات الحملة وحدد حجم الوصول المطلوب قبل الانتقال إلى استكمال الحملة.</p>
+<div class="formgrid">
+<div><label for="campaignName">اسم الحملة</label><input id="campaignName" type="text" maxlength="100" placeholder="اكتب اسمًا واضحًا للحملة"></div>
+<div><label for="campaignObjective">هدف الحملة</label><select id="campaignObjective"><option value="awareness">زيادة الوعي والانتشار</option><option value="visits">زيادة زيارات الموقع</option><option value="conversions">زيادة الطلبات والتحويلات</option><option value="engagement">زيادة التفاعل</option></select></div>
+<div><label for="visitorTarget">عدد الزوار المستهدفين</label><input id="visitorTarget" type="number" min="1" max="100000000" value="5000" step="100"></div>
+<div><label for="campaignDays">مدة الحملة بالأيام</label><input id="campaignDays" type="number" min="1" max="365" value="7"></div>
+<div><label for="startDate">تاريخ بدء الحملة</label><input id="startDate" type="date"></div>
+<div><label for="endDate">تاريخ انتهاء الحملة</label><input id="endDate" type="date"></div>
+<div style="grid-column:1/-1"><label for="landingUrl">رابط صفحة الإعلان أو الموقع</label><input id="landingUrl" type="url" placeholder="https://example.com"></div>
+<div style="grid-column:1/-1"><label for="campaignNotes">تفاصيل إضافية (اختياري)</label><input id="campaignNotes" type="text" maxlength="500" placeholder="اكتب أي تعليمات أو تفاصيل للحملة"></div>
+</div>
+<div class="result" style="margin-top:20px">
+<div><span class="pill">ملخص الحملة</span><div><b id="campaignSummary">لم يتم إدخال بيانات الحملة بعد</b></div><div class="meta" id="reachSummary">حدد عدد الزوار والظهورات لعرض الملخص.</div><div class="meta">التكلفة المعروضة تقديرية حسب الظهورات الصالحة، وليست سعرًا نهائيًا أو خصمًا من الرصيد.</div></div>
+<div><small>ميزانية الظهور التقديرية</small><div class="price" id="campaignBudget">$—</div></div>
+</div>
+<div class="note">مهم: إدخال البيانات هنا يجهّز ملخص الحملة فقط. لا يتم إنشاء حملة أو حجز مساحة أو خصم رصيد من هذه الصفحة. زر إكمال الحملة ينقلك إلى ملف الاستكمال المستقل.</div>
+<div style="display:flex;justify-content:flex-start;margin-top:22px">
+<a id="completeCampaign" href="aqx-ad-campaign-completion.html" style="display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(120deg,#087b79,#07515a);color:#fff;text-decoration:none;border-radius:12px;padding:14px 28px;font-weight:900;min-width:210px">إكمال الحملة ←</a>
+</div>
+<div class="status" id="campaignStatus" role="status">أدخل بيانات الحملة ثم اضغط إكمال الحملة.</div>
+</section>
+
 </main>
 <footer>AQX · نقود الرؤية. نصنع التأثير.</footer>
 <script>
@@ -132,5 +157,34 @@ count.addEventListener('input',function(){clearTimeout(window.__aqxPricingTimer)
 load();
 })();
 </script>
+
+<script>
+(function(){
+'use strict';
+var ids=['campaignName','campaignObjective','visitorTarget','campaignDays','startDate','endDate','landingUrl','campaignNotes'];
+var byId=function(id){return document.getElementById(id)};
+var visitor=byId('visitorTarget'),days=byId('campaignDays'),name=byId('campaignName');
+function updateSummary(){
+ var n=Math.max(0,Number(visitor.value)||0),d=Math.max(0,Number(days.value)||0);
+ var imp=Math.max(0,Number(byId('impressions').value)||0);
+ byId('campaignSummary').textContent=name.value.trim()||'حملة إعلانية جديدة';
+ byId('reachSummary').textContent=n.toLocaleString('en-US')+' زائر مستهدف · '+imp.toLocaleString('en-US')+' ظهور مطلوب · '+d+' يوم';
+ var data=window.__aqxCampaignEstimate;
+ byId('campaignBudget').textContent=data&&Number.isFinite(data.total)?new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2}).format(data.total):byId('total').textContent;
+}
+ids.forEach(function(id){var el=byId(id);if(el)el.addEventListener('input',updateSummary);if(el)el.addEventListener('change',updateSummary)});
+byId('impressions').addEventListener('input',updateSummary);
+byId('completeCampaign').addEventListener('click',function(e){
+ var n=Number(visitor.value),d=Number(days.value);
+ if(!name.value.trim()){e.preventDefault();byId('campaignStatus').textContent='اكتب اسم الحملة أولًا.';name.focus();return}
+ if(!Number.isInteger(n)||n<1){e.preventDefault();byId('campaignStatus').textContent='أدخل عدد زوار مستهدف صحيح.';visitor.focus();return}
+ if(!Number.isInteger(d)||d<1||d>365){e.preventDefault();byId('campaignStatus').textContent='مدة الحملة يجب أن تكون من يوم إلى 365 يومًا.';days.focus();return}
+ if(byId('startDate').value&&byId('endDate').value&&byId('endDate').value<byId('startDate').value){e.preventDefault();byId('campaignStatus').textContent='تاريخ الانتهاء يجب أن يكون بعد تاريخ البداية.';return}
+ byId('campaignStatus').textContent='جارٍ فتح ملف استكمال الحملة…';
+});
+updateSummary();
+})();
+</script>
+
 </body>
 </html>
