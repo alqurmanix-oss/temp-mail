@@ -86,6 +86,7 @@
     var f = el('iframe');
     f.title = 'إعلان';
     f.setAttribute('scrolling', 'no');
+    f.addEventListener('load', function(){ slot.setAttribute('data-aqx-loaded','1'); track('view','network'); }, { once: true });
     slot.appendChild(f);
     var d = f.contentWindow.document;
     d.open();
@@ -98,6 +99,7 @@
       var a = el('a'), img = el('img');
       img.src = safeUrl(ad.image);
       img.alt = ad.title || 'إعلان';
+      img.onload = function () { slot.setAttribute('data-aqx-loaded','1'); track('view','aqx'); };
       img.onerror = function () { network(slot); };
       var link = safeUrl(ad.link);
       if (link) { a.href = link; a.target = '_blank'; a.rel = 'noopener sponsored'; a.onclick = function () { track('click', ad.id); }; }
@@ -109,6 +111,7 @@
         if (!result || !result.success || !result.ad || !result.ad.embed_code) { network(slot); return 'network'; }
         var frame = el('iframe');
         frame.title = result.ad.title || 'إعلان AQX';
+        frame.addEventListener('load', function(){ slot.setAttribute('data-aqx-loaded','1'); track('view','aqx'); }, { once: true });
         frame.setAttribute('sandbox','allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox');
         frame.setAttribute('referrerpolicy','no-referrer');
         frame.style.cssText='width:300px;height:250px;border:0;display:block';
@@ -163,13 +166,12 @@
     button('gold', 'احجز الآن', 'https://ads.alqurmanix.com/aqx-booking.html', 'book', '_top');
 
     fill($('.slot')).then(function(id){
-      track('view', id);
       var slot = $('.slot'), timerId = null, sent = false;
       if (!('IntersectionObserver' in window)) return;
       var observer = new IntersectionObserver(function(entries){
         entries.forEach(function(entry){
           if (sent) return;
-          if (entry.isIntersecting && entry.intersectionRatio >= 0.5 && !document.hidden) {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.5 && !document.hidden && slot.getAttribute('data-aqx-loaded') === '1') {
             if (timerId === null) timerId = setTimeout(function(){
               timerId = null;
               if (!sent && !document.hidden) {
