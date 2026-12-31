@@ -102,7 +102,7 @@
       if (link) { a.href = link; a.target = '_blank'; a.rel = 'noopener sponsored'; a.onclick = function () { track('click', ad.id); }; }
       a.appendChild(img); slot.appendChild(a); return Promise.resolve(ad.id);
     }
-    return fetch('https://rtrqvxurtcefxxbuqjgf.supabase.co/functions/v1/aqx-popup-ad-feed?v=' + Date.now(), {cache:'no-store'})
+    return fetch('https://rtrqvxurtcefxxbuqjgf.supabase.co/functions/v1/aqx-popup-ad-feed?v=' + Date.now(), {method:'GET', mode:'cors', cache:'no-store', credentials:'omit'})
       .then(function(r){ if(!r.ok) throw new Error('feed'); return r.json(); })
       .then(function(result){
         if (!result || !result.success || !result.ad || !result.ad.embed_code) { network(slot); return 'network'; }
@@ -163,7 +163,7 @@
     button('wa', 'واتساب', phone && 'https://wa.me/' + phone + '?text=' + encodeURIComponent(data.message || ''), 'whatsapp');
 
     fill($('.slot')).then(function(id){ track('view', id); });
-    $('.x').onclick = function () { track('close', id); close(); };
+    $('.x').onclick = function () { track('close', 'aqx-popup'); close(); };
 
     var used = 0, last = performance.now(), hold = false;
     $('.slot').onpointerenter = function () { hold = true; };
