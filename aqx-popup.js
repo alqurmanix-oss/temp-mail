@@ -118,16 +118,14 @@
       payload.visible_ms = details && Number.isFinite(Number(details.visible_ms))
         ? Math.floor(Number(details.visible_ms)) : 1000;
     }
-    AQX_CLIENT_METRICS_READY.then(function(metrics){
-      payload.client_metrics = metrics;
-      return fetch('https://rtrqvxurtcefxxbuqjgf.supabase.co/functions/v1/aqx-popup-impression', {
-        method: 'POST',
-        mode: 'cors',
-        credentials: 'omit',
-        keepalive: true,
-        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
-        body: JSON.stringify(payload)
-      });
+    /* لا نؤخر إرسال الحدث بانتظار بيانات UA عالية الدقة؛ تسجيل الحدث الأساسي أولاً */
+    fetch('https://rtrqvxurtcefxxbuqjgf.supabase.co/functions/v1/aqx-popup-impression', {
+      method: 'POST',
+      mode: 'cors',
+      credentials: 'omit',
+      keepalive: true,
+      headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+      body: JSON.stringify(payload)
     }).then(function (response) {
       if (!response.ok) console.warn('[AQX] Popup analytics rejected:', response.status);
     }).catch(function (error) {
