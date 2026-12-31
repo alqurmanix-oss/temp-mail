@@ -101,11 +101,11 @@ const groups=[
 ['splash','إعلان شاشة البداية','Splash ad','شاشة كاملة','افتتاحي','mock full','رسالة إعلانية تظهر عند فتح تجربة أو صفحة قبل الوصول للمحتوى.','يجب ضبط مدة قصيرة وعدم تعطيل الوصول للمحتوى.'],
 ['qrcode','إعلان برمز QR','QR code ad','رمز قابل للمسح','QR','mock square','تصميم إعلاني يتضمن رمزًا يمكّن الزائر من الانتقال إلى وجهة محددة عبر المسح.','يجب اختبار الرمز والوجهة وتوفير رابط بديل قابل للنقر.'],
 ['map','إعلان موقع جغرافي','Location/map ad','خريطة أو بطاقة مكان','مكاني','mock','بطاقة ترويجية لنشاط أو موقع على خريطة أو ضمن دليل أماكن.','يتطلب بيانات موقع صحيحة وموافقة المستخدم عند استخدام موقعه.']
+]},
+{title:'الإعلانات المنبثقة',sub:'مساحات مستقلة للإعلانات التي تفتح نافذة أو تبويبًا خلفيًا',icon:'↗',items:[
+['popunder','إعلان منبثق خلفي','Popunder','حسب سلوك الشبكة','نافذة خلفية','mock full','إعلان يُحمّل عبر كود شبكة خارجي وقد يفتح صفحة إعلانية خلف الصفحة الحالية.','كود الشبكة محفوظ لهذه المساحة المستقلة.']
 ]}
 ];
-{title:'الإعلانات المنبثقة',sub:'مساحات مستقلة للإعلانات التي تفتح نافذة أو تبويبًا خلفيًا',icon:'↗',items:[
-['popunder','إعلان منبثق خلفي','Popunder','حسب سلوك الشبكة','نافذة خلفية','mock full','إعلان يُحمّل عبر كود شبكة خارجي وقد يفتح صفحة إعلانية خلف الصفحة الحالية.','الكود محفوظ لهذه المساحة المستقلة. لا يتم تشغيله تلقائيًا أثناء تصفح الكتالوج؛ يلزم تفعيل تشغيله في صفحة المساحة بعد اعتماد موضع العرض.']
-]},
 const root=document.getElementById('categories'),all={};let n=0;
 groups.forEach(g=>{
  const sec=document.createElement('section');sec.className='category';
@@ -117,7 +117,6 @@ groups.forEach(g=>{
   const card=document.createElement('article');card.className='card';
   const v=document.createElement('div');v.className='visual';
   const adFormats={
-   popunder:{script:'(function(tpf){var d=document,s=d.createElement("script"),l=d.currentScript||d.scripts[d.scripts.length-1];s.settings=tpf||{};s.src="//quarrelsomebitter.com/bFX.V_sjdqGulr0JY/W/cF/Ce/mR9MueZTUUlckVPkTEcF4/MEDMk/xAMvDNkct/NLzxg/wFOiTvEMxBMawE";s.async=true;s.referrerPolicy="no-referrer-when-downgrade";l.parentNode.insertBefore(s,l);})({})'},
 
    b300x600:{w:300,h:600,html:'<ins style="width:300px;height:600px" data-width="300" data-height="600" class="n0e7df869d3" data-domain="//data527.click" data-affquery="/e59b73afa1fb9da00917/0e7df869d3/?placementName=defaulthhh"><scr'+'ipt src="//data527.click/js/responsive.js" async></scr'+'ipt></ins>'},
    b300x250:{key:'3d7f7d10b6e0f772d433f592f2713cf5',w:300,h:250},
