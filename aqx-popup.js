@@ -98,7 +98,9 @@
         ? crypto.randomUUID()
         : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(ch){ var r=Math.random()*16|0; return (ch==='x'?r:(r&3|8)).toString(16); })),
       event_type: event === 'request' ? 'ad_request' : (event === 'view' ? 'impression' : (event === 'close' ? 'popup_close' : event)),
-      ad_source: id === 'network' ? 'no_fill' : 'aqx',
+      ad_source: id === 'network' ? 'no_fill' :
+        (typeof id === 'string' && id.indexOf('advertiser:') === 0 ? 'advertiser' :
+        (typeof id === 'string' && id.indexOf('aqx:') === 0 ? 'aqx' : 'placement')),
       session_id: AQX_SESSION_ID,
       page_url: location.href,
       language_code: (navigator.language || 'en').slice(0,20),
@@ -176,7 +178,10 @@
     d.close();
   }
   function fill(slot) {
-    var ad = pick(data.advertisers) || pick(data.house);
+    var advertiserAd = pick(data.advertisers);
+    var houseAd = advertiserAd ? null : pick(data.house);
+    var ad = advertiserAd || houseAd;
+    var adSource = advertiserAd ? 'advertiser' : 'aqx';
     if (ad) {
       var a = el('a'), img = el('img');
       img.alt = ad.title || 'إعلان';
@@ -184,8 +189,8 @@
       img.src = safeUrl(ad.image);
       img.onerror = function () { network(slot); };
       var link = safeUrl(ad.link);
-      if (link) { a.href = link; a.target = '_blank'; a.rel = 'noopener sponsored'; a.onclick = function () { track('click', ad.id); }; }
-      a.appendChild(img); slot.appendChild(a); return Promise.resolve(ad.id);
+      if (link) { a.href = link; a.target = '_blank'; a.rel = 'noopener sponsored'; a.onclick = function () { track('click', adSource + ':' + ad.id); }; }
+      a.appendChild(img); slot.appendChild(a); return Promise.resolve(adSource + ':' + ad.id);
     }
     return fetch('https://rtrqvxurtcefxxbuqjgf.supabase.co/functions/v1/aqx-popup-ad-feed?v=' + Date.now(), {method:'GET', mode:'cors', cache:'no-store', credentials:'omit'})
       .then(function(r){ if(!r.ok) throw new Error('feed'); return r.json(); })
@@ -200,7 +205,7 @@
         var whatsappGuard = '<script>(function(){function clean(){document.querySelectorAll("a,button,[role=button]").forEach(function(n){var h=(n.getAttribute("href")||"")+" "+(n.textContent||"")+" "+(n.getAttribute("aria-label")||"");if(/whatsapp|wa\\.me|api\\.whatsapp/i.test(h)){n.remove();}})}clean();new MutationObserver(clean).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["href","aria-label"]});})();document.addEventListener("click",function(){parent.postMessage({type:"aqx-popup-ad-click"},"*")},true);<\/script>';
         slot.__aqxFrame = frame;
         frame.srcdoc = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="https://data527.click/"></head><body style="margin:0;width:300px;height:250px;overflow:hidden">' + result.ad.embed_code + whatsappGuard + '</body></html>';
-        slot.appendChild(frame); return 'aqx-admin-house';
+        slot.appendChild(frame); return 'aqx:admin-house';
       }).catch(function(){ network(slot); return 'network'; });
   }
 
@@ -243,7 +248,7 @@
       var slot = $('.slot');
       if (slot && slot.__aqxFrame && event.source === slot.__aqxFrame.contentWindow &&
           event.data && event.data.type === 'aqx-popup-ad-click') {
-        track('click', 'aqx-house');
+        track('click', 'aqx:house');
       }
     };
     window.addEventListener('message', popupMessageHandler);
