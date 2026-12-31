@@ -59,6 +59,8 @@ footer{text-align:center;color:#888197;font-size:11px;margin-top:18px}
 </header>
 
 <section class="grid" id="metrics">
+  <div class="metric"><span>مرات فتح النافذة</span><strong id="popupOpens">—</strong></div>
+  <div class="metric"><span>تحميل إطار إعلان الشبكة</span><strong id="frameLoads">—</strong></div>
   <div class="metric"><span>طلبات الإعلان</span><strong id="requests">—</strong></div>
   <div class="metric"><span>الظهور المسجل</span><strong id="impressions">—</strong></div>
   <div class="metric"><span>المشاهدات المؤهلة</span><strong id="qualified">—</strong></div>
@@ -140,6 +142,8 @@ function render(data){
  $('maxDuration').textContent=(Number(t.max_visible_ms||0)/1000).toFixed(2)+' ث';
  $('visibility').textContent=(Number(t.avg_visibility_ratio||0)*100).toFixed(1)+'%';
  var es=data.event_summary||{};
+ $('popupOpens').textContent=number(es.popup_opens);
+ $('frameLoads').textContent=number(es.external_frame_loads);
  $('humanLikely').textContent=number(es.human_likely_events);
  $('botLikely').textContent=number(es.bot_likely_events);
  $('popupCloses').textContent=number(es.popup_closes);
