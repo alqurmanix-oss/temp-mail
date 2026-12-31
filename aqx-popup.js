@@ -86,7 +86,7 @@
     var f = el('iframe');
     f.title = 'إعلان';
     f.setAttribute('scrolling', 'no');
-    f.addEventListener('load', function(){ slot.setAttribute('data-aqx-loaded','1'); track('view','network'); }, { once: true });
+    f.addEventListener('load', function(){ slot.setAttribute('data-aqx-loaded','1'); track('view','network'); if (slot.__aqxObserver) { slot.__aqxObserver.unobserve(slot); slot.__aqxObserver.observe(slot); } }, { once: true });
     slot.appendChild(f);
     var d = f.contentWindow.document;
     d.open();
@@ -97,9 +97,9 @@
     var ad = pick(data.advertisers) || pick(data.house);
     if (ad) {
       var a = el('a'), img = el('img');
-      img.src = safeUrl(ad.image);
       img.alt = ad.title || 'إعلان';
-      img.onload = function () { slot.setAttribute('data-aqx-loaded','1'); track('view','aqx'); };
+      img.onload = function () { slot.setAttribute('data-aqx-loaded','1'); track('view','aqx'); if (slot.__aqxObserver) { slot.__aqxObserver.unobserve(slot); slot.__aqxObserver.observe(slot); } };
+      img.src = safeUrl(ad.image);
       img.onerror = function () { network(slot); };
       var link = safeUrl(ad.link);
       if (link) { a.href = link; a.target = '_blank'; a.rel = 'noopener sponsored'; a.onclick = function () { track('click', ad.id); }; }
@@ -111,7 +111,7 @@
         if (!result || !result.success || !result.ad || !result.ad.embed_code) { network(slot); return 'network'; }
         var frame = el('iframe');
         frame.title = result.ad.title || 'إعلان AQX';
-        frame.addEventListener('load', function(){ slot.setAttribute('data-aqx-loaded','1'); track('view','aqx'); }, { once: true });
+        frame.addEventListener('load', function(){ slot.setAttribute('data-aqx-loaded','1'); track('view','aqx'); if (slot.__aqxObserver) { slot.__aqxObserver.unobserve(slot); slot.__aqxObserver.observe(slot); } }, { once: true });
         frame.setAttribute('sandbox','allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox');
         frame.setAttribute('referrerpolicy','no-referrer');
         frame.style.cssText='width:300px;height:250px;border:0;display:block';
@@ -183,6 +183,7 @@
           } else if (timerId !== null) { clearTimeout(timerId); timerId = null; }
         });
       }, { threshold: [0, 0.5, 1] });
+      slot.__aqxObserver = observer;
       observer.observe(slot);
     });
     $('.x').onclick = function () { track('close', 'aqx-popup'); close(); };
