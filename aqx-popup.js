@@ -202,7 +202,8 @@
     }
     button('gold', 'احجز الآن', 'https://ads.alqurmanix.com/aqx-booking.html', 'click', '_top');
 
-    track('request', 'aqx');\n    fill($('.slot')).then(function(id){
+    track('request', 'aqx');
+    fill($('.slot')).then(function(id){
       var slot = $('.slot'), timerId = null, qualifiedStarted = false;
       if (id === 'network') return;
       var visibleStart = 0, totalVisible = 0;
