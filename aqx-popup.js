@@ -159,7 +159,7 @@
       btns.appendChild(a);
     }
     button('gold', 'احجز الآن', 'https://raw.githack.com/alqurmanix-oss/temp-mail/main/aqx-booking.html', 'book', '_top');
-    var wa = el('a', 'btn wa', 'تواصل مع المعلن');
+    var wa = el('a', 'btn wa', 'احجز إعلانك');
     wa.href = 'https://wa.me/201027834695?text=' + encodeURIComponent(data.message || 'السلام عليكم، أرغب في حجز مساحة إعلانية لدى AQX.');
     wa.target = '_blank';
     wa.rel = 'noopener noreferrer';
