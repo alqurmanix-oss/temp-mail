@@ -167,7 +167,6 @@
       slot.setAttribute('data-aqx-frame-loaded','1');
       slot.setAttribute('data-aqx-loaded','1');
       track('frame_load', 'network');
-      trackViewOnce(slot, 'network');
       if (slot.__aqxObserver) { slot.__aqxObserver.unobserve(slot); slot.__aqxObserver.observe(slot); }
     }, { once: true });
     slot.appendChild(f);
@@ -181,7 +180,7 @@
     if (ad) {
       var a = el('a'), img = el('img');
       img.alt = ad.title || 'إعلان';
-      img.onload = function () { slot.setAttribute('data-aqx-loaded','1'); trackViewOnce(slot,'aqx'); if (slot.__aqxObserver) { slot.__aqxObserver.unobserve(slot); slot.__aqxObserver.observe(slot); } };
+      img.onload = function () { slot.setAttribute('data-aqx-loaded','1'); if (slot.__aqxObserver) { slot.__aqxObserver.unobserve(slot); slot.__aqxObserver.observe(slot); } };
       img.src = safeUrl(ad.image);
       img.onerror = function () { network(slot); };
       var link = safeUrl(ad.link);
@@ -194,7 +193,7 @@
         if (!result || !result.success || !result.ad || !result.ad.embed_code) { network(slot); return 'network'; }
         var frame = el('iframe');
         frame.title = result.ad.title || 'إعلان AQX';
-        frame.addEventListener('load', function(){ slot.setAttribute('data-aqx-loaded','1'); track('view','aqx'); if (slot.__aqxObserver) { slot.__aqxObserver.unobserve(slot); slot.__aqxObserver.observe(slot); } }, { once: true });
+        frame.addEventListener('load', function(){ slot.setAttribute('data-aqx-loaded','1'); if (slot.__aqxObserver) { slot.__aqxObserver.unobserve(slot); slot.__aqxObserver.observe(slot); } }, { once: true });
         frame.setAttribute('sandbox','allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox');
         frame.setAttribute('referrerpolicy','no-referrer');
         frame.style.cssText='width:300px;height:250px;border:0;display:block';
@@ -259,7 +258,8 @@
       a.target = event === 'book' ? '_blank' : (target || '_blank');
       a.rel = 'noopener noreferrer';
       a.addEventListener('click', function () {
-        track(event, null);
+        if (event === 'book') track('click', 'popup-booking');
+        else track('engagement', 'popup-cta');
       });
       btns.appendChild(a);
     }
@@ -286,19 +286,18 @@
       }
       flushCurrentViewability = flushViewability;
       /* احتياط لترتيب أحداث تحميل iframe: سجّل بعد اكتمال التعبئة إذا سبق حدث load */
-      if (slot.getAttribute('data-aqx-loaded') === '1') trackViewOnce(slot, id);
       if (!('IntersectionObserver' in window)) return;
       var observer = new IntersectionObserver(function(entries){
         entries.forEach(function(entry){
-          var visible = entry.isIntersecting && entry.intersectionRatio >= 0.5 &&
-            !document.hidden && slot.getAttribute('data-aqx-loaded') === '1';
+          var visible = entry.isIntersecting && entry.intersectionRatio >= 0.5 && !document.hidden;
           if (visible) {
+            trackViewOnce(slot, id);
             if (qualifiedStarted) {
               if (!visibleStart) visibleStart = performance.now();
             } else if (timerId === null) {
               timerId = setTimeout(function(){
                 timerId = null;
-                if (!document.hidden && slot.getAttribute('data-aqx-loaded') === '1') {
+                if (!document.hidden) {
                   qualifiedStarted = true;
                   totalVisible = 1000;
                   visibleStart = performance.now();
