@@ -5,6 +5,7 @@
 
   var DURATION = 10000;
   var data = {}, host = null, timer = null, ended = false;
+  var flushCurrentViewability = null;
 
   var NETWORK_AD =
     "<script>atOptions = {'key':'7cb5ee851918983a5f3b3dea1b44d26c','format':'iframe','height':250,'width':300,'params':{}};<\/script>" +
@@ -123,7 +124,11 @@
     var f = el('iframe');
     f.title = 'إعلان';
     f.setAttribute('scrolling', 'no');
-    f.addEventListener('load', function(){ slot.setAttribute('data-aqx-loaded','1'); }, { once: true });
+    f.addEventListener('load', function(){
+      slot.setAttribute('data-aqx-loaded','1');
+      trackViewOnce(slot, 'network');
+      if (slot.__aqxObserver) { slot.__aqxObserver.unobserve(slot); slot.__aqxObserver.observe(slot); }
+    }, { once: true });
     slot.appendChild(f);
     var d = f.contentWindow.document;
     d.open();
@@ -205,7 +210,6 @@
     track('request', 'aqx');
     fill($('.slot')).then(function(id){
       var slot = $('.slot'), timerId = null, qualifiedStarted = false;
-      if (id === 'network') return;
       var visibleStart = 0, totalVisible = 0;
       var qualifiedEventId = (window.crypto && crypto.randomUUID)
         ? crypto.randomUUID()
