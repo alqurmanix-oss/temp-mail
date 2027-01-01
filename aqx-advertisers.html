@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net 'sha256-8DFnRKWbRNeKTPvIb9yeRiox5L5eM/IClgLMVaEbLV4=' 'sha256-djUKx/CaLFPuSKz4t+et/sJdS/ViaV4K654ifo6o3HA=' 'sha256-tNB1xmVgZ/ixnh6PHYNXN4UtWH9JYJkPZmBn1N+bSCQ=' 'sha256-nioEcW1j6ZseUd47KZh5/VBHF66IbDQBq2fcjfLy4iI='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: https:; connect-src 'self' https://fkiokwwztbyztleeuwks.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net 'sha256-8DFnRKWbRNeKTPvIb9yeRiox5L5eM/IClgLMVaEbLV4=' 'sha256-djUKx/CaLFPuSKz4t+et/sJdS/ViaV4K654ifo6o3HA=' 'sha256-tNB1xmVgZ/ixnh6PHYNXN4UtWH9JYJkPZmBn1N+bSCQ=' 'sha256-WSIAAg1AygnopFJRVnoP0hGDzB63GJ7++sRdlOUNFl8='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: https:; connect-src 'self' https://fkiokwwztbyztleeuwks.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>المعلنون | AQX Advertisers - شركاء النجاح</title>
 <meta name="description" content="دليل معلني AQX: اكتشف العلامات التجارية والشركات حسب مجال النشاط، وانضم إلى مجتمع المعلنين.">
@@ -119,7 +119,7 @@
 const ID="https://fkiokwwztbyztleeuwks.supabase.co",KEY="sb_publishable_4DCXObCqPUoNnI8ANOo8dA_nRAg0y5_",API=ID+"/functions/v1/aqx-identity",SK="aqx_session_token",HOME="https://id.alqurmanix.com/dashboard-aqx.html";
 let lastActivity=Date.now(),verifyBusy=false,redirecting=false;
 const go=()=>{if(!redirecting){redirecting=true;location.replace(HOME)}};
-const readToken=()=>{try{return sessionStorage.getItem(SK)||localStorage.getItem(SK)||""}catch(e){return""}};
+const readToken=()=>{try{return localStorage.getItem(SK)||sessionStorage.getItem(SK)||""}catch(e){return""}};
 async function verifySession(){if(verifyBusy||redirecting)return;verifyBusy=true;try{
  if(!window.supabase?.createClient)throw Error("auth sdk unavailable");
  const client=window.__aqxAdvertiserGuardClient||(window.__aqxAdvertiserGuardClient=window.supabase.createClient(ID,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:"pkce"}}));
