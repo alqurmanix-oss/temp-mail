@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net 'sha256-8DFnRKWbRNeKTPvIb9yeRiox5L5eM/IClgLMVaEbLV4=' 'sha256-djUKx/CaLFPuSKz4t+et/sJdS/ViaV4K654ifo6o3HA=' 'sha256-tNB1xmVgZ/ixnh6PHYNXN4UtWH9JYJkPZmBn1N+bSCQ='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: https:; connect-src 'self' https://fkiokwwztbyztleeuwks.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net 'sha256-8DFnRKWbRNeKTPvIb9yeRiox5L5eM/IClgLMVaEbLV4=' 'sha256-djUKx/CaLFPuSKz4t+et/sJdS/ViaV4K654ifo6o3HA=' 'sha256-tNB1xmVgZ/ixnh6PHYNXN4UtWH9JYJkPZmBn1N+bSCQ='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: https:; connect-src 'self' https://fkiokwwztbyztleeuwks.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none' sha256-I00LvW3qQsYW16pYef0Hi93UtRPzDDZ1UIVjKdSovI4=">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>المعلنون | AQX Advertisers - شركاء النجاح</title>
 <meta name="description" content="دليل معلني AQX: اكتشف العلامات التجارية والشركات حسب مجال النشاط، وانضم إلى مجتمع المعلنين.">
@@ -117,13 +117,33 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
 <script>(()=>{"use strict";
 const ID="https://fkiokwwztbyztleeuwks.supabase.co",KEY="sb_publishable_4DCXObCqPUoNnI8ANOo8dA_nRAg0y5_",API=ID+"/functions/v1/aqx-identity",SK="aqx_session_token",HOME="https://id.alqurmanix.com/dashboard-aqx.html";
-let last=Date.now(),busy=false;const go=()=>location.replace(HOME);
-const token=()=>{try{return sessionStorage.getItem(SK)||localStorage.getItem(SK)||""}catch(e){return""}};
-async function verify(){if(busy)return;busy=true;try{if(!window.supabase?.createClient)throw 0;const c=window.__aqxAdvertiserGuardClient||(window.__aqxAdvertiserGuardClient=window.supabase.createClient(ID,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:"pkce"}}));const {data,error}=await c.auth.getSession();if(error||!data?.session?.access_token||!token())throw 0;const u=await c.auth.getUser(data.session.access_token);if(u.error||!u.data?.user?.id)throw 0;const r=await fetch(API+"/v1/session/check",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+data.session.access_token,"Content-Type":"application/json","x-aqx-session":token()},body:"{}",cache:"no-store",credentials:"omit"});const v=await r.json().catch(()=>({}));if(!r.ok||v.valid!==true)throw 0;document.body.style.visibility="visible"}catch(e){go()}finally{busy=false}}
-function touch(){last=Date.now()}["pointerdown","keydown","touchstart","scroll","click"].forEach(n=>document.addEventListener(n,touch,{passive:true}));
-setInterval(()=>{if(Date.now()-last>=900000){go();return}if(document.visibilityState==="visible")verify()},60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verify()});
-const lockKey="aqx_advertisers_tab_lock",myId=Date.now().toString(36)+Math.random().toString(36).slice(2);
-try{const old=JSON.parse(localStorage.getItem(lockKey)||"null");if(old&&old.id!==myId&&Date.now()-old.at<120000){go();return}localStorage.setItem(lockKey,JSON.stringify({id:myId,at:Date.now()}));setInterval(()=>{const x=JSON.parse(localStorage.getItem(lockKey)||"null");if(x&&x.id!==myId){go();return}localStorage.setItem(lockKey,JSON.stringify({id:myId,at:Date.now()}))},30000);addEventListener("pagehide",()=>{const x=JSON.parse(localStorage.getItem(lockKey)||"null");if(x?.id===myId)localStorage.removeItem(lockKey)})}catch(e){go();return}
-verify()})();</script>
+let lastActivity=Date.now(),verifyBusy=false,redirecting=false;
+const go=()=>{if(!redirecting){redirecting=true;location.replace(HOME)}};
+const readToken=()=>{try{return sessionStorage.getItem(SK)||localStorage.getItem(SK)||""}catch(e){return""}};
+async function verifySession(){if(verifyBusy||redirecting)return;verifyBusy=true;try{
+ if(!window.supabase?.createClient)throw Error("auth sdk unavailable");
+ const client=window.__aqxAdvertiserGuardClient||(window.__aqxAdvertiserGuardClient=window.supabase.createClient(ID,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:"pkce"}}));
+ const {data,error}=await client.auth.getSession();if(error||!data?.session?.access_token)throw Error("no authenticated session");
+ const userResult=await client.auth.getUser(data.session.access_token);if(userResult.error||!userResult.data?.user?.id)throw Error("invalid authenticated user");
+ const sessionToken=readToken();if(!sessionToken)throw Error("central session token missing");
+ const response=await fetch(API+"/v1/session/check",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+data.session.access_token,"Content-Type":"application/json","x-aqx-session":sessionToken},body:"{}",cache:"no-store",credentials:"omit"});
+ const result=await response.json().catch(()=>({}));if(!response.ok||result.valid!==true)throw Error("central session invalid");
+ document.body.style.visibility="visible";
+ }catch(e){go()}finally{verifyBusy=false}}
+const idleLimit=900000;let idleTimer=0;
+function scheduleIdleKick(){clearTimeout(idleTimer);const remaining=idleLimit-(Date.now()-lastActivity);if(remaining<=0){go();return}idleTimer=setTimeout(scheduleIdleKick,remaining)}
+function recordActivity(){if(redirecting)return;lastActivity=Date.now();scheduleIdleKick()}
+["pointerdown","pointermove","keydown","touchstart","scroll","wheel","click"].forEach(type=>document.addEventListener(type,recordActivity,{passive:true}));
+scheduleIdleKick();
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){if(Date.now()-lastActivity>=idleLimit){go();return}verifySession()}});
+window.addEventListener("focus",()=>{if(Date.now()-lastActivity>=idleLimit){go();return}verifySession()});
+setInterval(()=>{if(document.visibilityState==="visible")verifySession()},30000);
+const tabKey="aqx_advertisers_tab_lock",tabId=Date.now().toString(36)+"-"+Math.random().toString(36).slice(2);
+try{const existing=localStorage.getItem(tabKey);if(existing&&existing!==tabId)go();else localStorage.setItem(tabKey,tabId);
+ addEventListener("storage",event=>{if(event.key===tabKey&&event.newValue&&event.newValue!==tabId)go()});
+ const channel=("BroadcastChannel" in window)?new BroadcastChannel("aqx_advertisers_single_tab"):null;
+ if(channel){channel.onmessage=event=>{if(event.data?.type==="tab-open"||event.data?.type==="tab-conflict"){channel.postMessage({type:"tab-conflict",id:tabId});go()}};channel.postMessage({type:"tab-open",id:tabId});}
+ addEventListener("pagehide",()=>{try{if(localStorage.getItem(tabKey)===tabId)localStorage.removeItem(tabKey)}catch(e){}});
+}catch(e){go()}verifySession();</script>
 </body>
 </html>
