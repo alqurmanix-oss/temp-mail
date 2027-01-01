@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net 'sha256-8DFnRKWbRNeKTPvIb9yeRiox5L5eM/IClgLMVaEbLV4=' 'sha256-djUKx/CaLFPuSKz4t+et/sJdS/ViaV4K654ifo6o3HA=' 'sha256-tNB1xmVgZ/ixnh6PHYNXN4UtWH9JYJkPZmBn1N+bSCQ='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: https:; connect-src 'self' https://fkiokwwztbyztleeuwks.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none' sha256-I00LvW3qQsYW16pYef0Hi93UtRPzDDZ1UIVjKdSovI4=">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net 'sha256-8DFnRKWbRNeKTPvIb9yeRiox5L5eM/IClgLMVaEbLV4=' 'sha256-djUKx/CaLFPuSKz4t+et/sJdS/ViaV4K654ifo6o3HA=' 'sha256-tNB1xmVgZ/ixnh6PHYNXN4UtWH9JYJkPZmBn1N+bSCQ='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: https:; connect-src 'self' https://fkiokwwztbyztleeuwks.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none' sha256-9g/an8t+ngt6oD1XqbrvWh7JQ1JEyH8wLVi74Cz2pL0=">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>المعلنون | AQX Advertisers - شركاء النجاح</title>
 <meta name="description" content="دليل معلني AQX: اكتشف العلامات التجارية والشركات حسب مجال النشاط، وانضم إلى مجتمع المعلنين.">
@@ -139,11 +139,16 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 window.addEventListener("focus",()=>{if(Date.now()-lastActivity>=idleLimit){go();return}verifySession()});
 setInterval(()=>{if(document.visibilityState==="visible")verifySession()},30000);
 const tabKey="aqx_advertisers_tab_lock",tabId=Date.now().toString(36)+"-"+Math.random().toString(36).slice(2);
-try{const existing=localStorage.getItem(tabKey);if(existing&&existing!==tabId)go();else localStorage.setItem(tabKey,tabId);
- addEventListener("storage",event=>{if(event.key===tabKey&&event.newValue&&event.newValue!==tabId)go()});
+try{
+ const now=Date.now(),old=JSON.parse(localStorage.getItem(tabKey)||"null");
+ if(old&&old.id!==tabId&&now-old.at<45000){go()}else localStorage.setItem(tabKey,JSON.stringify({id:tabId,at:now}));
+ addEventListener("storage",event=>{if(event.key===tabKey&&event.newValue){try{const value=JSON.parse(event.newValue);if(value.id!==tabId)go()}catch(e){go()}}});
+ setInterval(()=>{if(redirecting)return;const current=JSON.parse(localStorage.getItem(tabKey)||"null");if(current&&current.id!==tabId){go();return}localStorage.setItem(tabKey,JSON.stringify({id:tabId,at:Date.now()}))},15000);
  const channel=("BroadcastChannel" in window)?new BroadcastChannel("aqx_advertisers_single_tab"):null;
  if(channel){channel.onmessage=event=>{if(event.data?.type==="tab-open"||event.data?.type==="tab-conflict"){channel.postMessage({type:"tab-conflict",id:tabId});go()}};channel.postMessage({type:"tab-open",id:tabId});}
- addEventListener("pagehide",()=>{try{if(localStorage.getItem(tabKey)===tabId)localStorage.removeItem(tabKey)}catch(e){}});
-}catch(e){go()}verifySession();</script>
+ addEventListener("pagehide",()=>{try{const current=JSON.parse(localStorage.getItem(tabKey)||"null");if(current?.id===tabId)localStorage.removeItem(tabKey)}catch(e){}});
+}catch(e){go()}
+verifySession();
+})();</script>
 </body>
 </html>
