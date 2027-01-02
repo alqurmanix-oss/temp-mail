@@ -41,7 +41,6 @@
   </section>
   <footer>AQX ADVERTISING · ملف المعلن</footer>
 </main>
-<script src="./advertising-session-guard.js"></script>
 <script>
 (function(){
   "use strict";
@@ -57,13 +56,6 @@
       if(field && typeof value==="string") field.value=value;
     }
   }catch(_){}
-  async function verifySession(){
-    const guard=window.AQXAdvertisingSessionGuard;
-    if(!guard || typeof guard.start!=="function") throw new Error("تعذر تحميل التحقق من جلسة حساب AQX.");
-    const valid=await guard.start(true);
-    if(!valid) throw new Error("يلزم تسجيل الدخول من بوابة AQX أولًا.");
-  }
-  verifySession().catch(error=>{form.querySelectorAll("input,select,textarea,button").forEach(el=>el.disabled=true);show(error.message||"تعذر التحقق من الجلسة.");});
   document.getElementById("back").addEventListener("click",()=>history.length>1?history.back():location.href="./account-type-entry.html");
   form.addEventListener("submit",async event=>{
     event.preventDefault();
@@ -71,7 +63,6 @@
     button.disabled=true;button.textContent="جارٍ حفظ البيانات…";
     const data=Object.fromEntries(new FormData(form).entries());
     try{
-      await verifySession();
       localStorage.setItem(key,JSON.stringify({...data,updated_at:new Date().toISOString()}));
       show("تم حفظ بياناتك كمسودة على هذا الجهاز. لم يتم إرسالها إلى قاعدة البيانات بعد؛ يلزم ربط خدمة حفظ الملف قبل اعتمادها نهائيًا.");
       button.textContent="تم الحفظ";
