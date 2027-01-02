@@ -1,77 +1,142 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#071426">
-<title>استكمال بيانات المعلن | AQX Advertising</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071426">
+<title>ملف المعلن الشامل | AQX Advertising</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#071426;--panel:#102943;--line:#ffffff20;--text:#f4f8fc;--muted:#9fb2c6;--cyan:#53d6e8;--gold:#e2bd75}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#153a57 0,transparent 38%),var(--bg);color:var(--text);font-family:Cairo,Arial,sans-serif}
-.shell{width:min(900px,100%);margin:auto;padding:28px 18px}.brand{display:flex;align-items:center;gap:12px;margin-bottom:28px}.mark{width:46px;height:46px;display:grid;place-items:center;border:1px solid #53d6e866;border-radius:14px;color:var(--cyan);font-weight:900;background:#53d6e812}.brand b{display:block;letter-spacing:.7px}.brand small{color:var(--muted);font-size:11px}
-.card{border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#102943ed,#091b30f5);padding:clamp(20px,4vw,36px);box-shadow:0 22px 65px #0003}.eyebrow{color:var(--cyan);font-size:11px;font-weight:900;letter-spacing:1px}.card h1{font-size:clamp(24px,4vw,34px);margin:7px 0}.intro{color:var(--muted);font-size:13px;line-height:2;margin:0 0 25px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.field{display:grid;gap:7px}.field.full{grid-column:1/-1}label{font-size:12px;font-weight:700;color:#dce8f2}input,select,textarea{width:100%;border:1px solid #ffffff24;border-radius:11px;background:#071a2d;color:white;padding:13px 14px;font:inherit;font-size:13px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #53d6e817}select option{background:#102943}textarea{min-height:100px;resize:vertical}.hint{font-size:10px;color:var(--muted)}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.btn{border:1px solid #53d6e877;border-radius:11px;background:linear-gradient(110deg,#147b91,#245d91);color:white;padding:12px 22px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}.btn.secondary{background:#ffffff08;border-color:var(--line);color:#dce8f2}.btn:disabled{opacity:.55;cursor:wait}
-#message{display:none;margin-top:16px;padding:12px;border:1px solid #e2bd7555;border-radius:10px;color:#f0d69e;font-size:12px;line-height:1.8}footer{color:#7089a1;font-size:10px;text-align:center;margin-top:20px}
-@media(max-width:620px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.shell{padding:18px 13px}}
-</style>
-</head>
-<body>
-<main class="shell">
-  <div class="brand"><div class="mark">AQX</div><div><b>AQX ADVERTISING</b><small>إعداد حساب المعلن</small></div></div>
-  <section class="card">
-    <div class="eyebrow">ADVERTISER PROFILE · STEP 1</div>
-    <h1>استكمال بيانات المعلن</h1>
-    <p class="intro">أدخل بيانات نشاطك حتى يصبح ملفك جاهزًا للانتقال إلى لوحة تحكم المعلن.</p>
-    <form id="profile-form">
-      <div class="grid">
-        <div class="field"><label for="business">اسم النشاط التجاري *</label><input id="business" name="business" required maxlength="120" autocomplete="organization" placeholder="اسم الشركة أو النشاط"></div>
-        <div class="field"><label for="activity">مجال النشاط *</label><select id="activity" name="activity" required><option value="">اختر مجال النشاط</option><option>التجارة الإلكترونية</option><option>الخدمات</option><option>التعليم والتدريب</option><option>التقنية والبرمجيات</option><option>الصحة والجمال</option><option>العقارات</option><option>الإعلام والترفيه</option><option>أخرى</option></select></div>
-        <div class="field"><label for="country">الدولة *</label><input id="country" name="country" required autocomplete="country-name" placeholder="الدولة"></div>
-        <div class="field"><label for="city">المدينة *</label><input id="city" name="city" required autocomplete="address-level2" placeholder="المدينة"></div>
-        <div class="field"><label for="phone">رقم التواصل *</label><input id="phone" name="phone" type="tel" required autocomplete="tel" placeholder="+20..."></div>
-        <div class="field"><label for="website">الموقع الإلكتروني</label><input id="website" name="website" type="url" placeholder="https://example.com"></div>
-        <div class="field full"><label for="description">نبذة عن النشاط</label><textarea id="description" name="description" maxlength="1000" placeholder="اكتب وصفًا مختصرًا لنشاطك ومنتجاتك أو خدماتك"></textarea><span class="hint">حتى 1000 حرف.</span></div>
-      </div>
-      <div class="actions"><button class="btn" id="save" type="submit">حفظ البيانات والمتابعة</button><button class="btn secondary" type="button" id="back">رجوع</button></div>
-      <div id="message" role="status" aria-live="polite"></div>
-    </form>
-  </section>
-  <footer>AQX ADVERTISING · ملف المعلن</footer>
-</main>
+.shell{width:min(1000px,100%);margin:auto;padding:26px 16px}.brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}.mark{width:46px;height:46px;display:grid;place-items:center;border:1px solid #53d6e866;border-radius:14px;color:var(--cyan);font-weight:900;background:#53d6e812}.brand b{display:block;letter-spacing:.7px}.brand small{color:var(--muted);font-size:11px}
+.card{border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#102943ed,#091b30f5);padding:clamp(18px,4vw,34px);box-shadow:0 22px 65px #0003}.eyebrow{color:var(--cyan);font-size:11px;font-weight:900;letter-spacing:1px}.card h1{font-size:clamp(24px,4vw,34px);margin:7px 0}.intro{color:var(--muted);font-size:13px;line-height:2;margin:0 0 22px}
+.progress{height:5px;background:#ffffff12;border-radius:9px;overflow:hidden;margin:0 0 24px}.progress span{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--cyan),var(--gold))}
+section.group{border:1px solid var(--line);border-radius:15px;padding:18px;margin:18px 0;background:#06182a55}section.group h2{font-size:16px;margin:0 0 5px;color:#e9f5fb}section.group p{font-size:11px;color:var(--muted);margin:0 0 16px;line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:grid;gap:7px;min-width:0}.field.full{grid-column:1/-1}label{font-size:12px;font-weight:700;color:#dce8f2}
+input,select,textarea{width:100%;min-width:0;border:1px solid #ffffff24;border-radius:10px;background:#071a2d;color:white;padding:11px 12px;font:inherit;font-size:12px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #53d6e817}select option{background:#102943}textarea{min-height:85px;resize:vertical}.hint{font-size:10px;color:var(--muted);line-height:1.7}.checkline{display:flex;align-items:flex-start;gap:9px;font-size:11px;line-height:1.9;color:#dce8f2}.checkline input{width:auto;margin-top:5px;accent-color:#53d6e8}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.btn{border:1px solid #53d6e877;border-radius:11px;background:linear-gradient(110deg,#147b91,#245d91);color:white;padding:12px 22px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}.btn.secondary{background:#ffffff08;border-color:var(--line);color:#dce8f2}#message{display:none;margin-top:16px;padding:13px;border:1px solid #e2bd7555;border-radius:10px;color:#f0d69e;font-size:12px;line-height:1.9}footer{color:#7089a1;font-size:10px;text-align:center;margin-top:20px}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.shell{padding:16px 11px}section.group{padding:14px}}
+</style></head>
+<body><main class="shell">
+<div class="brand"><div class="mark">AQX</div><div><b>AQX ADVERTISING</b><small>الملف الشامل للمعلن</small></div></div>
+<div class="card">
+<div class="eyebrow">ADVERTISER PROFILE · COMPLETE PROFILE</div><h1>استكمال ملف المعلن</h1>
+<p class="intro">أدخل بيانات نشاطك ومسؤول الحساب والفوترة والتوثيق والإعدادات الإعلانية. الحقول غير الأساسية اختيارية ويمكن استكمالها لاحقًا.</p>
+<div class="progress"><span></span></div>
+<form id="profile-form">
+<section class="group"><h2>01 · نوع الحساب وبيانات النشاط</h2><p>حدد صفتك وأدخل المعلومات الأساسية التي تميز نشاطك.</p><div class="grid">
+<div class="field"><label for="account_type">نوع الحساب *</label><select id="account_type" name="account_type" required><option value="">اختر نوع الحساب</option><option value="individual">معلن فرد</option><option value="company">شركة أو مؤسسة</option><option value="agency">وكالة إعلانية</option></select></div>
+<div class="field"><label for="business">الاسم التجاري أو اسم النشاط *</label><input id="business" name="business" required maxlength="120" autocomplete="organization" placeholder="اسم الشركة أو النشاط"></div>
+<div class="field"><label for="legal_name">الاسم القانوني المسجل</label><input id="legal_name" name="legal_name" maxlength="160"></div>
+<div class="field"><label for="legal_type">الشكل القانوني</label><select id="legal_type" name="legal_type"><option value="">اختر إن وجد</option><option>مؤسسة فردية</option><option>شركة ذات مسؤولية محدودة</option><option>شركة مساهمة</option><option>شركة تضامن أو توصية</option><option>عمل حر</option><option>أخرى</option></select></div>
+<div class="field"><label for="activity">مجال النشاط الرئيسي *</label><select id="activity" name="activity" required><option value="">اختر المجال</option><option>التجارة الإلكترونية</option><option>الخدمات</option><option>التعليم والتدريب</option><option>التقنية والبرمجيات</option><option>الصحة والجمال</option><option>العقارات</option><option>الإعلام والترفيه</option><option>السياحة والضيافة</option><option>الصناعة والتصنيع</option><option>الأغذية والمطاعم</option><option>التمويل والخدمات المالية</option><option>أخرى</option></select></div>
+<div class="field"><label for="sub_activity">النشاط الفرعي</label><input id="sub_activity" name="sub_activity" placeholder="التخصص الدقيق"></div>
+<div class="field"><label for="established">تاريخ تأسيس النشاط</label><input id="established" name="established" type="date"></div>
+<div class="field"><label for="employees">عدد العاملين</label><select id="employees" name="employees"><option value="">اختياري</option><option>فرد واحد</option><option>2–10</option><option>11–50</option><option>51–200</option><option>أكثر من 200</option></select></div>
+<div class="field"><label for="country">الدولة *</label><input id="country" name="country" required autocomplete="country-name"></div>
+<div class="field"><label for="city">المدينة *</label><input id="city" name="city" required autocomplete="address-level2"></div>
+<div class="field full"><label for="address">العنوان التفصيلي</label><input id="address" name="address" autocomplete="street-address"></div>
+<div class="field"><label for="website">الموقع الإلكتروني</label><input id="website" name="website" type="url" placeholder="https://example.com"></div>
+<div class="field"><label for="logo_url">رابط شعار النشاط</label><input id="logo_url" name="logo_url" type="url" placeholder="https://..."></div>
+<div class="field full"><label for="description">نبذة عن النشاط والمنتجات والخدمات</label><textarea id="description" name="description" maxlength="1500"></textarea></div>
+<div class="field full"><label for="social_links">روابط صفحات التواصل الاجتماعي</label><textarea id="social_links" name="social_links" placeholder="ضع كل رابط في سطر منفصل"></textarea></div>
+</div></section>
+<section class="group"><h2>02 · بيانات المسؤول عن الحساب</h2><p>بيانات الشخص المخول بالتواصل وإدارة حساب المعلن.</p><div class="grid">
+<div class="field"><label for="contact_name">الاسم الكامل للمسؤول *</label><input id="contact_name" name="contact_name" required autocomplete="name"></div>
+<div class="field"><label for="job_title">المسمى الوظيفي</label><input id="job_title" name="job_title" placeholder="مالك، مدير، مسؤول تسويق..."></div>
+<div class="field"><label for="contact_email">البريد الإلكتروني *</label><input id="contact_email" name="contact_email" type="email" required autocomplete="email"></div>
+<div class="field"><label for="phone">رقم الهاتف *</label><input id="phone" name="phone" type="tel" required autocomplete="tel"></div>
+<div class="field"><label for="whatsapp">رقم واتساب</label><input id="whatsapp" name="whatsapp" type="tel"></div>
+<div class="field"><label for="preferred_contact">وسيلة التواصل المفضلة</label><select id="preferred_contact" name="preferred_contact"><option value="">اختر</option><option>البريد الإلكتروني</option><option>الهاتف</option><option>واتساب</option></select></div>
+<div class="field"><label for="relationship">صفة المسؤول</label><select id="relationship" name="relationship"><option value="">اختر</option><option>مالك النشاط</option><option>شريك</option><option>مدير مفوض</option><option>موظف</option><option>وكيل أو ممثل</option></select></div>
+<div class="field"><label for="contact_country">بلد الإقامة</label><input id="contact_country" name="contact_country"></div>
+</div></section>
+<section class="group"><h2>03 · بيانات الوكالة وإدارة العملاء</h2><p>تُستكمل عند اختيار نوع الحساب «وكالة إعلانية» أو عند إدارة حملات للغير.</p><div class="grid">
+<div class="field"><label for="agency_name">اسم الوكالة</label><input id="agency_name" name="agency_name"></div>
+<div class="field"><label for="agency_registration">رقم تسجيل الوكالة</label><input id="agency_registration" name="agency_registration"></div>
+<div class="field"><label for="client_count">عدد العملاء المُدارين</label><select id="client_count" name="client_count"><option value="">اختر</option><option>1–5</option><option>6–20</option><option>21–50</option><option>أكثر من 50</option></select></div>
+<div class="field"><label for="agency_role">طبيعة إدارة الحملات</label><select id="agency_role" name="agency_role"><option value="">اختر</option><option>إدارة كاملة</option><option>شراء مساحات إعلانية</option><option>تصميم وإنتاج إعلانات</option><option>استشارات وتسويق</option><option>أخرى</option></select></div>
+<div class="field full"><label for="client_details">أسماء العملاء أو تفاصيل التفويض</label><textarea id="client_details" name="client_details"></textarea></div>
+</div></section>
+<section class="group"><h2>04 · التوثيق القانوني</h2><p>المستندات المطلوبة تختلف حسب الدولة ونوع النشاط. لا ترفع مستندات إلا عند طلب التحقق منها. اختيار الملفات هنا لا يرسلها أو يرفعها حاليًا.</p><div class="grid">
+<div class="field"><label for="identity_type">نوع إثبات الهوية</label><select id="identity_type" name="identity_type"><option value="">اختر</option><option>بطاقة رقم قومي</option><option>جواز سفر</option><option>هوية وطنية أخرى</option></select></div>
+<div class="field"><label for="identity_number">رقم مستند الهوية</label><input id="identity_number" name="identity_number" autocomplete="off"></div>
+<div class="field"><label for="commercial_number">رقم السجل التجاري</label><input id="commercial_number" name="commercial_number"></div>
+<div class="field"><label for="tax_number">الرقم أو الملف الضريبي</label><input id="tax_number" name="tax_number"></div>
+<div class="field"><label for="license_number">رقم ترخيص مزاولة النشاط</label><input id="license_number" name="license_number"></div>
+<div class="field"><label for="registration_country">بلد إصدار التسجيل</label><input id="registration_country" name="registration_country"></div>
+<div class="field"><label for="identity_file">صورة إثبات الهوية</label><input id="identity_file" name="identity_file" type="file" accept=".pdf,.jpg,.jpeg,.png"></div>
+<div class="field"><label for="commercial_file">السجل التجاري أو شهادة التسجيل</label><input id="commercial_file" name="commercial_file" type="file" accept=".pdf,.jpg,.jpeg,.png"></div>
+<div class="field"><label for="tax_file">المستند الضريبي</label><input id="tax_file" name="tax_file" type="file" accept=".pdf,.jpg,.jpeg,.png"></div>
+<div class="field"><label for="authorization_file">تفويض الممثل القانوني</label><input id="authorization_file" name="authorization_file" type="file" accept=".pdf,.jpg,.jpeg,.png"></div>
+<div class="field full"><label for="other_licenses">تراخيص أو مستندات إضافية مرتبطة بالنشاط</label><textarea id="other_licenses" name="other_licenses"></textarea></div>
+</div><p class="hint">تنبيه خصوصية: لا يتم تخزين الملفات المختارة أو إرسالها؛ يلزم إنشاء قناة رفع آمنة ومصرح بها قبل تفعيل رفع المستندات.</p></section>
+<section class="group"><h2>05 · الفوترة والبيانات المالية</h2><p>تُستخدم هذه البيانات عند تفعيل الفوترة أو الدفع، ولا تُطلب كلها من كل معلن.</p><div class="grid">
+<div class="field"><label for="billing_name">اسم جهة الفوترة</label><input id="billing_name" name="billing_name"></div>
+<div class="field"><label for="billing_email">بريد الفواتير</label><input id="billing_email" name="billing_email" type="email"></div>
+<div class="field"><label for="billing_address">عنوان الفوترة</label><input id="billing_address" name="billing_address"></div>
+<div class="field"><label for="billing_country">دولة الفوترة</label><input id="billing_country" name="billing_country"></div>
+<div class="field"><label for="currency">العملة المفضلة</label><select id="currency" name="currency"><option value="">اختر</option><option value="EGP">جنيه مصري EGP</option><option value="USD">دولار أمريكي USD</option><option value="SAR">ريال سعودي SAR</option><option value="AED">درهم إماراتي AED</option><option value="EUR">يورو EUR</option><option value="GBP">جنيه إسترليني GBP</option><option value="other">أخرى</option></select></div>
+<div class="field"><label for="tax_status">الحالة الضريبية</label><select id="tax_status" name="tax_status"><option value="">اختر</option><option>مسجل ضريبيًا</option><option>غير مسجل</option><option>غير منطبق</option></select></div>
+<div class="field"><label for="payment_method">طريقة الدفع المفضلة</label><select id="payment_method" name="payment_method"><option value="">اختر</option><option>بطاقة بنكية</option><option>تحويل بنكي</option><option>محفظة إلكترونية</option><option>رصيد AQX</option><option>تحدد لاحقًا</option></select></div>
+<div class="field"><label for="payment_terms">نظام الدفع</label><select id="payment_terms" name="payment_terms"><option value="">اختر</option><option>دفع مسبق</option><option>دفع حسب الفاتورة إذا كان متاحًا</option></select></div>
+</div></section>
+<section class="group"><h2>06 · المنتجات والخدمات المعلن عنها</h2><p>أضف وصفًا عامًا لما تنوي الترويج له؛ ويمكن إضافة تفاصيل كل منتج عند إنشاء الحملة.</p><div class="grid">
+<div class="field"><label for="product_name">اسم المنتج أو الخدمة</label><input id="product_name" name="product_name"></div>
+<div class="field"><label for="product_category">فئة المنتج</label><input id="product_category" name="product_category"></div>
+<div class="field"><label for="product_price">السعر أو النطاق السعري</label><input id="product_price" name="product_price"></div>
+<div class="field"><label for="product_url">رابط صفحة المنتج</label><input id="product_url" name="product_url" type="url" placeholder="https://..."></div>
+<div class="field full"><label for="service_regions">مناطق تقديم الخدمة أو التوصيل</label><input id="service_regions" name="service_regions"></div>
+<div class="field full"><label for="product_policies">سياسات الاستبدال والاسترجاع والضمان</label><textarea id="product_policies" name="product_policies"></textarea></div>
+</div></section>
+<section class="group"><h2>07 · التفضيلات الإعلانية والجمهور</h2><p>إعدادات استرشادية، ويمكن تعديلها لكل حملة على حدة.</p><div class="grid">
+<div class="field"><label for="ad_types">أنواع الإعلانات المطلوبة</label><select id="ad_types" name="ad_types"><option value="">اختر</option><option>إعلانات العرض والبانرات</option><option>إعلانات المحتوى</option><option>إعلانات الفيديو</option><option>إعلانات الروابط والزيارات</option><option>كل الأنواع المناسبة</option></select></div>
+<div class="field"><label for="campaign_goal">الهدف الإعلاني</label><select id="campaign_goal" name="campaign_goal"><option value="">اختر</option><option>زيادة الزيارات</option><option>زيادة المبيعات</option><option>الحصول على عملاء محتملين</option><option>زيادة الوعي بالعلامة التجارية</option><option>التفاعل والمتابعة</option><option>تنزيل تطبيق</option></select></div>
+<div class="field"><label for="target_countries">الدول المستهدفة</label><input id="target_countries" name="target_countries" placeholder="مثال: مصر، السعودية"></div>
+<div class="field"><label for="target_cities">المدن أو المناطق المستهدفة</label><input id="target_cities" name="target_cities"></div>
+<div class="field"><label for="target_languages">لغات الجمهور</label><input id="target_languages" name="target_languages"></div>
+<div class="field"><label for="target_age">الفئة العمرية المناسبة</label><select id="target_age" name="target_age"><option value="">تحدد لكل حملة</option><option>18–24</option><option>25–34</option><option>35–44</option><option>45–54</option><option>55 فأكثر</option><option>كل الفئات المسموح بها</option></select></div>
+<div class="field full"><label for="target_interests">اهتمامات الجمهور أو وصف العميل المستهدف</label><textarea id="target_interests" name="target_interests"></textarea></div>
+<div class="field"><label for="budget_range">الميزانية التقديرية</label><input id="budget_range" name="budget_range" placeholder="قيمة تقريبية والعملة"></div>
+<div class="field"><label for="timezone">المنطقة الزمنية</label><input id="timezone" name="timezone" placeholder="مثال: Africa/Cairo"></div>
+</div></section>
+<section class="group"><h2>08 · الموافقات والإقرارات</h2><p>تأكيدات أساسية قبل اعتماد ملف المعلن. الموافقة النهائية على الحملات تخضع لسياسات الإعلانات.</p>
+<div class="grid">
+<div class="field full"><label class="checkline"><input type="checkbox" name="terms_accepted" value="yes" required><span>أوافق على شروط الاستخدام وسياسة الخصوصية وسياسة الإعلانات الخاصة بـ AQX. *</span></label></div>
+<div class="field full"><label class="checkline"><input type="checkbox" name="data_accuracy" value="yes" required><span>أقر بأن البيانات التي أدخلتها صحيحة، وأنني مخول بتقديمها. *</span></label></div>
+<div class="field full"><label class="checkline"><input type="checkbox" name="content_rights" value="yes"><span>أقر بامتلاكي أو حصولي على حقوق استخدام المواد الإعلانية التي أقدمها.</span></label></div>
+<div class="field full"><label class="checkline"><input type="checkbox" name="marketing_updates" value="yes"><span>أرغب في تلقي تحديثات وعروض AQX التسويقية (اختياري).</span></label></div>
+</div></section>
+<div class="actions"><button class="btn" id="save" type="submit">حفظ مسودة الملف</button><button class="btn secondary" type="button" id="back">رجوع</button></div>
+<div id="message" role="status" aria-live="polite"></div>
+</form></div><footer>AQX ADVERTISING · ملف المعلن الشامل</footer></main>
 <script>
 (function(){
-  "use strict";
-  const form=document.getElementById("profile-form");
-  const message=document.getElementById("message");
-  const button=document.getElementById("save");
-  const key="aqx_advertiser_profile_draft_v1";
-  function show(text){message.textContent=text;message.style.display="block";}
-  try{
-    const saved=JSON.parse(localStorage.getItem(key)||"{}");
-    for(const [name,value] of Object.entries(saved)){
-      const field=form.elements.namedItem(name);
-      if(field && typeof value==="string") field.value=value;
-    }
-  }catch(_){}
-  document.getElementById("back").addEventListener("click",()=>history.length>1?history.back():location.href="./account-type-entry.html");
-  form.addEventListener("submit",async event=>{
-    event.preventDefault();
-    if(!form.reportValidity()) return;
-    button.disabled=true;button.textContent="جارٍ حفظ البيانات…";
-    const data=Object.fromEntries(new FormData(form).entries());
-    try{
-      localStorage.setItem(key,JSON.stringify({...data,updated_at:new Date().toISOString()}));
-      show("تم حفظ بياناتك كمسودة على هذا الجهاز. لم يتم إرسالها إلى قاعدة البيانات بعد؛ يلزم ربط خدمة حفظ الملف قبل اعتمادها نهائيًا.");
-      button.textContent="تم الحفظ";
-    }catch(error){
-      show(error.message||"تعذر حفظ البيانات.");
-      button.disabled=false;button.textContent="حفظ البيانات والمتابعة";
-    }
-  });
+"use strict";
+const form=document.getElementById("profile-form"),message=document.getElementById("message"),button=document.getElementById("save"),key="aqx_advertiser_profile_draft_v1";
+function show(t){message.textContent=t;message.style.display="block";}
+try{
+ const saved=JSON.parse(localStorage.getItem(key)||"{}");
+ for(const [name,value] of Object.entries(saved)){
+  const field=form.elements.namedItem(name);
+  if(!field||field.type==="file")continue;
+  if(field.type==="checkbox")field.checked=value==="yes";else if(typeof value==="string")field.value=value;
+ }
+}catch(_){}
+document.getElementById("back").addEventListener("click",()=>history.length>1?history.back():location.href="./account-type-entry.html");
+form.addEventListener("submit",event=>{
+ event.preventDefault();if(!form.reportValidity())return;
+ button.disabled=true;button.textContent="جارٍ حفظ المسودة…";
+ const data={};
+ for(const field of Array.from(form.elements)){
+  if(!field.name||field.type==="file"||field.type==="submit"||field.type==="button")continue;
+  if(field.type==="checkbox"){data[field.name]=field.checked?"yes":"no";continue;}
+  data[field.name]=field.value;
+ }
+ try{
+  localStorage.setItem(key,JSON.stringify({...data,updated_at:new Date().toISOString()}));
+  show("تم حفظ بيانات الملف كمسودة على هذا الجهاز فقط. لم تُرسل البيانات أو المستندات إلى خادم أو قاعدة بيانات، ولم يتم اعتماد الحساب أو فتح لوحة التحكم. يلزم ربط قاعدة البيانات وخدمة رفع ملفات آمنة قبل التفعيل النهائي.");
+  button.disabled=false;button.textContent="تحديث المسودة";
+ }catch(error){show(error.message||"تعذر حفظ المسودة على هذا الجهاز.");button.disabled=false;button.textContent="حفظ مسودة الملف";}
+});
 })();
-</script>
-</body>
-</html>
+</script></body></html>
